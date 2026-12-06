@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="240" viewBox="0 0 220 240">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#161411"/><stop offset="1" stop-color="#342b22"/></linearGradient></defs>
+<rect width="220" height="240" rx="14" fill="url(#g)"/>
+<circle cx="110" cy="94" r="63" fill="#0e0d0b" stroke="#6fa3c7" stroke-width="4"/>
+<path d="M57 82 Q62 28 110 25 Q158 28 163 82 Q150 57 124 55 Q92 55 72 80Z" fill="#253b4b"/>
+<ellipse cx="110" cy="93" rx="37" ry="45" fill="#bf8e70"/>
+<path d="M76 95 Q82 75 110 71 Q140 74 146 95 L143 112 Q136 88 110 89 Q85 89 77 112Z" fill="#253b4b"/>
+<circle cx="96" cy="97" r="4" fill="#191714"/><circle cx="124" cy="97" r="4" fill="#191714"/>
+<path d="M98 122 Q110 129 122 122" fill="none" stroke="#6d4037" stroke-width="3" stroke-linecap="round"/>
+<path d="M42 240 Q48 165 110 160 Q172 165 178 240Z" fill="#5a2f45"/>
+<path d="M110 162 L94 194 L110 216 L126 194Z" fill="#6fa3c7" opacity="0.85"/>
+<circle cx="176" cy="204" r="15" fill="#6fa3c7" opacity="0.95"/>
+<text x="176" y="209" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#17130f">J</text>
+</svg>
