@@ -206,9 +206,7 @@ func execute_action(action: Dictionary) -> void:
 			})
 			await get_tree().create_timer(3.0).timeout
 		"interact":
-			var obj: String = str(action.get("interact_object", "object"))
-			EventLog.log_action("%s interacts with %s" % [display_name, obj], "ai", npc_id)
-			await get_tree().create_timer(2.0).timeout
+			await _perform_interaction(action)
 		_:
 			await get_tree().create_timer(1.0).timeout
 
@@ -218,6 +216,46 @@ func execute_action(action: Dictionary) -> void:
 func _wait_for_navigation() -> void:
 	while _navigating:
 		await get_tree().process_frame
+
+
+## Resolve the object the AI named against the world catalogue, claim it so two NPCs
+## cannot use it at once, and only then run the interaction. The AI supplies a free-text
+## id, so an unknown or out-of-room object is refused and logged instead of being recorded
+## as though it had happened.
+func _perform_interaction(action: Dictionary) -> void:
+	var object_id: String = str(action.get("interact_object", ""))
+	if not WorldObjects.has_object(object_id):
+		EventLog.log_action(
+			"%s found nothing called '%s'" % [display_name, object_id], "ai", npc_id)
+		return
+	var object_room: String = WorldObjects.room_of(object_id)
+	if object_room != current_room:
+		EventLog.log_action(
+			"%s cannot reach %s from %s" % [
+				display_name, WorldObjects.label_of(object_id), current_room],
+			"ai", npc_id)
+		return
+	if not WorldObjects.reserve(object_id, npc_id):
+		EventLog.log_action(
+			"%s is already using %s" % [
+				WorldObjects.reserved_by(object_id), WorldObjects.label_of(object_id)],
+			"ai", npc_id)
+		return
+
+	var action_id: String = WorldObjects.first_unused_action(object_id)
+	EventLog.log_action(
+		"%s interacts with %s" % [display_name, WorldObjects.label_of(object_id)], "ai", npc_id)
+	EventBus.emit_event("npc_interacted", {
+		"npc_id": npc_id,
+		"object_id": object_id,
+		"action_id": action_id,
+	})
+	await get_tree().create_timer(2.0).timeout
+	# A freed NPC must not leave the object claimed for the rest of the run.
+	if is_instance_valid(self):
+		if action_id != "":
+			WorldObjects.mark_action_used(object_id, action_id)
+		WorldObjects.release(object_id, npc_id)
 
 
 func _get_nearby_npcs() -> Array:
