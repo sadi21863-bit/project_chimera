@@ -34,6 +34,13 @@ var _selected_key: String = ""
 var _cancel_armed := false
 var _delete_armed := false
 
+## Test seam: when not null, overrides the "runtime shipped" probe below. The
+## NobodyWho library is deliberately not committed (it is large and platform
+## specific), so a clean checkout reports the runtime as absent and the download
+## UI collapses to a single "not included in this build" label. Tests set this to
+## true to exercise the real states without shipping the binary.
+var runtime_shipped_override = null
+
 
 func _ready() -> void:
 	for preset_name in ["easy", "medium", "hard", "extreme"]:
@@ -283,7 +290,9 @@ func _refresh_local_ai() -> void:
 	if _local_status == null:
 		return
 	var available: bool = AIClient.local_available()
-	var runtime_shipped: bool = LocalAI.dll_path() != ""
+	var runtime_shipped: bool = (
+		bool(runtime_shipped_override) if runtime_shipped_override != null
+		else LocalAI.dll_path() != "")
 	var key := _selected_key
 	var entry: Dictionary = ModelCatalog.REQUIREMENTS.get(key, {})
 	var size := int(entry.get("size_bytes", 0))

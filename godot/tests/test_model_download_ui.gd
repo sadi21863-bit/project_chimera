@@ -1,7 +1,10 @@
 extends SceneTree
 
 ## T3: settings-screen Local AI section driven by a scripted manager (no network, no DLL need —
-## AIClient._local_provider is swapped for a stub so the LOCAL runtime appears available).
+## AIClient._local_provider is swapped for a stub so the LOCAL runtime appears available, and
+## runtime_shipped_override forces the "runtime is shipped" branch). Without that override the
+## screen collapses to "not included in this build" on any checkout without the gitignored
+## NobodyWho library, which is every clean clone and every CI run.
 
 const MD := preload("res://autoload/model_download.gd")
 
@@ -81,6 +84,9 @@ func _process(_delta: float) -> bool:
 
 	var screen: Node = load("res://scenes/ui/settings_screen.tscn").instantiate()
 	root.add_child(screen)
+	# Exercise the shipped-runtime branch regardless of whether this checkout has the
+	# native library; see the docstring above.
+	screen.runtime_shipped_override = true
 	var fake := FakeManager.new()
 	screen.bind_manager(fake)
 
