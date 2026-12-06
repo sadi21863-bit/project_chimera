@@ -37,6 +37,27 @@ func first_unused_action(object_id: String) -> String:
 	return ""
 
 
+## The objects an NPC could act on right now: in that room, not held by someone else,
+## and with at least one action left. This is what the AI context advertises, so the
+## model can only choose ids that _perform_interaction will accept.
+func available_in_room(room: String, npc_id: String) -> Array:
+	var result: Array = []
+	for object_id in SearchData.POINTS.keys():
+		if room_of(object_id) != room:
+			continue
+		if is_reserved(object_id) and reserved_by(object_id) != npc_id:
+			continue
+		var action_id := first_unused_action(object_id)
+		if action_id == "":
+			continue
+		result.append({
+			"id": object_id,
+			"label": label_of(object_id),
+			"action": action_id,
+		})
+	return result
+
+
 func is_reserved(object_id: String) -> bool:
 	return _reserved.has(object_id)
 

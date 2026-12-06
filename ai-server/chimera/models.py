@@ -29,6 +29,18 @@ class NearbyNpc(BaseModel):
     distance: float = 0.0
 
 
+class NearbyObject(BaseModel):
+    """A world object the NPC could act on right now.
+
+    Supplied by the client from its own catalogue (SearchData.POINTS), so the server
+    never keeps a second copy of the object list to drift out of date.
+    """
+
+    id: str = Field(..., min_length=1, max_length=50)
+    label: str = Field(default="", max_length=100)
+    action: str = Field(default="", max_length=50)
+
+
 class NpcContext(BaseModel):
     npc_id: str = Field(..., min_length=1, max_length=50)
     name: str = Field(..., min_length=1, max_length=100)
@@ -36,6 +48,7 @@ class NpcContext(BaseModel):
     current_room: str = Field(default="hallway", max_length=50)
     schedule_goal: str = Field(default="", max_length=200)
     nearby_npcs: list[NearbyNpc] = Field(default_factory=list)
+    nearby_objects: list[NearbyObject] = Field(default_factory=list)
     recent_events: list[str] = Field(default_factory=list)
     game_hour: float = Field(default=8.0, ge=0.0, le=24.0)
     game_day: int = Field(default=1, ge=1, le=365)

@@ -85,8 +85,38 @@ func _run() -> void:
 	_check(wo.first_unused_action("no_such_object") == "",
 		"an unknown object offers no action")
 
-	# 5. reset
-	print("[5] reset clears state")
+	# 5. available_in_room is exactly what the AI context advertises
+	print("[5] available_in_room filters by room, claim and remaining actions")
+	wo.reset()
+	var hall_ids: Array = []
+	for o in wo.available_in_room("hallway", "alex"):
+		hall_ids.append(str(o.get("id", "")))
+	_check(hall_ids.has("hall_board"), "hall_board is offered in the hallway")
+	_check(not hall_ids.has("bathroom_cabinet"), "objects from other rooms are not offered")
+	_check(wo.available_in_room("no_such_room", "alex").is_empty(),
+		"an unknown room offers nothing")
+
+	wo.reserve("hall_board", "jordan")
+	var seen_by_alex: Array = []
+	for o in wo.available_in_room("hallway", "alex"):
+		seen_by_alex.append(str(o.get("id", "")))
+	_check(not seen_by_alex.has("hall_board"),
+		"an object held by another NPC is not offered")
+	var seen_by_jordan: Array = []
+	for o in wo.available_in_room("hallway", "jordan"):
+		seen_by_jordan.append(str(o.get("id", "")))
+	_check(seen_by_jordan.has("hall_board"), "an object you hold is still offered to you")
+	wo.release("hall_board", "jordan")
+
+	for action in wo.actions_of("hall_board"):
+		wo.mark_action_used("hall_board", str(action.get("id", "")))
+	var after_use: Array = []
+	for o in wo.available_in_room("hallway", "alex"):
+		after_use.append(str(o.get("id", "")))
+	_check(not after_use.has("hall_board"), "an exhausted object is not offered")
+
+	# 6. reset
+	print("[6] reset clears state")
 	wo.reset()
 	_check(not wo.is_reserved("hall_board"), "reset drops reservations")
 	_check(not wo.was_action_used("hall_board", first), "reset drops used actions")

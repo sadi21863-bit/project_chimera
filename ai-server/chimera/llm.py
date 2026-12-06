@@ -210,6 +210,7 @@ def _build_prompt(context: NpcContext, memories: list[str]) -> str:
 
 Game time: Day {context.game_day}, hour {context.game_hour:.1f}
 Nearby NPCs: {", ".join(n.name for n in context.nearby_npcs) or "none"}
+Objects here: {", ".join(f"{o.id} ({o.label})" for o in context.nearby_objects) or "none"}
 Recent events:
 {chr(10).join(context.recent_events[-5:]) or "- none"}
 
@@ -221,6 +222,7 @@ Respond with ONLY valid JSON matching this schema:
 
 Valid rooms: bedroom_1, bedroom_2, bedroom_3, bedroom_4, bedroom_5, bedroom_6, common_room, kitchen, bathroom, hallway
 Valid NPCs: alex, jordan, sam, riley, morgan, casey
+Valid interact_object ids (use only these, or null): {", ".join(o.id for o in context.nearby_objects) or "none"}
 """
 
 

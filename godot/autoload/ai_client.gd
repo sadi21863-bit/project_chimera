@@ -216,20 +216,30 @@ func _build_local_prompt(context: Dictionary, memories: Array) -> Dictionary:
 	var nearby_names: Array = []
 	for n in context.get("nearby_npcs", []):
 		nearby_names.append(str(n.get("name", "")))
+	var objects_here: Array = []
+	var object_ids: Array = []
+	for o in context.get("nearby_objects", []):
+		var oid := str(o.get("id", ""))
+		if oid == "":
+			continue
+		object_ids.append(oid)
+		objects_here.append("%s (%s)" % [oid, str(o.get("label", ""))])
 	var recent: Array = context.get("recent_events", [])
 	var memory_block := "- No relevant memories."
 	if not memories.is_empty():
 		memory_block = "- " + "\n- ".join(memories)
 	# Concise, example-driven prompt: small (<=2B) instruct models reliably copy a filled-in
 	# JSON example but mangle abstract templates like {"action":"move|speak|idle"}.
-	var prompt := "Situation: in %s at hour %.0f (day %d). Goal: %s. Nearby: %s. Recent: %s. Memory: %s\n\nDecide your single next action. Reply with ONLY one JSON object, exactly these keys, like the example:\n{\"action\":\"move\",\"target_room\":\"kitchen\",\"target_npc\":\"\",\"text\":\"\",\"reason\":\"go eat breakfast\"}\n- action: one of move, speak, idle, interact\n- target_room (when moving): one of bedroom_1, bedroom_2, bedroom_3, bedroom_4, bedroom_5, bedroom_6, common_room, kitchen, bathroom, hallway\n- target_npc and text: fill only when action is speak\n- reason: a few words" % [
+	var prompt := "Situation: in %s at hour %.0f (day %d). Goal: %s. Nearby: %s. Objects here: %s. Recent: %s. Memory: %s\n\nDecide your single next action. Reply with ONLY one JSON object, exactly these keys, like the example:\n{\"action\":\"move\",\"target_room\":\"kitchen\",\"target_npc\":\"\",\"text\":\"\",\"reason\":\"go eat breakfast\"}\n- action: one of move, speak, idle, interact\n- target_room (when moving): one of bedroom_1, bedroom_2, bedroom_3, bedroom_4, bedroom_5, bedroom_6, common_room, kitchen, bathroom, hallway\n- target_npc and text: fill only when action is speak\n- interact_object (when interacting): one of %s, or \"\"\n- reason: a few words" % [
 		str(context.get("current_room", "hallway")),
 		float(context.get("game_hour", 8.0)),
 		int(context.get("game_day", 1)),
 		str(context.get("schedule_goal", "idle")),
 		", ".join(nearby_names) if not nearby_names.is_empty() else "nobody",
+		", ".join(objects_here) if not objects_here.is_empty() else "nothing",
 		"; ".join(recent) if not recent.is_empty() else "nothing",
 		memory_block.replace("\n", " "),
+		", ".join(object_ids) if not object_ids.is_empty() else "none",
 	]
 	return {"persona": persona, "prompt": prompt}
 

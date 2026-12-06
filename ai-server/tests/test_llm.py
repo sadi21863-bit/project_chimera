@@ -69,6 +69,27 @@ def test_rule_based_action_idles_with_no_goal_match_or_npcs():
     assert action.action == ActionType.IDLE
 
 
+def test_prompt_advertises_only_the_objects_the_client_offered():
+    ctx = _make_context(
+        current_room="hallway",
+        nearby_objects=[
+            {"id": "hall_board", "label": "the noticeboard", "action": "read"},
+        ],
+    )
+
+    prompt = llm._build_prompt(ctx, [])
+
+    assert "hall_board (the noticeboard)" in prompt
+    assert "Valid interact_object ids (use only these, or null): hall_board" in prompt
+
+
+def test_prompt_reports_no_objects_when_the_client_offers_none():
+    prompt = llm._build_prompt(_make_context(), [])
+
+    assert "Objects here: none" in prompt
+    assert "Valid interact_object ids (use only these, or null): none" in prompt
+
+
 def test_extract_json_handles_direct_and_embedded_json():
     assert llm._extract_json('{"a": 1}') == {"a": 1}
     assert llm._extract_json('noise before {"a": 1} noise after') == {"a": 1}

@@ -166,6 +166,7 @@ func build_ai_context() -> Dictionary:
 		"current_room": current_room,
 		"schedule_goal": "%s in %s" % [current_activity, blackboard_target()],
 		"nearby_npcs": nearby_data,
+		"nearby_objects": WorldObjects.available_in_room(current_room, npc_id),
 		"recent_events": EventLog.get_filtered(npc_id).slice(-5),
 		"game_hour": Scheduler.get_hour(),
 		"game_day": Scheduler.game_day,
