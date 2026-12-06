@@ -101,19 +101,14 @@ class GameMaster:
         validated = self.validate_action(raw_action, ctx)
 
         if validated.action == ActionType.SPEAK and validated.target_npc:
-            self.memory.record(
-                ctx.npc_id,
-                f"Said to {validated.target_npc}: {validated.text}",
-                {"event_type": "dialogue"},
-            )
+            # Relationship state is server-owned. The memory entry for the line is not
+            # written here: the client records it once the line is actually spoken
+            # (POST /memory/record). Writing it here as well stored every line twice.
             self.memory.update_relationship(ctx.npc_id, validated.target_npc, 0.05)
 
-        if validated.action == ActionType.MOVE and validated.target_room:
-            self.memory.record(
-                ctx.npc_id,
-                f"Moved toward {validated.target_room} because: {validated.reason or 'unknown'}",
-                {"event_type": "movement"},
-            )
+        # A MOVE is deliberately not recorded here. The decision is only a prediction -
+        # the NPC may never arrive - and the client records the outcome through
+        # POST /memory/record. Writing both duplicated every movement.
 
         return DecideResponse(action=validated, source=source, memories_used=memories)
 
