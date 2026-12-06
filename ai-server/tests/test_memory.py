@@ -11,6 +11,62 @@ def test_record_and_recall(tmp_path):
     assert "breakfast" in results[0].lower()
 
 
+def test_record_ids_are_unique_after_delete(tmp_path):
+    """A deleted memory's id must not be reused by the next record().
+
+    The previous implementation built ids from collection.count(), so deleting the
+    only memory reset the count to 0 and the next write reused the same id, which
+    Chroma rejects as a duplicate - losing the memory.
+    """
+    store = MemoryStore(persist_dir=tmp_path / "chroma")
+    first = store.record("alex", "First memory.")
+    store._collection("alex").delete(ids=[first])
+
+    second = store.record("alex", "Second memory.")
+
+    assert second != first
+    assert store._collection("alex").count() == 1
+
+
+class _NoCountCollection:
+    """Delegates add() but fails loudly if record() ever reads count()."""
+
+    def __init__(self, inner) -> None:
+        self._inner = inner
+
+    def count(self) -> int:
+        raise AssertionError("record() must not derive ids from collection.count()")
+
+    def add(self, documents, metadatas, ids):
+        return self._inner.add(documents=documents, metadatas=metadatas, ids=ids)
+
+
+def test_record_does_not_depend_on_collection_count(tmp_path, monkeypatch):
+    """This is the concurrent-writer case: ids must not come from the count.
+
+    Reading count() then writing is a race - two writers see the same value and
+    produce the same id, which Chroma rejects.
+    """
+    store = MemoryStore(persist_dir=tmp_path / "chroma")
+    inner = store._collection("alex")
+    monkeypatch.setattr(store, "_collection", lambda _npc: _NoCountCollection(inner))
+
+    first = store.record("alex", "Writer one.")
+    second = store.record("alex", "Writer two.")
+
+    assert first != second
+    assert inner.count() == 2
+
+
+def test_record_does_not_mutate_caller_metadata(tmp_path):
+    store = MemoryStore(persist_dir=tmp_path / "chroma")
+    metadata = {"event_type": "movement"}
+
+    store.record("alex", "Moved to the kitchen.", metadata)
+
+    assert metadata == {"event_type": "movement"}
+
+
 def test_recall_empty_collection_returns_empty_list(tmp_path):
     store = MemoryStore(persist_dir=tmp_path / "chroma")
     assert store.recall("alex", "anything") == []

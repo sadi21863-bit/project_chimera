@@ -4,6 +4,7 @@ import json
 import logging
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 import chromadb
 from chromadb.config import Settings
@@ -56,8 +57,11 @@ class MemoryStore:
 
     def record(self, npc_id: str, text: str, metadata: dict[str, Any] | None = None) -> str:
         collection = self._collection(npc_id)
-        doc_id = f"{npc_id}_{collection.count()}"
-        meta = metadata or {}
+        # The id must not come from collection.count(). That reuses an id after a
+        # delete (the count goes back down) and gives two racing writers the same id;
+        # Chroma's add() rejects duplicate ids, so the memory was silently lost.
+        doc_id = f"{npc_id}_{uuid4().hex}"
+        meta = dict(metadata or {})
         meta["npc_id"] = npc_id
         collection.add(documents=[text], metadatas=[meta], ids=[doc_id])
         logger.debug("Recorded memory for %s: %s", npc_id, text[:80])
