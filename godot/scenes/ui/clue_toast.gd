@@ -2,10 +2,17 @@ extends CanvasLayer
 
 ## Brief on-screen feedback when a clue is found: its title and who it implicates.
 ## (The innocent truth is withheld — it's only revealed in the ending flashback.)
+## The banner fades in, holds, then fades out gracefully instead of vanishing.
 
 @onready var _label: Label = $Label
 
+## How long the banner stays up before it starts fading out.
+const HOLD_SECONDS := 4.0
+const FADE_IN_SECONDS := 0.18
+const FADE_OUT_SECONDS := 0.35
+
 var _timer := 0.0
+var _tween: Tween = null
 
 
 func _ready() -> void:
@@ -13,6 +20,7 @@ func _ready() -> void:
 	if inv != null:
 		inv.clue_discovered.connect(_on_clue_discovered)
 	_label.visible = false
+	_label.modulate.a = 0.0
 
 
 func _on_clue_discovered(clue_id: String) -> void:
@@ -24,15 +32,40 @@ func _on_clue_discovered(clue_id: String) -> void:
 		names.append(str(CaseData.SUSPECTS[sid]["name"]) if CaseData.SUSPECTS.has(sid) else str(sid))
 	_label.text = "🔎 Found: %s — points to %s    (C: case file | N: notebook)" % [
 		str(data["title"]), ", ".join(names)]
-	_label.visible = true
-	_timer = 4.0
-	SFXHelper.clue_found()
-	var screen_center := Vector2(640, 360)
-	Effects.sparkle(screen_center, Color(1.0, 0.95, 0.4))
+	if not _label.visible:
+		_label.visible = true
+		_label.modulate.a = 0.0
+	_kill_tween()
+	_tween = create_tween()
+	_tween.tween_property(_label, "modulate:a", 1.0, FADE_IN_SECONDS)
+	_timer = HOLD_SECONDS
+	var sfx := get_node_or_null("/root/SFXHelper")
+	if sfx != null:
+		sfx.clue_found()
+	var effects := get_node_or_null("/root/Effects")
+	if effects != null:
+		effects.sparkle(Vector2(640, 360), Color(1.0, 0.95, 0.4))
 
 
 func _process(delta: float) -> void:
 	if _timer > 0.0:
 		_timer -= delta
 		if _timer <= 0.0:
-			_label.visible = false
+			_fade_out()
+
+
+## Graceful exit: fade the banner out over a short tween, then hide it.
+## (It used to be hidden instantly, which read as a glitch.)
+func _fade_out() -> void:
+	_kill_tween()
+	_tween = create_tween()
+	_tween.tween_property(_label, "modulate:a", 0.0, FADE_OUT_SECONDS)
+	_tween.tween_callback(func():
+		_label.visible = false
+	)
+
+
+func _kill_tween() -> void:
+	if _tween != null and _tween.is_valid():
+		_tween.kill()
+	_tween = null

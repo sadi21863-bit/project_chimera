@@ -1,0 +1,255 @@
+[gd_scene load_steps=17 format=4]
+
+[ext_resource type="TileSet" path="res://resources/tilesets/floor.tres" id="ext_1"]
+[ext_resource type="Script" path="res://scenes/dorm/bedroom.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/player/door_trigger.gd" id="ext_3"]
+[ext_resource type="Script" path="res://scripts/player/search_point.gd" id="ext_4"]
+
+[sub_resource type="RectangleShape2D" id="sub_1"]
+size = Vector2(320, 10)
+
+[sub_resource type="RectangleShape2D" id="sub_2"]
+size = Vector2(320, 10)
+
+[sub_resource type="RectangleShape2D" id="sub_3"]
+size = Vector2(10, 224)
+
+[sub_resource type="RectangleShape2D" id="sub_4"]
+size = Vector2(10, 224)
+
+[sub_resource type="CircleShape2D" id="sub_5"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="sub_6"]
+radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="sub_7"]
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="sub_8"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="sub_9"]
+size = Vector2(48, 32)
+
+[sub_resource type="RectangleShape2D" id="sub_10"]
+size = Vector2(32, 48)
+
+[sub_resource type="RectangleShape2D" id="sub_11"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="sub_12"]
+size = Vector2(48, 8)
+
+[node name="CommonRoom" type="Node2D"]
+script = ExtResource("ext_2")
+room_id = "common_room"
+display_name = "Common Room"
+
+[node name="Floor" type="TileMapLayer" parent="."]
+modulate = Color(1, 1, 1, 1)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAASAAAAAAAAAAAAAAATAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAALAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAANAAEAAAAAAAAAAAAOAAEAAAAAAAAAAAAPAAEAAAAAAAAAAAAQAAEAAAAAAAAAAAARAAEAAAAAAAAAAAASAAEAAAAAAAAAAAATAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAKAAIAAAAAAAAAAAALAAIAAAAAAAAAAAAMAAIAAAAAAAAAAAANAAIAAAAAAAAAAAAOAAIAAAAAAAAAAAAPAAIAAAAAAAAAAAAQAAIAAAAAAAAAAAARAAIAAAAAAAAAAAASAAIAAAAAAAAAAAATAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAAAAAAAAAAASAAMAAAAAAAAAAAATAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAANAAQAAAAAAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAARAAQAAAAAAAAAAAASAAQAAAAAAAAAAAATAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAANAAUAAAAAAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAAAAAAAAAAQAAUAAAAAAAAAAAARAAUAAAAAAAAAAAASAAUAAAAAAAAAAAATAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAMAAYAAAAAAAAAAAANAAYAAAAAAAAAAAAOAAYAAAAAAAAAAAAPAAYAAAAAAAAAAAAQAAYAAAAAAAAAAAARAAYAAAAAAAAAAAASAAYAAAAAAAAAAAATAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAcAAAAAAAAAAAALAAcAAAAAAAAAAAAMAAcAAAAAAAAAAAANAAcAAAAAAAAAAAAOAAcAAAAAAAAAAAAPAAcAAAAAAAAAAAAQAAcAAAAAAAAAAAARAAcAAAAAAAAAAAASAAcAAAAAAAAAAAATAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAAAAAAAAAAAOAAgAAAAAAAAAAAAPAAgAAAAAAAAAAAAQAAgAAAAAAAAAAAARAAgAAAAAAAAAAAASAAgAAAAAAAAAAAATAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAASAAkAAAAAAAAAAAATAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAoAAAAAAAAAAAASAAoAAAAAAAAAAAATAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAABAAsAAAAAAAAAAAACAAsAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAsAAAAAAAAAAAAGAAsAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAAsAAAAAAAAAAAAKAAsAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAsAAAAAAAAAAAANAAsAAAAAAAAAAAAOAAsAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAsAAAAAAAAAAAASAAsAAAAAAAAAAAATAAsAAAAAAAAAAAAAAAwAAAAAAAAAAAABAAwAAAAAAAAAAAACAAwAAAAAAAAAAAADAAwAAAAAAAAAAAAEAAwAAAAAAAAAAAAFAAwAAAAAAAAAAAAGAAwAAAAAAAAAAAAHAAwAAAAAAAAAAAAIAAwAAAAAAAAAAAAJAAwAAAAAAAAAAAAKAAwAAAAAAAAAAAALAAwAAAAAAAAAAAAMAAwAAAAAAAAAAAANAAwAAAAAAAAAAAAOAAwAAAAAAAAAAAAPAAwAAAAAAAAAAAAQAAwAAAAAAAAAAAARAAwAAAAAAAAAAAASAAwAAAAAAAAAAAATAAwAAAAAAAAAAAAAAA0AAAAAAAAAAAABAA0AAAAAAAAAAAACAA0AAAAAAAAAAAADAA0AAAAAAAAAAAAEAA0AAAAAAAAAAAAFAA0AAAAAAAAAAAAGAA0AAAAAAAAAAAAHAA0AAAAAAAAAAAAIAA0AAAAAAAAAAAAJAA0AAAAAAAAAAAAKAA0AAAAAAAAAAAALAA0AAAAAAAAAAAAMAA0AAAAAAAAAAAANAA0AAAAAAAAAAAAOAA0AAAAAAAAAAAAPAA0AAAAAAAAAAAAQAA0AAAAAAAAAAAARAA0AAAAAAAAAAAASAA0AAAAAAAAAAAATAA0AAAAAAAAAAAA=")
+tile_set = ExtResource("ext_1")
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = 120.0
+offset_top = 204.0
+offset_right = 200.0
+offset_bottom = 224.0
+text = "Common Room"
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="North" type="CollisionShape2D" parent="Walls"]
+position = Vector2(160, 5)
+shape = SubResource("sub_1")
+
+[node name="NorthVisual" type="ColorRect" parent="Walls"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="South" type="CollisionShape2D" parent="Walls"]
+position = Vector2(160, 219)
+shape = SubResource("sub_2")
+
+[node name="SouthVisual" type="ColorRect" parent="Walls"]
+offset_left = 0.0
+offset_top = 214.0
+offset_right = 320.0
+offset_bottom = 224.0
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="West" type="CollisionShape2D" parent="Walls"]
+position = Vector2(5, 112)
+shape = SubResource("sub_3")
+
+[node name="WestVisual" type="ColorRect" parent="Walls"]
+offset_left = 0.0
+offset_top = 10.0
+offset_right = 10.0
+offset_bottom = 214.0
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="East" type="CollisionShape2D" parent="Walls"]
+position = Vector2(315, 112)
+shape = SubResource("sub_4")
+
+[node name="EastVisual" type="ColorRect" parent="Walls"]
+offset_left = 310.0
+offset_top = 10.0
+offset_right = 320.0
+offset_bottom = 214.0
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="DoorToHallway" type="Area2D" parent="."]
+position = Vector2(160, 216)
+script = ExtResource("ext_3")
+dest_id = "hallway"
+dest_label = "the hallway"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToHallway"]
+shape = SubResource("sub_5")
+
+[node name="Furniture" type="Node2D" parent="."]
+
+[node name="Couch1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(24, 24)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Couch1"]
+offset_left = -32.0
+offset_top = -16.0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.5, 0.3, 0.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Couch1"]
+shape = SubResource("sub_7")
+
+[node name="Couch2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(24, 160)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Couch2"]
+offset_left = -32.0
+offset_top = -16.0
+offset_right = 32.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.5, 0.3, 0.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Couch2"]
+shape = SubResource("sub_7")
+
+[node name="CoffeeTable" type="StaticBody2D" parent="Furniture"]
+position = Vector2(56, 80)
+
+[node name="Visual" type="ColorRect" parent="Furniture/CoffeeTable"]
+offset_left = -24.0
+offset_top = -12.0
+offset_right = 24.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.4, 0.35, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/CoffeeTable"]
+shape = SubResource("sub_8")
+
+[node name="TVStand" type="StaticBody2D" parent="Furniture"]
+position = Vector2(240, 24)
+
+[node name="Visual" type="ColorRect" parent="Furniture/TVStand"]
+offset_left = -24.0
+offset_top = -16.0
+offset_right = 24.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/TVStand"]
+shape = SubResource("sub_9")
+
+[node name="Bookcase" type="StaticBody2D" parent="Furniture"]
+position = Vector2(280, 100)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Bookcase"]
+offset_left = -16.0
+offset_top = -24.0
+offset_right = 16.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.45, 0.35, 0.25, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Bookcase"]
+shape = SubResource("sub_10")
+
+[node name="Lamp1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(16, 16)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Lamp1"]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.8, 0.7, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Lamp1"]
+shape = SubResource("sub_11")
+
+[node name="Lamp2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(296, 16)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Lamp2"]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.8, 0.7, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Lamp2"]
+shape = SubResource("sub_11")
+
+[node name="NoticeBoard" type="StaticBody2D" parent="Furniture"]
+position = Vector2(160, 8)
+
+[node name="Visual" type="ColorRect" parent="Furniture/NoticeBoard"]
+offset_left = -24.0
+offset_top = -4.0
+offset_right = 24.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.6, 0.5, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/NoticeBoard"]
+shape = SubResource("sub_12")
+
+[node name="SearchPoints" type="Node2D" parent="."]
+
+[node name="Couch" type="Area2D" parent="SearchPoints"]
+position = Vector2(56, 40)
+script = ExtResource("ext_4")
+point_id = "common_room_couch"
+label = "the common room couch"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SearchPoints/Couch"]
+shape = SubResource("sub_6")
+
+[node name="Label" type="Label" parent="SearchPoints/Couch"]
+offset_left = -20.0
+offset_top = -24.0
+offset_right = 80.0
+offset_bottom = -4.0
+text = "the common room couch"
+visible = false
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(160, 120)

@@ -1,0 +1,23 @@
+{
+  "name": "chimera-hub-mcp",
+  "version": "1.0.0",
+  "description": "Project Chimera Hub MCP Server — unified gateway to all tools",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "npx tsx tests/run_all.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "express": "^4.18.0",
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

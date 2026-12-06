@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="16" height="12" tilewidth="32" tileheight="32" infinite="0" nextlayerid="3" nextobjectid="1">
+ <tileset firstgid="1" name="pipoya" tilewidth="32" tileheight="32" tilecount="100" columns="10">
+  <image source="../pipoya_tileset/png/32x32/tileset.png" width="320" height="320"/>
+ </tileset>
+ <layer id="1" name="Ground" width="16" height="12">
+  <data encoding="csv">
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,
+1,2,3,3,3,3,3,3,3,3,3,3,3,3,2,1,
+1,2,3,3,3,3,3,3,3,3,3,3,3,3,2,1,
+1,2,3,3,4,4,4,3,3,5,5,5,3,3,2,1,
+1,2,3,3,4,4,4,3,3,5,5,5,3,3,2,1,
+1,2,3,3,3,3,3,3,3,3,3,3,3,3,2,1,
+1,2,3,3,3,3,3,3,3,3,3,3,3,3,2,1,
+1,2,3,3,6,6,3,3,3,3,7,7,3,3,2,1,
+1,2,3,3,6,6,3,3,3,3,7,7,3,3,2,1,
+1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+</data>
+ </layer>
+ <objectgroup id="2" name="Objects">
+  <object id="1" name="spawn" type="Marker2D" x="256" y="288"/>
+  <object id="2" name="exit_north" type="DoorTrigger" x="256" y="0" width="64" height="32"/>
+  <object id="3" name="chest" type="SearchPoint" x="160" y="192" width="32" height="32"/>
+ </objectgroup>
+</map>

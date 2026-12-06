@@ -1,0 +1,74 @@
+[gd_scene load_steps=2 format=3 uid="uid://travel_map_v2"]
+
+[ext_resource type="Script" path="res://scenes/ui/travel_map_v2.gd" id="1"]
+
+[node name="TravelMap" type="CanvasLayer"]
+layer = 2
+script = ExtResource("1")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.85)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = -40.0
+offset_bottom = -40.0
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+text = "Crestwood Hall — Map"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+
+[node name="MapContainer" type="Control" parent="Panel/VBox"]
+custom_minimum_size = Vector2(700, 400)
+size_flags_vertical = 3
+
+[node name="Tooltip" type="Label" parent="Panel/VBox"]
+text = ""
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+
+[node name="Legend" type="HBoxContainer" parent="Panel/VBox"]
+alignment = 1
+
+[node name="Current" type="HBoxContainer" parent="Panel/VBox/Legend"]
+
+[node name="Dot" type="ColorRect" parent="Panel/VBox/Legend/Current"]
+custom_minimum_size = Vector2(12, 12)
+color = Color(0.2, 0.9, 0.3, 1)
+
+[node name="Label" type="Label" parent="Panel/VBox/Legend/Current"]
+text = " Current"
+
+[node name="Visited" type="HBoxContainer" parent="Panel/VBox/Legend"]
+
+[node name="Dot2" type="ColorRect" parent="Panel/VBox/Legend/Visited"]
+custom_minimum_size = Vector2(12, 12)
+color = Color(0.3, 0.6, 0.9, 1)
+
+[node name="Label2" type="Label" parent="Panel/VBox/Legend/Visited"]
+text = " Visited"
+
+[node name="Unvisited" type="HBoxContainer" parent="Panel/VBox/Legend"]
+
+[node name="Dot3" type="ColorRect" parent="Panel/VBox/Legend/Unvisited"]
+custom_minimum_size = Vector2(12, 12)
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="Label3" type="Label" parent="Panel/VBox/Legend/Unvisited"]
+text = " Undiscovered"
+
+[node name="CloseButton" type="Button" parent="Panel/VBox"]
+text = "Close Map"

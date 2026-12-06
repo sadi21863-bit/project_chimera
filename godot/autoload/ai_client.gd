@@ -27,6 +27,13 @@ const DECIDE_TIMEOUT_SECONDS := 3.0
 ## re-probe interval (previously the probe ran once and never again).
 const HEALTH_TIMEOUT_SECONDS := 3.0
 const HEALTH_INTERVAL_SECONDS := 15.0
+## The rooms the dorm has. A schedule goal that names one of them is honoured as written;
+## the rule-based fallback must never map a room onto a DIFFERENT room id (that is what
+## turned "bedroom" into "bedroom_1" and dragged every NPC into somebody else's room).
+const ROOM_IDS := [
+	"bedroom_1", "bedroom_2", "bedroom_3", "bedroom_4", "bedroom_5", "bedroom_6",
+	"common_room", "kitchen", "bathroom", "hallway",
+]
 
 const NobodyWhoProvider := preload("res://scripts/ai/nobodywho_provider.gd")
 
@@ -417,17 +424,57 @@ func _headers() -> PackedStringArray:
 	return PackedStringArray(["Content-Type: application/json"])
 
 
+## The rule-based decision for a context: move to the room the goal names, otherwise stay put.
+##
+## The old implementation mapped ANY goal that contained "bedroom" to the hard-coded room id
+## "bedroom_1", so every bedroom-dwelling NPC was dragged out of its own room and the
+## schedule walked it back - 29 "decided to move to bedroom_1" lines in one 5-game-hour
+## session, 6 round trips for a single NPC.
+##
+## The rule now is:
+##   - a goal that names a specific room ("sleep in bedroom_3") is honoured as written;
+##   - a goal that names no specific room ("go to the bedroom") resolves to the NPC's own
+##     current room - the fallback never invents a destination;
+##   - a target that is the room the NPC is already in means "stay": an idle action.
+##
+## Deterministic and offline: no server, no model, no state.
 func _fallback_action(context: Dictionary) -> Dictionary:
 	var goal: String = str(context.get("schedule_goal", "")).to_lower()
-	var current: String = str(context.get("current_room", "hallway"))
-	var room_targets := {
-		"kitchen": "kitchen",
-		"common": "common_room",
-		"bathroom": "bathroom",
-		"bedroom": "bedroom_1",
-		"hallway": "hallway",
-	}
-	for key in room_targets:
-		if key in goal and room_targets[key] != current:
-			return {"action": "move", "target_room": room_targets[key], "reason": "schedule fallback"}
-	return {"action": "idle", "reason": "schedule fallback"}
+	var current: String = str(context.get("current_room", "hallway")).strip_edges()
+	var target: String = _room_named_in(goal)
+	if target.is_empty():
+		target = current
+	if target.is_empty() or target == current:
+		return {"action": "idle", "reason": "schedule fallback"}
+	return {"action": "move", "target_room": target, "reason": "schedule fallback"}
+
+
+## The room id a goal names, or "" when the goal names no specific room.
+##
+## The room a goal names is the one mentioned LAST: a schedule goal reads
+## "<activity> in <room>", so the destination comes last ("leave bedroom_3 for the
+## kitchen" is about the kitchen). Spaces are folded to underscores first so a goal that
+## spells the room out ("the common room") resolves like the room id ("common_room").
+func _room_named_in(goal: String) -> String:
+	var haystack: String = goal.replace(" ", "_")
+	var best := ""
+	var best_at := -1
+	for room in ROOM_IDS:
+		var index := haystack.rfind(room)
+		if index > best_at:
+			best_at = index
+			best = room
+	if not best.is_empty():
+		return best
+	# A numbered room the table does not list yet ("bedroom_7").
+	var marker_at := haystack.rfind("bedroom_")
+	if marker_at < 0:
+		return ""
+	var digits := ""
+	var i := marker_at + "bedroom_".length()
+	while i < haystack.length() and haystack[i] >= "0" and haystack[i] <= "9":
+		digits += haystack[i]
+		i += 1
+	if digits.is_empty():
+		return ""
+	return "bedroom_%s" % digits

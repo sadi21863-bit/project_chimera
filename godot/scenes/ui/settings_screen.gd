@@ -7,6 +7,7 @@ signal closed()
 
 const ModelCatalog := preload("res://scripts/ai/model_catalog.gd")
 const ModelDownloadScript := preload("res://autoload/model_download.gd")
+const Attribution := preload("res://scripts/ai/attribution.gd")
 
 @onready var _current: Label = $Panel/VBox/Current
 @onready var _presets: VBoxContainer = $Panel/VBox/Presets
@@ -27,6 +28,7 @@ var _local_enable: Button = null
 var _local_progress: ProgressBar = null
 var _local_status: Label = null
 var _local_attr: Label = null
+var _local_runtime_attr: Label = null
 var _choice_keys: Array = []
 var _selected_key: String = ""
 var _cancel_armed := false
@@ -153,6 +155,16 @@ func _build_local_ai_section() -> void:
 	_local_attr.name = "LocalAttribution"
 	_local_attr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	$Panel/VBox.add_child(_local_attr)
+
+	# Runtime licensing notice (NobodyWho / EUPL-1.2). The model line above only covers the
+	# downloaded weights; the addon that runs them carries its own terms. Kept in fine print
+	# (12 px) so the Legal/Local AI block still fits the fixed-height panel.
+	_local_runtime_attr = Label.new()
+	_local_runtime_attr.name = "LocalRuntimeAttribution"
+	_local_runtime_attr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_local_runtime_attr.add_theme_font_size_override("font_size", 12)
+	_local_runtime_attr.text = Attribution.runtime_attribution()
+	$Panel/VBox.add_child(_local_runtime_attr)
 
 	_manager = get_node_or_null("/root/ModelDownload")
 	_connect_manager()
@@ -290,9 +302,7 @@ func _refresh_local_ai() -> void:
 	var display_entry: Dictionary = ModelCatalog.REQUIREMENTS.get(display_key, {})
 	prog_size = int(display_entry.get("size_bytes", 0))
 	prog = _manager.last_progress(display_key) if _manager != null else Vector2i(0, 0)
-	_local_attr.text = "%s — License: %s" % [
-		str(entry.get("source", "")), str(entry.get("license", "")),
-	]
+	_local_attr.text = Attribution.model_attribution(entry)
 
 	var download_visible := runtime_shipped
 	var delete_visible := false

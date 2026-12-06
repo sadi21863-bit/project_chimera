@@ -8,9 +8,14 @@
 [ext_resource type="Script" path="res://scripts/ui/archival_backdrop.gd" id="6_backdrop"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_8csuf"]
-vertices = PackedVector2Array(1240, 255, 1240, 680, 1160, 500, 1160, 490, 40, 680, 660, 500, 500, 500, 60, 500, 40, 255, 60, 490, 650, 255, 660, 490, 450, 255, 500, 490, 40, 245, 40, 40, 1240, 40, 450, 245, 1240, 245, 650, 245)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(2, 1, 4, 5), PackedInt32Array(6, 5, 4), PackedInt32Array(7, 6, 4), PackedInt32Array(7, 4, 8, 9), PackedInt32Array(10, 0, 3, 11), PackedInt32Array(9, 8, 12, 13), PackedInt32Array(14, 15, 16, 17), PackedInt32Array(16, 18, 19), PackedInt32Array(17, 16, 19), PackedInt32Array(12, 17, 19, 10, 13), PackedInt32Array(13, 10, 11, 5, 6)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(40, 40, 1240, 40, 1240, 245, 650, 245, 650, 255, 1240, 255, 1240, 680, 40, 680, 40, 255, 450, 255, 450, 245, 40, 245), PackedVector2Array(60, 490, 500, 490, 500, 500, 60, 500), PackedVector2Array(660, 490, 1160, 490, 1160, 500, 660, 500)])
+agent_radius = 28.0
+parsed_geometry_type = 1
+parsed_collision_mask = 1
+source_geometry_mode = 0
+cell_size = 1.0
+vertices = PackedVector2Array(1212, 283, 1212, 652, 1188, 528, 1188, 462, 68, 652, 632, 528, 622, 283, 632, 462, 1212, 68, 1212, 217, 622, 217, 68, 68, 68, 528, 528, 528, 528, 462, 68, 462, 68, 283, 478, 283, 478, 217, 68, 217)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(2, 1, 4, 5), PackedInt32Array(6, 0, 3, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(4, 12, 13), PackedInt32Array(5, 4, 13), PackedInt32Array(7, 5, 13, 14, 6), PackedInt32Array(14, 15, 16, 17), PackedInt32Array(10, 6, 14, 17, 18), PackedInt32Array(11, 10, 18), PackedInt32Array(11, 18, 19)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(40, 40, 1240, 40, 1240, 680, 40, 680)])
 
 [sub_resource type="CircleShape2D" id="door_shape"]
 radius = 20.0

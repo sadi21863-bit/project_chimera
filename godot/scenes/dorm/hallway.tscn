@@ -1,0 +1,292 @@
+[gd_scene load_steps=14 format=4]
+
+[ext_resource type="TileSet" path="res://resources/tilesets/floor.tres" id="ext_1"]
+[ext_resource type="Script" path="res://scenes/dorm/bedroom.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/player/door_trigger.gd" id="ext_3"]
+[ext_resource type="Script" path="res://scripts/player/search_point.gd" id="ext_4"]
+
+[sub_resource type="RectangleShape2D" id="sub_1"]
+size = Vector2(384, 10)
+
+[sub_resource type="RectangleShape2D" id="sub_2"]
+size = Vector2(384, 10)
+
+[sub_resource type="RectangleShape2D" id="sub_3"]
+size = Vector2(10, 96)
+
+[sub_resource type="RectangleShape2D" id="sub_4"]
+size = Vector2(10, 96)
+
+[sub_resource type="CircleShape2D" id="sub_5"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="sub_6"]
+radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="sub_7"]
+size = Vector2(32, 48)
+
+[sub_resource type="RectangleShape2D" id="sub_8"]
+size = Vector2(48, 8)
+
+[sub_resource type="RectangleShape2D" id="sub_9"]
+size = Vector2(16, 24)
+
+[node name="Hallway" type="Node2D"]
+script = ExtResource("ext_2")
+room_id = "hallway"
+display_name = "Hallway"
+
+[node name="Floor" type="TileMapLayer" parent="."]
+modulate = Color(0.95, 0.95, 0.9, 1)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAASAAAAAAAAAAAAAAATAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAVAAAAAAAAAAAAAAAWAAAAAAAAAAAAAAAXAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAALAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAANAAEAAAAAAAAAAAAOAAEAAAAAAAAAAAAPAAEAAAAAAAAAAAAQAAEAAAAAAAAAAAARAAEAAAAAAAAAAAASAAEAAAAAAAAAAAATAAEAAAAAAAAAAAAUAAEAAAAAAAAAAAAVAAEAAAAAAAAAAAAWAAEAAAAAAAAAAAAXAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAKAAIAAAAAAAAAAAALAAIAAAAAAAAAAAAMAAIAAAAAAAAAAAANAAIAAAAAAAAAAAAOAAIAAAAAAAAAAAAPAAIAAAAAAAAAAAAQAAIAAAAAAAAAAAARAAIAAAAAAAAAAAASAAIAAAAAAAAAAAATAAIAAAAAAAAAAAAUAAIAAAAAAAAAAAAVAAIAAAAAAAAAAAAWAAIAAAAAAAAAAAAXAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAAAAAAAAAAASAAMAAAAAAAAAAAATAAMAAAAAAAAAAAAUAAMAAAAAAAAAAAAVAAMAAAAAAAAAAAAWAAMAAAAAAAAAAAAXAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAANAAQAAAAAAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAARAAQAAAAAAAAAAAASAAQAAAAAAAAAAAATAAQAAAAAAAAAAAAUAAQAAAAAAAAAAAAVAAQAAAAAAAAAAAAWAAQAAAAAAAAAAAAXAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAANAAUAAAAAAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAAAAAAAAAAQAAUAAAAAAAAAAAARAAUAAAAAAAAAAAASAAUAAAAAAAAAAAATAAUAAAAAAAAAAAAUAAUAAAAAAAAAAAAVAAUAAAAAAAAAAAAWAAUAAAAAAAAAAAAXAAUAAAAAAAAAAAA=")
+tile_set = ExtResource("ext_1")
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = 152.0
+offset_top = 76.0
+offset_right = 232.0
+offset_bottom = 96.0
+text = "Hallway"
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="North" type="CollisionShape2D" parent="Walls"]
+position = Vector2(192, 5)
+shape = SubResource("sub_1")
+
+[node name="NorthVisual" type="ColorRect" parent="Walls"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 384.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="South" type="CollisionShape2D" parent="Walls"]
+position = Vector2(192, 91)
+shape = SubResource("sub_2")
+
+[node name="SouthVisual" type="ColorRect" parent="Walls"]
+offset_left = 0.0
+offset_top = 86.0
+offset_right = 384.0
+offset_bottom = 96.0
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="West" type="CollisionShape2D" parent="Walls"]
+position = Vector2(5, 48)
+shape = SubResource("sub_3")
+
+[node name="WestVisual" type="ColorRect" parent="Walls"]
+offset_left = 0.0
+offset_top = 10.0
+offset_right = 10.0
+offset_bottom = 86.0
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="East" type="CollisionShape2D" parent="Walls"]
+position = Vector2(379, 48)
+shape = SubResource("sub_4")
+
+[node name="EastVisual" type="ColorRect" parent="Walls"]
+offset_left = 374.0
+offset_top = 10.0
+offset_right = 384.0
+offset_bottom = 86.0
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="DoorToCommon" type="Area2D" parent="."]
+position = Vector2(48, 80)
+script = ExtResource("ext_3")
+dest_id = "common_room"
+dest_label = "the common room"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToCommon"]
+shape = SubResource("sub_5")
+
+[node name="DoorToKitchen" type="Area2D" parent="."]
+position = Vector2(336, 80)
+script = ExtResource("ext_3")
+dest_id = "kitchen"
+dest_label = "the kitchen"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToKitchen"]
+shape = SubResource("sub_5")
+
+[node name="Furniture" type="Node2D" parent="."]
+
+[node name="Locker1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(24, 8)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Locker1"]
+offset_left = -16.0
+offset_top = -24.0
+offset_right = 16.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.4, 0.45, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Locker1"]
+shape = SubResource("sub_7")
+
+[node name="Locker2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(64, 8)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Locker2"]
+offset_left = -16.0
+offset_top = -24.0
+offset_right = 16.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.4, 0.45, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Locker2"]
+shape = SubResource("sub_7")
+
+[node name="Locker3" type="StaticBody2D" parent="Furniture"]
+position = Vector2(104, 8)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Locker3"]
+offset_left = -16.0
+offset_top = -24.0
+offset_right = 16.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.4, 0.45, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Locker3"]
+shape = SubResource("sub_7")
+
+[node name="Locker4" type="StaticBody2D" parent="Furniture"]
+position = Vector2(144, 8)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Locker4"]
+offset_left = -16.0
+offset_top = -24.0
+offset_right = 16.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.4, 0.45, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Locker4"]
+shape = SubResource("sub_7")
+
+[node name="NoticeBoard" type="StaticBody2D" parent="Furniture"]
+position = Vector2(240, 8)
+
+[node name="Visual" type="ColorRect" parent="Furniture/NoticeBoard"]
+offset_left = -24.0
+offset_top = -4.0
+offset_right = 24.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.6, 0.5, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/NoticeBoard"]
+shape = SubResource("sub_8")
+
+[node name="Plant1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(320, 16)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Plant1"]
+offset_left = -8.0
+offset_top = -12.0
+offset_right = 8.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.2, 0.6, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Plant1"]
+shape = SubResource("sub_9")
+
+[node name="Plant2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(352, 16)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Plant2"]
+offset_left = -8.0
+offset_top = -12.0
+offset_right = 8.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.2, 0.6, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Plant2"]
+shape = SubResource("sub_9")
+
+[node name="SearchPoints" type="Node2D" parent="."]
+
+[node name="NoticeBoard" type="Area2D" parent="SearchPoints"]
+position = Vector2(264, 24)
+script = ExtResource("ext_4")
+point_id = "hall_board"
+label = "the noticeboard"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SearchPoints/NoticeBoard"]
+shape = SubResource("sub_6")
+
+[node name="Label" type="Label" parent="SearchPoints/NoticeBoard"]
+offset_left = -20.0
+offset_top = -24.0
+offset_right = 80.0
+offset_bottom = -4.0
+text = "the noticeboard"
+visible = false
+
+[node name="VendingMachine" type="Area2D" parent="SearchPoints"]
+position = Vector2(328, 32)
+script = ExtResource("ext_4")
+point_id = "hallway_vending"
+label = "the vending machine"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SearchPoints/VendingMachine"]
+shape = SubResource("sub_6")
+
+[node name="Label" type="Label" parent="SearchPoints/VendingMachine"]
+offset_left = -20.0
+offset_top = -24.0
+offset_right = 80.0
+offset_bottom = -4.0
+text = "the vending machine"
+visible = false
+
+[node name="Stairs" type="Area2D" parent="SearchPoints"]
+position = Vector2(200, 80)
+script = ExtResource("ext_4")
+point_id = "hallway_stairs"
+label = "the staircase"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SearchPoints/Stairs"]
+shape = SubResource("sub_6")
+
+[node name="Label" type="Label" parent="SearchPoints/Stairs"]
+offset_left = -20.0
+offset_top = -24.0
+offset_right = 80.0
+offset_bottom = -4.0
+text = "the staircase"
+visible = false
+
+[node name="Entrance" type="Area2D" parent="SearchPoints"]
+position = Vector2(120, 24)
+script = ExtResource("ext_4")
+point_id = "dorm_entrance"
+label = "the entrance noticeboard"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SearchPoints/Entrance"]
+shape = SubResource("sub_6")
+
+[node name="Label" type="Label" parent="SearchPoints/Entrance"]
+offset_left = -20.0
+offset_top = -24.0
+offset_right = 80.0
+offset_bottom = -4.0
+text = "the entrance noticeboard"
+visible = false
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(192, 48)

@@ -32,6 +32,7 @@ const ZOOM_MIN := 0.5
 const ZOOM_MAX := 6.0
 const ZOOM_FIT_PADDING := 0.85
 const OUTDOOR_WORLD_SCENE := preload("res://scenes/locations/outdoor_world.tscn")
+const FreeTextRouter = preload("res://scripts/interrogation/free_text_router.gd")
 const OUTDOOR_ENTRY_POSITIONS := {
 	"dorm": Vector2(962.0, 590.0),
 	"university": Vector2(437.0, 200.0),
@@ -44,6 +45,12 @@ var _location = null
 var _outdoor_world: Node2D = null
 var _active_location_id := ""
 var _outdoor_return_positions: Dictionary = {}
+
+## Test seam for the free-text path: when set, the AI client used by `_on_free_text` is this
+## node instead of the AIClient autoload. It only has to expose the public
+## `request_decision(npc_id, context, callback)` contract, so tests can observe the routing
+## without a server, a model, or the NobodyWho extension.
+var ai_client_override: Node = null
 
 
 func _ready() -> void:
@@ -497,18 +504,21 @@ func _on_search_action_selected(point_id: String, _action_id: String, risk: Stri
 
 
 func _on_free_text(suspect_id: String, text: String) -> void:
-	# Hybrid: use the LLM when the AI layer is live, else an authored deflection.
-	if AIClient.use_ai and AIClient.resolve_mode() != AIClient.AiMode.RULE_BASED:
-		var persona: String = str(InterrogationData.SUSPECTS.get(suspect_id, {}).get("persona", ""))
-		AIClient._local_decide(suspect_id, {"name": suspect_id, "personality": persona,
-			"schedule_goal": "answer the detective", "current_room": "", "nearby_npcs": [],
-			"recent_events": [text], "secrets": []}, func(resp):
-			var action: Dictionary = resp.get("action", {})
-			var line: String = str(action.get("text", action.get("reason", "")))
-			_interrogation.show_response(line if line != "" else "I won't dignify that.")
-		)
-	else:
-		_interrogation.show_response("Ask me something specific, detective.")
+	# Mode-aware routing: the PUBLIC AIClient.request_decision() honours the effective mode
+	# (SERVER -> LOCAL -> RULE_BASED). This used to call the PRIVATE AIClient._local_decide(),
+	# so a SERVER-backed game answered free-text questions locally (or not at all) while the HUD
+	# reported SERVER - and the action's `reason` (e.g. "schedule fallback") could be rendered
+	# as a suspect's spoken line. The router only ever speaks `action.text` and falls back to
+	# an authored per-persona deflection for every other outcome.
+	_interrogation.show_response(FreeTextRouter.PENDING_LINE)
+	FreeTextRouter.request_line(_ai_client(), suspect_id, text, func(line: String) -> void:
+		_interrogation.show_response(line)
+	)
+
+
+## The AI client used by the free-text path: the AIClient autoload unless a test injects one.
+func _ai_client() -> Node:
+	return ai_client_override if ai_client_override != null else AIClient
 
 
 func get_world_save_data() -> Dictionary:

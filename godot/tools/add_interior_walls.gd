@@ -133,6 +133,11 @@ func _outer_boundary_with_notches() -> PackedVector2Array:
 
 
 func _rebuild_nav_mesh(root: Node) -> void:
+	push_warning(
+		"add_interior_walls: this writes a navmesh with agent_radius = 0 (outlines flush "
+		+ "with the walls). A 20 px NPC body will wedge on wall corners. After running "
+		+ "this tool, re-bake with: godot --headless --path godot "
+		+ "--script res://tests/_bake_navmesh.gd")
 	var nav_region: NavigationRegion2D = root.get_node("NavigationRegion2D")
 	var navpoly := NavigationPolygon.new()
 

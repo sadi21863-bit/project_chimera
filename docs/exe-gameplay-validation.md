@@ -361,9 +361,47 @@ ERROR: The InputMap action "notebook" doesn't exist. Did you mean "toggle_notebo
    `riley` at (639,272)). The `CharacterBody2D` is physically blocked, so
    `move_and_slide()` cannot progress → `_navigating` stays true → the root
    selector never reaches the AIBranch → the NPC is never AI-eligible. The nav
-   mesh itself is present (20 vertices / 12 polygons). This is a world/collision
-   issue, independent of CHI-003, and it explains the identical symptom in the
-   2026-10-15 build (Part 1).
+   mesh itself was present (20 vertices / 12 polygons), which is why the mesh was
+   initially — wrongly — ruled out; see the root cause below. This is a
+   world/collision issue, independent of CHI-003, and it explains the identical
+   symptom in the 2026-10-15 build (Part 1).
+
+   **Root cause (2026-10-31): the navigation mesh, not the body controller.**
+   The `NavigationPolygon` in `crestwood_hall.tscn` was authored flush against the
+   wall faces — its outlines sat exactly on `y=490/500` and `x=500/660` with no
+   `agent_radius`. An NPC is a 20 px-radius circle whose `NavigationAgent2D`
+   follows a path to within `path_desired_distance` (4 px) of the mesh boundary,
+   so the body centre was driven to ~4 px from a wall: the circle overlapped the
+   wall by ~16 px and got pinned tangentially on the wall's corner. Pathfinding
+   was healthy throughout (`is_target_reachable=true`, next waypoint 12–20 px
+   away) because the path existed — it just was not physically followable.
+
+   Measured against the real scene with a probe body identical to `npc.tscn`,
+   **45 of 48 bedroom ↔ shared-room pairs were physically untraversable**, and
+   every stop was exactly on a wall corner: `(500.0, 520.07)` for west-side
+   bedrooms, `(660.0, 520.07)` for east-side, `(449.8, 224.93)` and
+   `(650.1, 224.93)` upstairs. The first two reproduce the field positions
+   recorded above for `alex` (500,520) and `riley` (639,272) to within a pixel,
+   which confirms this is the same failure.
+
+   **Fix:** the mesh is now baked from the scene's own `StaticBody2D` wall
+   colliders with `NavigationPolygon.agent_radius = 28` (body radius 20 + 8 px
+   slack), so the boundary is inset from every wall. Re-bake with
+   `godot/tests/_bake_navmesh.gd`.
+
+   **Second, smaller blocker found by the same probe:** after the mesh fix, 45 of
+   the 48 pairs were traversable and the remaining 3 were the pairs targeting
+   `hallway` — blocked not by geometry but by the `Detective` player body, which
+   spawns exactly on the `hallway` marker and shared physics layer 1 with the
+   walls, so NPCs (mask 1) collided with it. The player is now on its own layer
+   (`layer_3 = "player"`, `collision_layer = 4`, mask still 1 for walls), which
+   also fixes an existing asymmetry: NPCs were blocked by the player while the
+   player walked through NPCs. `hallway` matters because it is heavily scheduled
+   — jordan rehearses there 09:00-12:00 and 12:30-16:00, casey roams it at night,
+   and the RA does rounds there.
+
+   After both fixes all 48 pairs are traversable.
+   Regression test: `godot/tests/test_nav_reachability.gd`.
 2. **The rule-based fallback drags every bedroom-dwelling NPC to `bedroom_1`.**
    `_fallback_action()` maps any schedule goal containing "bedroom" to
    `bedroom_1` regardless of whose bedroom it is, so the AI keeps pulling
@@ -371,6 +409,10 @@ ERROR: The InputMap action "notebook" doesn't exist. Did you mean "toggle_notebo
    back — 29 "decided to move to bedroom_1" lines and 6 round trips for casey
    alone within 5 game hours. A wart in the fallback (not a pipeline bug), but
    it makes the RULE_BASED simulation churn.
+   **Fixed (2026-10-31):** `ai_client.gd::_fallback_action()` now honours a goal
+   that names a specific room, resolves a generic "go to the bedroom" to the
+   NPC's own current room, and turns "already there" into an idle — it never
+   invents a destination. Covered by `godot/tests/test_fallback_action.gd`.
 3. **Time-to-bridge-ready grew**: 113 s in the first run of the new build (cold
    shader cache) and 66 s in the next, versus 26–54 s for the 2026-10-15 build.
    Possibly the `LocalAI` autoload or new asset shader compilation — worth
@@ -402,9 +444,16 @@ ERROR: The InputMap action "notebook" doesn't exist. Did you mean "toggle_notebo
 
 ### Still open (outside this validation)
 
-- The navigation wedge (anomaly 1) is the biggest remaining gameplay defect —
-  it silently removes NPCs from the AI loop. It needs its own fix + regression test.
-- The `bedroom_1` fallback mapping (anomaly 2) should key off the NPC's own bedroom.
+- ~~The navigation wedge (anomaly 1)~~ — **fixed 2026-10-31.** Root cause was the
+  navigation mesh being authored flush against the walls (zero `agent_radius`);
+  it is now baked with `agent_radius = 28`. Regression test:
+  `godot/tests/test_nav_reachability.gd`.
+- ~~The `Detective` player body blocking NPCs~~ — **fixed 2026-10-31.** The player
+  body was on layer 1 (the wall layer), so NPCs collided with it; it now has its
+  own `player` layer. See anomaly 1.
+- ~~The `bedroom_1` fallback mapping (anomaly 2)~~ — **fixed 2026-10-31**, see
+  anomaly 2.
 - Assertion (c) would be stronger with a SERVER-mode run so raw request counts
   are visible.
-- The `notebook` InputMap typo is a one-line UI-layer fix.
+- `toggle_notebook` was recorded above as an InputMap typo, but it is not one:
+  `project.godot` defines `toggle_notebook` and `main.gd` reads the same name.

@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3 uid="uid://c1234567891"]
+
+[ext_resource type="Script" path="res://scenes/ui/npc_relationship_row.gd" id="1"]
+
+[node name="HBoxContainer" type="HBoxContainer"]
+script = ExtResource("1")
+custom_minimum_size = Vector2(400, 30)
+
+[node name="Name" type="Label" parent="."]
+custom_minimum_size = Vector2(100, 0)
+text = "Name"
+
+[node name="Trust" type="Label" parent="."]
+custom_minimum_size = Vector2(60, 0)
+text = "T: 50%"
+
+[node name="Suspicion" type="Label" parent="."]
+custom_minimum_size = Vector2(60, 0)
+text = "S: 30%"
+
+[node name="Cooperation" type="Label" parent="."]
+custom_minimum_size = Vector2(60, 0)
+text = "C: 50%"
+
+[node name="Status" type="Label" parent="."]
+custom_minimum_size = Vector2(80, 0)
+text = "Neutral"

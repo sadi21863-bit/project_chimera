@@ -1,0 +1,6602 @@
+{
+  "pid": 12364,
+  "baseline": {
+    "state": {
+      "day": 1,
+      "discovered_clues": [
+        "clue_keys",
+        "clue_pills",
+        "clue_wiring",
+        "clue_camera",
+        "clue_rehearsal",
+        "clue_moved_object",
+        "clue_sketch"
+      ],
+      "evidence_count": 7,
+      "hour": 7.0,
+      "location": "dorm",
+      "phase": 0,
+      "standing": {
+        "alex": -0.3,
+        "casey": 0.0,
+        "jordan": 0.0,
+        "morgan": -0.3,
+        "riley": 0.0,
+        "sam": 0.5
+      }
+    },
+    "ai": [
+      "RULE_BASED",
+      "RULE",
+      false,
+      false,
+      0,
+      0,
+      0,
+      false,
+      ""
+    ],
+    "log_lines": 5
+  },
+  "post_choice_state": {
+    "day": 1,
+    "discovered_clues": [
+      "clue_keys",
+      "clue_pills",
+      "clue_wiring",
+      "clue_camera",
+      "clue_rehearsal",
+      "clue_moved_object",
+      "clue_sketch"
+    ],
+    "evidence_count": 7,
+    "hour": 7.05,
+    "location": "dorm",
+    "phase": 1,
+    "standing": {
+      "alex": -0.3,
+      "casey": 0.0,
+      "jordan": 0.0,
+      "morgan": -0.3,
+      "riley": 0.0,
+      "sam": 0.5
+    }
+  },
+  "final_ai": [
+    "RULE_BASED",
+    "RULE",
+    false,
+    false,
+    0,
+    0,
+    0,
+    false,
+    ""
+  ],
+  "first_decision": {
+    "jordan": {
+      "t": 35.93,
+      "game": {
+        "day": 1,
+        "hour": 7.13333333333333
+      },
+      "seq": 0
+    },
+    "sam": {
+      "t": 35.93,
+      "game": {
+        "day": 1,
+        "hour": 7.13333333333333
+      },
+      "seq": 0
+    },
+    "casey": {
+      "t": 35.93,
+      "game": {
+        "day": 1,
+        "hour": 7.13333333333333
+      },
+      "seq": 0
+    },
+    "morgan": {
+      "t": 41.46,
+      "game": {
+        "day": 1,
+        "hour": 7.23333333333333
+      },
+      "seq": 0
+    },
+    "alex": {
+      "t": 46.91,
+      "game": {
+        "day": 1,
+        "hour": 7.31666666666667
+      },
+      "seq": 0
+    },
+    "riley": {
+      "t": 52.35,
+      "game": {
+        "day": 1,
+        "hour": 7.4
+      },
+      "seq": 0
+    }
+  },
+  "seq_history": {
+    "alex": [
+      [
+        35.93,
+        -2
+      ],
+      [
+        41.46,
+        -2
+      ],
+      [
+        46.91,
+        0
+      ],
+      [
+        52.35,
+        0
+      ],
+      [
+        57.79,
+        1
+      ],
+      [
+        63.23,
+        1
+      ],
+      [
+        68.68,
+        2
+      ],
+      [
+        74.09,
+        2
+      ],
+      [
+        79.56,
+        3
+      ],
+      [
+        85.19,
+        3
+      ],
+      [
+        90.59,
+        3
+      ],
+      [
+        96.05,
+        4
+      ],
+      [
+        101.49,
+        4
+      ],
+      [
+        106.91,
+        5
+      ],
+      [
+        112.36,
+        5
+      ],
+      [
+        117.81,
+        6
+      ],
+      [
+        123.26,
+        6
+      ],
+      [
+        128.72,
+        7
+      ],
+      [
+        134.26,
+        8
+      ],
+      [
+        139.86,
+        8
+      ],
+      [
+        145.31,
+        9
+      ],
+      [
+        150.96,
+        9
+      ],
+      [
+        156.39,
+        10
+      ],
+      [
+        161.81,
+        10
+      ],
+      [
+        167.28,
+        11
+      ],
+      [
+        172.74,
+        11
+      ],
+      [
+        178.36,
+        12
+      ],
+      [
+        183.81,
+        13
+      ],
+      [
+        189.33,
+        13
+      ],
+      [
+        194.76,
+        14
+      ],
+      [
+        200.53,
+        14
+      ],
+      [
+        206.04,
+        15
+      ],
+      [
+        211.51,
+        15
+      ],
+      [
+        217.02,
+        15
+      ],
+      [
+        222.68,
+        16
+      ],
+      [
+        229.55,
+        16
+      ],
+      [
+        235.38,
+        17
+      ],
+      [
+        240.96,
+        18
+      ],
+      [
+        247.28,
+        18
+      ],
+      [
+        253.14,
+        19
+      ],
+      [
+        258.81,
+        19
+      ],
+      [
+        264.64,
+        20
+      ],
+      [
+        270.48,
+        21
+      ],
+      [
+        276.18,
+        21
+      ],
+      [
+        281.99,
+        22
+      ],
+      [
+        288.66,
+        22
+      ],
+      [
+        294.33,
+        23
+      ],
+      [
+        300.55,
+        24
+      ],
+      [
+        306.37,
+        24
+      ],
+      [
+        312.15,
+        25
+      ],
+      [
+        319.26,
+        25
+      ],
+      [
+        324.96,
+        26
+      ],
+      [
+        330.66,
+        26
+      ]
+    ],
+    "jordan": [
+      [
+        35.93,
+        0
+      ],
+      [
+        41.46,
+        0
+      ],
+      [
+        46.91,
+        1
+      ],
+      [
+        52.35,
+        1
+      ],
+      [
+        57.79,
+        2
+      ],
+      [
+        63.23,
+        3
+      ],
+      [
+        68.68,
+        3
+      ],
+      [
+        74.09,
+        4
+      ],
+      [
+        79.56,
+        4
+      ],
+      [
+        85.19,
+        5
+      ],
+      [
+        90.59,
+        5
+      ],
+      [
+        96.05,
+        5
+      ],
+      [
+        101.49,
+        6
+      ],
+      [
+        106.91,
+        6
+      ],
+      [
+        112.36,
+        7
+      ],
+      [
+        117.81,
+        7
+      ],
+      [
+        123.26,
+        7
+      ],
+      [
+        128.72,
+        7
+      ],
+      [
+        134.26,
+        8
+      ],
+      [
+        139.86,
+        8
+      ],
+      [
+        145.31,
+        9
+      ],
+      [
+        150.96,
+        9
+      ],
+      [
+        156.39,
+        10
+      ],
+      [
+        161.81,
+        10
+      ],
+      [
+        167.28,
+        11
+      ],
+      [
+        172.74,
+        12
+      ],
+      [
+        178.36,
+        12
+      ],
+      [
+        183.81,
+        13
+      ],
+      [
+        189.33,
+        13
+      ],
+      [
+        194.76,
+        14
+      ],
+      [
+        200.53,
+        14
+      ],
+      [
+        206.04,
+        15
+      ],
+      [
+        211.51,
+        15
+      ],
+      [
+        217.02,
+        16
+      ],
+      [
+        222.68,
+        17
+      ],
+      [
+        229.55,
+        17
+      ],
+      [
+        235.38,
+        18
+      ],
+      [
+        240.96,
+        18
+      ],
+      [
+        247.28,
+        19
+      ],
+      [
+        253.14,
+        20
+      ],
+      [
+        258.81,
+        20
+      ],
+      [
+        264.64,
+        21
+      ],
+      [
+        270.48,
+        21
+      ],
+      [
+        276.18,
+        22
+      ],
+      [
+        281.99,
+        22
+      ],
+      [
+        288.66,
+        23
+      ],
+      [
+        294.33,
+        24
+      ],
+      [
+        300.55,
+        24
+      ],
+      [
+        306.37,
+        25
+      ],
+      [
+        312.15,
+        25
+      ],
+      [
+        319.26,
+        26
+      ],
+      [
+        324.96,
+        27
+      ],
+      [
+        330.66,
+        27
+      ]
+    ],
+    "sam": [
+      [
+        35.93,
+        0
+      ],
+      [
+        41.46,
+        0
+      ],
+      [
+        46.91,
+        1
+      ],
+      [
+        52.35,
+        1
+      ],
+      [
+        57.79,
+        2
+      ],
+      [
+        63.23,
+        3
+      ],
+      [
+        68.68,
+        3
+      ],
+      [
+        74.09,
+        4
+      ],
+      [
+        79.56,
+        4
+      ],
+      [
+        85.19,
+        5
+      ],
+      [
+        90.59,
+        5
+      ],
+      [
+        96.05,
+        6
+      ],
+      [
+        101.49,
+        6
+      ],
+      [
+        106.91,
+        7
+      ],
+      [
+        112.36,
+        7
+      ],
+      [
+        117.81,
+        8
+      ],
+      [
+        123.26,
+        9
+      ],
+      [
+        128.72,
+        9
+      ],
+      [
+        134.26,
+        10
+      ],
+      [
+        139.86,
+        10
+      ],
+      [
+        145.31,
+        11
+      ],
+      [
+        150.96,
+        11
+      ],
+      [
+        156.39,
+        12
+      ],
+      [
+        161.81,
+        12
+      ],
+      [
+        167.28,
+        13
+      ],
+      [
+        172.74,
+        13
+      ],
+      [
+        178.36,
+        14
+      ],
+      [
+        183.81,
+        15
+      ],
+      [
+        189.33,
+        15
+      ],
+      [
+        194.76,
+        16
+      ],
+      [
+        200.53,
+        16
+      ],
+      [
+        206.04,
+        17
+      ],
+      [
+        211.51,
+        17
+      ],
+      [
+        217.02,
+        18
+      ],
+      [
+        222.68,
+        18
+      ],
+      [
+        229.55,
+        19
+      ],
+      [
+        235.38,
+        20
+      ],
+      [
+        240.96,
+        20
+      ],
+      [
+        247.28,
+        21
+      ],
+      [
+        253.14,
+        21
+      ],
+      [
+        258.81,
+        22
+      ],
+      [
+        264.64,
+        23
+      ],
+      [
+        270.48,
+        23
+      ],
+      [
+        276.18,
+        23
+      ],
+      [
+        281.99,
+        24
+      ],
+      [
+        288.66,
+        24
+      ],
+      [
+        294.33,
+        25
+      ],
+      [
+        300.55,
+        25
+      ],
+      [
+        306.37,
+        26
+      ],
+      [
+        312.15,
+        26
+      ],
+      [
+        319.26,
+        27
+      ],
+      [
+        324.96,
+        28
+      ],
+      [
+        330.66,
+        28
+      ]
+    ],
+    "riley": [
+      [
+        35.93,
+        -2
+      ],
+      [
+        41.46,
+        -2
+      ],
+      [
+        46.91,
+        -2
+      ],
+      [
+        52.35,
+        0
+      ],
+      [
+        57.79,
+        0
+      ],
+      [
+        63.23,
+        0
+      ],
+      [
+        68.68,
+        1
+      ],
+      [
+        74.09,
+        2
+      ],
+      [
+        79.56,
+        2
+      ],
+      [
+        85.19,
+        3
+      ],
+      [
+        90.59,
+        3
+      ],
+      [
+        96.05,
+        3
+      ],
+      [
+        101.49,
+        3
+      ],
+      [
+        106.91,
+        4
+      ],
+      [
+        112.36,
+        4
+      ],
+      [
+        117.81,
+        5
+      ],
+      [
+        123.26,
+        5
+      ],
+      [
+        128.72,
+        6
+      ],
+      [
+        134.26,
+        7
+      ],
+      [
+        139.86,
+        7
+      ],
+      [
+        145.31,
+        8
+      ],
+      [
+        150.96,
+        8
+      ],
+      [
+        156.39,
+        9
+      ],
+      [
+        161.81,
+        9
+      ],
+      [
+        167.28,
+        10
+      ],
+      [
+        172.74,
+        10
+      ],
+      [
+        178.36,
+        11
+      ],
+      [
+        183.81,
+        12
+      ],
+      [
+        189.33,
+        12
+      ],
+      [
+        194.76,
+        13
+      ],
+      [
+        200.53,
+        13
+      ],
+      [
+        206.04,
+        14
+      ],
+      [
+        211.51,
+        14
+      ],
+      [
+        217.02,
+        15
+      ],
+      [
+        222.68,
+        15
+      ],
+      [
+        229.55,
+        16
+      ],
+      [
+        235.38,
+        17
+      ],
+      [
+        240.96,
+        17
+      ],
+      [
+        247.28,
+        18
+      ],
+      [
+        253.14,
+        18
+      ],
+      [
+        258.81,
+        19
+      ],
+      [
+        264.64,
+        20
+      ],
+      [
+        270.48,
+        20
+      ],
+      [
+        276.18,
+        21
+      ],
+      [
+        281.99,
+        21
+      ],
+      [
+        288.66,
+        22
+      ],
+      [
+        294.33,
+        23
+      ],
+      [
+        300.55,
+        23
+      ],
+      [
+        306.37,
+        24
+      ],
+      [
+        312.15,
+        24
+      ],
+      [
+        319.26,
+        25
+      ],
+      [
+        324.96,
+        26
+      ],
+      [
+        330.66,
+        26
+      ]
+    ],
+    "morgan": [
+      [
+        35.93,
+        -2
+      ],
+      [
+        41.46,
+        0
+      ],
+      [
+        46.91,
+        0
+      ],
+      [
+        52.35,
+        1
+      ],
+      [
+        57.79,
+        1
+      ],
+      [
+        63.23,
+        2
+      ],
+      [
+        68.68,
+        2
+      ],
+      [
+        74.09,
+        3
+      ],
+      [
+        79.56,
+        3
+      ],
+      [
+        85.19,
+        4
+      ],
+      [
+        90.59,
+        4
+      ],
+      [
+        96.05,
+        5
+      ],
+      [
+        101.49,
+        5
+      ],
+      [
+        106.91,
+        6
+      ],
+      [
+        112.36,
+        7
+      ],
+      [
+        117.81,
+        7
+      ],
+      [
+        123.26,
+        8
+      ],
+      [
+        128.72,
+        8
+      ],
+      [
+        134.26,
+        9
+      ],
+      [
+        139.86,
+        9
+      ],
+      [
+        145.31,
+        10
+      ],
+      [
+        150.96,
+        10
+      ],
+      [
+        156.39,
+        11
+      ],
+      [
+        161.81,
+        11
+      ],
+      [
+        167.28,
+        12
+      ],
+      [
+        172.74,
+        13
+      ],
+      [
+        178.36,
+        13
+      ],
+      [
+        183.81,
+        14
+      ],
+      [
+        189.33,
+        14
+      ],
+      [
+        194.76,
+        15
+      ],
+      [
+        200.53,
+        15
+      ],
+      [
+        206.04,
+        16
+      ],
+      [
+        211.51,
+        16
+      ],
+      [
+        217.02,
+        17
+      ],
+      [
+        222.68,
+        18
+      ],
+      [
+        229.55,
+        18
+      ],
+      [
+        235.38,
+        19
+      ],
+      [
+        240.96,
+        19
+      ],
+      [
+        247.28,
+        20
+      ],
+      [
+        253.14,
+        21
+      ],
+      [
+        258.81,
+        21
+      ],
+      [
+        264.64,
+        22
+      ],
+      [
+        270.48,
+        22
+      ],
+      [
+        276.18,
+        22
+      ],
+      [
+        281.99,
+        23
+      ],
+      [
+        288.66,
+        23
+      ],
+      [
+        294.33,
+        24
+      ],
+      [
+        300.55,
+        24
+      ],
+      [
+        306.37,
+        25
+      ],
+      [
+        312.15,
+        25
+      ],
+      [
+        319.26,
+        26
+      ],
+      [
+        324.96,
+        27
+      ],
+      [
+        330.66,
+        27
+      ]
+    ],
+    "casey": [
+      [
+        35.93,
+        0
+      ],
+      [
+        41.46,
+        0
+      ],
+      [
+        46.91,
+        1
+      ],
+      [
+        52.35,
+        2
+      ],
+      [
+        57.79,
+        2
+      ],
+      [
+        63.23,
+        3
+      ],
+      [
+        68.68,
+        3
+      ],
+      [
+        74.09,
+        4
+      ],
+      [
+        79.56,
+        4
+      ],
+      [
+        85.19,
+        5
+      ],
+      [
+        90.59,
+        5
+      ],
+      [
+        96.05,
+        6
+      ],
+      [
+        101.49,
+        6
+      ],
+      [
+        106.91,
+        7
+      ],
+      [
+        112.36,
+        7
+      ],
+      [
+        117.81,
+        8
+      ],
+      [
+        123.26,
+        9
+      ],
+      [
+        128.72,
+        9
+      ],
+      [
+        134.26,
+        10
+      ],
+      [
+        139.86,
+        10
+      ],
+      [
+        145.31,
+        11
+      ],
+      [
+        150.96,
+        11
+      ],
+      [
+        156.39,
+        11
+      ],
+      [
+        161.81,
+        11
+      ],
+      [
+        167.28,
+        12
+      ],
+      [
+        172.74,
+        13
+      ],
+      [
+        178.36,
+        13
+      ],
+      [
+        183.81,
+        14
+      ],
+      [
+        189.33,
+        14
+      ],
+      [
+        194.76,
+        15
+      ],
+      [
+        200.53,
+        15
+      ],
+      [
+        206.04,
+        16
+      ],
+      [
+        211.51,
+        16
+      ],
+      [
+        217.02,
+        17
+      ],
+      [
+        222.68,
+        18
+      ],
+      [
+        229.55,
+        18
+      ],
+      [
+        235.38,
+        19
+      ],
+      [
+        240.96,
+        19
+      ],
+      [
+        247.28,
+        20
+      ],
+      [
+        253.14,
+        21
+      ],
+      [
+        258.81,
+        21
+      ],
+      [
+        264.64,
+        22
+      ],
+      [
+        270.48,
+        22
+      ],
+      [
+        276.18,
+        23
+      ],
+      [
+        281.99,
+        23
+      ],
+      [
+        288.66,
+        24
+      ],
+      [
+        294.33,
+        25
+      ],
+      [
+        300.55,
+        25
+      ],
+      [
+        306.37,
+        26
+      ],
+      [
+        312.15,
+        27
+      ],
+      [
+        319.26,
+        27
+      ],
+      [
+        324.96,
+        28
+      ],
+      [
+        330.66,
+        28
+      ]
+    ]
+  },
+  "new_log_lines": [
+    "[07:07 Day 1] Morgan could not reach common_room - movement blocked",
+    "[07:10 Day 1] Alex could not reach kitchen - movement blocked",
+    "[07:12 Day 1] Morgan moving to common_room",
+    "[07:15 Day 1] Riley could not reach bathroom - movement blocked",
+    "[07:15 Day 1] Alex moving to kitchen",
+    "[07:20 Day 1] Riley moving to bathroom",
+    "[07:27 Day 1] Morgan moving to common_room",
+    "[07:29 Day 1] Morgan decided to move to common_room",
+    "[07:30 Day 1] Alex moving to hallway",
+    "[07:30 Day 1] Riley moving to kitchen",
+    "[07:35 Day 1] Alex could not reach hallway - movement blocked",
+    "[07:35 Day 1] Alex decided to move to kitchen",
+    "[07:36 Day 1] Riley decided to move to bathroom",
+    "[07:36 Day 1] Riley arrived at kitchen",
+    "[07:50 Day 1] Alex moving to hallway",
+    "[07:55 Day 1] Alex moving to hallway",
+    "[08:00 Day 1] Jordan moving to bathroom",
+    "[08:00 Day 1] Riley moving to common_room",
+    "[08:00 Day 1] Alex could not reach hallway - movement blocked",
+    "[08:00 Day 1] Alex decided to move to hallway",
+    "[08:08 Day 1] Jordan could not reach bathroom - movement blocked",
+    "[08:09 Day 1] Riley could not reach common_room - movement blocked",
+    "[08:13 Day 1] Jordan moving to bathroom",
+    "[08:16 Day 1] Riley moving to common_room",
+    "[08:18 Day 1] Riley decided to move to common_room",
+    "[08:28 Day 1] Jordan moving to bathroom",
+    "[08:37 Day 1] Jordan could not reach kitchen - movement blocked",
+    "[08:37 Day 1] Jordan decided to move to bathroom",
+    "[08:52 Day 1] Jordan moving to kitchen",
+    "[08:57 Day 1] Jordan moving to kitchen",
+    "[08:59 Day 1] Jordan decided to move to kitchen",
+    "[09:00 Day 1] Jordan arrived at hallway",
+    "[09:00 Day 1] Morgan arrived at bedroom_5",
+    "[09:00 Day 1] Casey moving to kitchen",
+    "[09:09 Day 1] Casey could not reach kitchen - movement blocked",
+    "[09:14 Day 1] Casey moving to kitchen",
+    "[09:29 Day 1] Casey moving to kitchen",
+    "[10:00 Day 1] Alex moving to common_room",
+    "[10:06 Day 1] Alex could not reach common_room - movement blocked",
+    "[10:22 Day 1] Alex moving to common_room",
+    "[10:24 Day 1] Alex decided to move to common_room",
+    "[11:00 Day 1] Sam moving to kitchen",
+    "[11:00 Day 1] Morgan moving to kitchen",
+    "[11:07 Day 1] Sam could not reach kitchen - movement blocked",
+    "[11:07 Day 1] Morgan could not reach kitchen - movement blocked",
+    "[11:12 Day 1] Morgan moving to kitchen",
+    "[11:13 Day 1] Sam moving to kitchen",
+    "[11:27 Day 1] Sam moving to kitchen",
+    "[11:27 Day 1] Morgan moving to kitchen",
+    "[11:32 Day 1] Morgan decided to move to kitchen",
+    "[11:32 Day 1] Morgan arrived at common_room",
+    "[12:00 Day 1] Alex moving to kitchen",
+    "[12:00 Day 1] Jordan moving to kitchen",
+    "[12:00 Day 1] Riley moving to kitchen",
+    "[12:00 Day 1] Jordan arrived at kitchen"
+  ],
+  "final_npcs": {
+    "/root/Main/LocationHost/CrestwoodHall/NPCs/NPC": [
+      "alex",
+      "common_room",
+      false,
+      false,
+      470.002685546875,
+      245.000137329102,
+      {
+        "action": "idle",
+        "reason": "schedule fallback"
+      },
+      "rule_based",
+      27,
+      "3",
+      "0.39208600000002"
+    ],
+    "/root/Main/LocationHost/CrestwoodHall/NPCs/@CharacterBody2D@74": null,
+    "/root/Main/LocationHost/CrestwoodHall/NPCs/@CharacterBody2D@75": [
+      "sam",
+      "bedroom_3",
+      true,
+      true,
+      499.999786376953,
+      520.066528320313,
+      {
+        "action": "idle",
+        "reason": "schedule fallback"
+      },
+      "rule_based",
+      29,
+      "2",
+      "1.17569833333336"
+    ],
+    "/root/Main/LocationHost/CrestwoodHall/NPCs/@CharacterBody2D@76": [
+      "riley",
+      "common_room",
+      false,
+      false,
+      470.002685546875,
+      245.000137329102,
+      {
+        "action": "move",
+        "target_room": "kitchen",
+        "reason": "schedule fallback"
+      },
+      "rule_based",
+      27,
+      "3",
+      "3.88325933333334"
+    ],
+    "/root/Main/LocationHost/CrestwoodHall/NPCs/@CharacterBody2D@77": [
+      "morgan",
+      "common_room",
+      false,
+      false,
+      142.955978393555,
+      140.802978515625,
+      {
+        "action": "idle",
+        "reason": "schedule fallback"
+      },
+      "rule_based",
+      28,
+      "2",
+      "2.44165600000001"
+    ],
+    "/root/Main/LocationHost/CrestwoodHall/NPCs/@CharacterBody2D@78": [
+      "casey",
+      "bedroom_6",
+      true,
+      true,
+      470.002685546875,
+      245.000137329102,
+      {
+        "action": "idle",
+        "reason": "schedule fallback"
+      },
+      "rule_based",
+      29,
+      "2",
+      "0.77505133333336"
+    ]
+  },
+  "ui_probe": {
+    "panel_lookup": "InterrogationPanel:<CanvasLayer#92694120184>",
+    "examine": {
+      "clue_id": "clue_keys",
+      "discovered": true
+    },
+    "open": "<null>",
+    "evidence_strip": "Expected ',' or ']'",
+    "set_input": {
+      "error": "node not found"
+    },
+    "submit": "<null>",
+    "response_samples": [
+      "",
+      "",
+      ""
+    ],
+    "final_panel": [
+      "",
+      1
+    ]
+  },
+  "samples": [
+    {
+      "t": 35.93,
+      "game": {
+        "day": 1,
+        "hour": 7.13333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "bedroom_1",
+          "nav": true,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "MISSING",
+          "source": "MISSING",
+          "seq": -2,
+          "leaf_state": "0",
+          "gate_cd": "0.0"
+        },
+        "jordan": {
+          "room": "bedroom_2",
+          "nav": false,
+          "action_running": false,
+          "x": 280.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 0,
+          "leaf_state": "3",
+          "gate_cd": "1.43451733333334"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 0,
+          "leaf_state": "3",
+          "gate_cd": "1.38451933333334"
+        },
+        "riley": {
+          "room": "bedroom_4",
+          "nav": true,
+          "action_running": false,
+          "x": 639.291320800781,
+          "y": 271.970245361328,
+          "action": "MISSING",
+          "source": "MISSING",
+          "seq": -2,
+          "leaf_state": "0",
+          "gate_cd": "0.0"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 660.003295898438,
+          "y": 520.066528320313,
+          "action": "MISSING",
+          "source": "MISSING",
+          "seq": -2,
+          "leaf_state": "2",
+          "gate_cd": "3.20133800000001"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 0,
+          "leaf_state": "3",
+          "gate_cd": "1.16786133333334"
+        }
+      },
+      "new_log": [
+        "[07:07 Day 1] Morgan could not reach common_room - movement blocked"
+      ]
+    },
+    {
+      "t": 41.46,
+      "game": {
+        "day": 1,
+        "hour": 7.23333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "bedroom_1",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "MISSING",
+          "source": "MISSING",
+          "seq": -2,
+          "leaf_state": "2",
+          "gate_cd": "1.51680600000003"
+        },
+        "jordan": {
+          "room": "bedroom_2",
+          "nav": false,
+          "action_running": false,
+          "x": 280.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 0,
+          "leaf_state": "2",
+          "gate_cd": "0.95016200000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 0,
+          "leaf_state": "2",
+          "gate_cd": "0.90016400000002"
+        },
+        "riley": {
+          "room": "bedroom_4",
+          "nav": true,
+          "action_running": false,
+          "x": 639.268859863281,
+          "y": 271.880523681641,
+          "action": "MISSING",
+          "source": "MISSING",
+          "seq": -2,
+          "leaf_state": "0",
+          "gate_cd": "0.0"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": true,
+          "action_running": true,
+          "x": 640.049072265625,
+          "y": 502.151641845703,
+          "action": "{'action': 'move', 'target_room': 'common_room', 'reason': 'schedule f",
+          "source": "rule_based",
+          "seq": 0,
+          "leaf_state": "3",
+          "gate_cd": "2.75009000000002"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 0,
+          "leaf_state": "2",
+          "gate_cd": "0.71683800000002"
+        }
+      },
+      "new_log": [
+        "[07:10 Day 1] Alex could not reach kitchen - movement blocked",
+        "[07:12 Day 1] Morgan moving to common_room"
+      ]
+    },
+    {
+      "t": 46.91,
+      "game": {
+        "day": 1,
+        "hour": 7.31666666666667
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "bedroom_1",
+          "nav": true,
+          "action_running": true,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 0,
+          "leaf_state": "3",
+          "gate_cd": "1.08349000000002"
+        },
+        "jordan": {
+          "room": "bedroom_2",
+          "nav": false,
+          "action_running": false,
+          "x": 280.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 1,
+          "leaf_state": "3",
+          "gate_cd": "0.51684600000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 1,
+          "leaf_state": "3",
+          "gate_cd": "0.46684800000002"
+        },
+        "riley": {
+          "room": "bedroom_4",
+          "nav": false,
+          "action_running": false,
+          "x": 639.268859863281,
+          "y": 271.880523681641,
+          "action": "MISSING",
+          "source": "MISSING",
+          "seq": -2,
+          "leaf_state": "2",
+          "gate_cd": "0.43351600000002"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": true,
+          "action_running": true,
+          "x": 640.049072265625,
+          "y": 502.151275634766,
+          "action": "{'action': 'move', 'target_room': 'common_room', 'reason': 'schedule f",
+          "source": "rule_based",
+          "seq": 0,
+          "leaf_state": "2",
+          "gate_cd": "2.30010800000002"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 1,
+          "leaf_state": "3",
+          "gate_cd": "0.30018800000002"
+        }
+      },
+      "new_log": [
+        "[07:15 Day 1] Riley could not reach bathroom - movement blocked",
+        "[07:15 Day 1] Alex moving to kitchen"
+      ]
+    },
+    {
+      "t": 52.35,
+      "game": {
+        "day": 1,
+        "hour": 7.4
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "bedroom_1",
+          "nav": true,
+          "action_running": true,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 0,
+          "leaf_state": "2",
+          "gate_cd": "0.66684000000002"
+        },
+        "jordan": {
+          "room": "bedroom_2",
+          "nav": false,
+          "action_running": false,
+          "x": 280.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 1,
+          "leaf_state": "2",
+          "gate_cd": "0.08353000000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 1,
+          "leaf_state": "2",
+          "gate_cd": "0.03353200000002"
+        },
+        "riley": {
+          "room": "bedroom_4",
+          "nav": true,
+          "action_running": true,
+          "x": 629.997253417969,
+          "y": 245.000137329102,
+          "action": "{'action': 'move', 'target_room': 'bathroom', 'reason': 'schedule fall",
+          "source": "rule_based",
+          "seq": 0,
+          "leaf_state": "2",
+          "gate_cd": "5.0"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": true,
+          "action_running": true,
+          "x": 640.049072265625,
+          "y": 502.151275634766,
+          "action": "{'action': 'move', 'target_room': 'common_room', 'reason': 'schedule f",
+          "source": "rule_based",
+          "seq": 1,
+          "leaf_state": "3",
+          "gate_cd": "1.86679200000003"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": true,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 2,
+          "leaf_state": "3",
+          "gate_cd": "4.883338"
+        }
+      },
+      "new_log": [
+        "[07:20 Day 1] Riley moving to bathroom"
+      ]
+    },
+    {
+      "t": 57.79,
+      "game": {
+        "day": 1,
+        "hour": 7.5
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "bedroom_1",
+          "nav": true,
+          "action_running": true,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 1,
+          "leaf_state": "3",
+          "gate_cd": "0.73350400000002"
+        },
+        "jordan": {
+          "room": "bedroom_2",
+          "nav": false,
+          "action_running": false,
+          "x": 280.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 2,
+          "leaf_state": "2",
+          "gate_cd": "4.683346"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 2,
+          "leaf_state": "2",
+          "gate_cd": "4.616682"
+        },
+        "riley": {
+          "room": "bedroom_4",
+          "nav": true,
+          "action_running": true,
+          "x": 577.787780761719,
+          "y": 233.812149047852,
+          "action": "{'action': 'move', 'target_room': 'bathroom', 'reason': 'schedule fall",
+          "source": "rule_based",
+          "seq": 0,
+          "leaf_state": "2",
+          "gate_cd": "0.23352400000002"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'move', 'target_room': 'common_room', 'reason': 'schedule f",
+          "source": "rule_based",
+          "seq": 1,
+          "leaf_state": "2",
+          "gate_cd": "3.81671400000001"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 2,
+          "leaf_state": "2",
+          "gate_cd": "4.466688"
+        }
+      },
+      "new_log": [
+        "[07:27 Day 1] Morgan moving to common_room",
+        "[07:29 Day 1] Morgan decided to move to common_room",
+        "[07:30 Day 1] Alex moving to hallway",
+        "[07:30 Day 1] Riley moving to kitchen"
+      ]
+    },
+    {
+      "t": 63.23,
+      "game": {
+        "day": 1,
+        "hour": 7.58333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "kitchen",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 1,
+          "leaf_state": "2",
+          "gate_cd": "4.816674"
+        },
+        "jordan": {
+          "room": "bedroom_2",
+          "nav": false,
+          "action_running": false,
+          "x": 280.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 3,
+          "leaf_state": "3",
+          "gate_cd": "4.26669600000001"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 3,
+          "leaf_state": "3",
+          "gate_cd": "4.21669800000001"
+        },
+        "riley": {
+          "room": "bedroom_4",
+          "nav": true,
+          "action_running": true,
+          "x": 154.073333740234,
+          "y": 143.015808105469,
+          "action": "{'action': 'move', 'target_room': 'bathroom', 'reason': 'schedule fall",
+          "source": "rule_based",
+          "seq": 0,
+          "leaf_state": "2",
+          "gate_cd": "0.23352400000002"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 2,
+          "leaf_state": "3",
+          "gate_cd": "3.41673000000001"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 3,
+          "leaf_state": "3",
+          "gate_cd": "4.06670400000001"
+        }
+      },
+      "new_log": [
+        "[07:35 Day 1] Alex could not reach hallway - movement blocked",
+        "[07:35 Day 1] Alex decided to move to kitchen",
+        "[07:36 Day 1] Riley decided to move to bathroom"
+      ]
+    },
+    {
+      "t": 68.68,
+      "game": {
+        "day": 1,
+        "hour": 7.68333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "kitchen",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'move', 'target_room': 'hallway', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 2,
+          "leaf_state": "3",
+          "gate_cd": "4.38335800000001"
+        },
+        "jordan": {
+          "room": "bedroom_2",
+          "nav": false,
+          "action_running": false,
+          "x": 280.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 3,
+          "leaf_state": "2",
+          "gate_cd": "3.83338000000001"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 3,
+          "leaf_state": "2",
+          "gate_cd": "3.78338200000001"
+        },
+        "riley": {
+          "room": "kitchen",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'move', 'target_room': 'bathroom', 'reason': 'schedule fall",
+          "source": "rule_based",
+          "seq": 1,
+          "leaf_state": "2",
+          "gate_cd": "4.983334"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 2,
+          "leaf_state": "2",
+          "gate_cd": "2.98341400000002"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 3,
+          "leaf_state": "2",
+          "gate_cd": "3.63338800000001"
+        }
+      },
+      "new_log": [
+        "[07:36 Day 1] Riley arrived at kitchen"
+      ]
+    },
+    {
+      "t": 74.09,
+      "game": {
+        "day": 1,
+        "hour": 7.76666666666667
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "kitchen",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'move', 'target_room': 'hallway', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 2,
+          "leaf_state": "2",
+          "gate_cd": "3.98337400000001"
+        },
+        "jordan": {
+          "room": "bedroom_2",
+          "nav": false,
+          "action_running": false,
+          "x": 280.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 4,
+          "leaf_state": "3",
+          "gate_cd": "3.43339600000001"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 4,
+          "leaf_state": "3",
+          "gate_cd": "3.38339800000001"
+        },
+        "riley": {
+          "room": "kitchen",
+          "nav": false,
+          "action_running": true,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 2,
+          "leaf_state": "3",
+          "gate_cd": "4.550018"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 3,
+          "leaf_state": "3",
+          "gate_cd": "2.53343200000002"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 4,
+          "leaf_state": "3",
+          "gate_cd": "3.18340600000002"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 79.56,
+      "game": {
+        "day": 1,
+        "hour": 7.86666666666667
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "kitchen",
+          "nav": true,
+          "action_running": true,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'move', 'target_room': 'hallway', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 3,
+          "leaf_state": "3",
+          "gate_cd": "3.53339200000001"
+        },
+        "jordan": {
+          "room": "bedroom_2",
+          "nav": false,
+          "action_running": false,
+          "x": 280.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 4,
+          "leaf_state": "2",
+          "gate_cd": "2.96674800000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 4,
+          "leaf_state": "2",
+          "gate_cd": "2.90008400000002"
+        },
+        "riley": {
+          "room": "kitchen",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 2,
+          "leaf_state": "2",
+          "gate_cd": "4.06670400000001"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 3,
+          "leaf_state": "2",
+          "gate_cd": "2.05011800000003"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 4,
+          "leaf_state": "2",
+          "gate_cd": "2.68342600000002"
+        }
+      },
+      "new_log": [
+        "[07:50 Day 1] Alex moving to hallway"
+      ]
+    },
+    {
+      "t": 85.19,
+      "game": {
+        "day": 1,
+        "hour": 7.95
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "kitchen",
+          "nav": true,
+          "action_running": true,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'move', 'target_room': 'hallway', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 3,
+          "leaf_state": "3",
+          "gate_cd": "0.78350200000002"
+        },
+        "jordan": {
+          "room": "bedroom_2",
+          "nav": false,
+          "action_running": false,
+          "x": 280.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 5,
+          "leaf_state": "3",
+          "gate_cd": "2.38343800000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 5,
+          "leaf_state": "3",
+          "gate_cd": "2.33344000000002"
+        },
+        "riley": {
+          "room": "kitchen",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 3,
+          "leaf_state": "3",
+          "gate_cd": "3.53339200000001"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 4,
+          "leaf_state": "3",
+          "gate_cd": "1.53347200000003"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 5,
+          "leaf_state": "3",
+          "gate_cd": "2.18344600000003"
+        }
+      },
+      "new_log": [
+        "[07:55 Day 1] Alex moving to hallway"
+      ]
+    },
+    {
+      "t": 90.59,
+      "game": {
+        "day": 1,
+        "hour": 8.05
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'move', 'target_room': 'hallway', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 3,
+          "leaf_state": "2",
+          "gate_cd": "2.68336900000001"
+        },
+        "jordan": {
+          "room": "bedroom_2",
+          "nav": true,
+          "action_running": false,
+          "x": 496.962188720703,
+          "y": 520.066162109375,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 5,
+          "leaf_state": "3",
+          "gate_cd": "0.31685400000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 5,
+          "leaf_state": "2",
+          "gate_cd": "2.06711966666668"
+        },
+        "riley": {
+          "room": "kitchen",
+          "nav": true,
+          "action_running": false,
+          "x": 394.830444335938,
+          "y": 224.933807373047,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 3,
+          "leaf_state": "3",
+          "gate_cd": "1.56680400000003"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 4,
+          "leaf_state": "2",
+          "gate_cd": "1.26715433333335"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 5,
+          "leaf_state": "2",
+          "gate_cd": "1.91711966666668"
+        }
+      },
+      "new_log": [
+        "[08:00 Day 1] Jordan moving to bathroom",
+        "[08:00 Day 1] Riley moving to common_room",
+        "[08:00 Day 1] Alex could not reach hallway - movement blocked",
+        "[08:00 Day 1] Alex decided to move to hallway"
+      ]
+    },
+    {
+      "t": 96.05,
+      "game": {
+        "day": 1,
+        "hour": 8.13333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 4,
+          "leaf_state": "3",
+          "gate_cd": "2.25011000000003"
+        },
+        "jordan": {
+          "room": "bedroom_2",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 5,
+          "leaf_state": "3",
+          "gate_cd": "0.06686400000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 6,
+          "leaf_state": "3",
+          "gate_cd": "1.66680000000003"
+        },
+        "riley": {
+          "room": "kitchen",
+          "nav": true,
+          "action_running": false,
+          "x": 449.811737060547,
+          "y": 224.933578491211,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 3,
+          "leaf_state": "3",
+          "gate_cd": "1.56680400000003"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 5,
+          "leaf_state": "3",
+          "gate_cd": "0.86683200000002"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 6,
+          "leaf_state": "3",
+          "gate_cd": "1.48347400000003"
+        }
+      },
+      "new_log": [
+        "[08:08 Day 1] Jordan could not reach bathroom - movement blocked"
+      ]
+    },
+    {
+      "t": 101.49,
+      "game": {
+        "day": 1,
+        "hour": 8.21666666666667
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 4,
+          "leaf_state": "2",
+          "gate_cd": "1.81679400000003"
+        },
+        "jordan": {
+          "room": "bedroom_2",
+          "nav": true,
+          "action_running": true,
+          "x": 513.961608886719,
+          "y": 514.428344726563,
+          "action": "{'action': 'move', 'target_room': 'bathroom', 'reason': 'schedule fall",
+          "source": "rule_based",
+          "seq": 6,
+          "leaf_state": "3",
+          "gate_cd": "4.650014"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 6,
+          "leaf_state": "2",
+          "gate_cd": "1.23348400000002"
+        },
+        "riley": {
+          "room": "kitchen",
+          "nav": false,
+          "action_running": false,
+          "x": 449.811737060547,
+          "y": 224.933578491211,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 3,
+          "leaf_state": "2",
+          "gate_cd": "1.96678800000003"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 5,
+          "leaf_state": "2",
+          "gate_cd": "0.43351600000002"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 6,
+          "leaf_state": "2",
+          "gate_cd": "1.08349000000002"
+        }
+      },
+      "new_log": [
+        "[08:09 Day 1] Riley could not reach common_room - movement blocked",
+        "[08:13 Day 1] Jordan moving to bathroom"
+      ]
+    },
+    {
+      "t": 106.91,
+      "game": {
+        "day": 1,
+        "hour": 8.31666666666667
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 5,
+          "leaf_state": "3",
+          "gate_cd": "1.41681000000003"
+        },
+        "jordan": {
+          "room": "bedroom_2",
+          "nav": true,
+          "action_running": true,
+          "x": 520.066528320313,
+          "y": 500.000091552734,
+          "action": "{'action': 'move', 'target_room': 'bathroom', 'reason': 'schedule fall",
+          "source": "rule_based",
+          "seq": 6,
+          "leaf_state": "2",
+          "gate_cd": "4.25003000000001"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 7,
+          "leaf_state": "3",
+          "gate_cd": "0.80016800000002"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'move', 'target_room': 'common_room', 'reason': 'schedule f",
+          "source": "rule_based",
+          "seq": 4,
+          "leaf_state": "3",
+          "gate_cd": "1.53347200000003"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 6,
+          "leaf_state": "3",
+          "gate_cd": "0.00020000000002"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 7,
+          "leaf_state": "3",
+          "gate_cd": "0.65017400000002"
+        }
+      },
+      "new_log": [
+        "[08:16 Day 1] Riley moving to common_room",
+        "[08:18 Day 1] Riley decided to move to common_room"
+      ]
+    },
+    {
+      "t": 112.36,
+      "game": {
+        "day": 1,
+        "hour": 8.4
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 5,
+          "leaf_state": "2",
+          "gate_cd": "0.98349400000002"
+        },
+        "jordan": {
+          "room": "bedroom_2",
+          "nav": true,
+          "action_running": true,
+          "x": 520.066528320313,
+          "y": 500.000091552734,
+          "action": "{'action': 'move', 'target_room': 'bathroom', 'reason': 'schedule fall",
+          "source": "rule_based",
+          "seq": 7,
+          "leaf_state": "3",
+          "gate_cd": "3.81671400000001"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 7,
+          "leaf_state": "2",
+          "gate_cd": "0.40018400000002"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'move', 'target_room': 'common_room', 'reason': 'schedule f",
+          "source": "rule_based",
+          "seq": 4,
+          "leaf_state": "2",
+          "gate_cd": "1.13348800000002"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": true,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 7,
+          "leaf_state": "3",
+          "gate_cd": "4.616682"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 7,
+          "leaf_state": "2",
+          "gate_cd": "0.23352400000002"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 117.81,
+      "game": {
+        "day": 1,
+        "hour": 8.5
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 6,
+          "leaf_state": "3",
+          "gate_cd": "0.55017800000002"
+        },
+        "jordan": {
+          "room": "bedroom_2",
+          "nav": true,
+          "action_running": true,
+          "x": 592.709838867188,
+          "y": 357.436309814453,
+          "action": "{'action': 'move', 'target_room': 'bathroom', 'reason': 'schedule fall",
+          "source": "rule_based",
+          "seq": 7,
+          "leaf_state": "3",
+          "gate_cd": "0.36685200000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 8,
+          "leaf_state": "2",
+          "gate_cd": "4.983334"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 5,
+          "leaf_state": "3",
+          "gate_cd": "0.66684000000002"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 7,
+          "leaf_state": "2",
+          "gate_cd": "4.15003400000001"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 8,
+          "leaf_state": "2",
+          "gate_cd": "4.800008"
+        }
+      },
+      "new_log": [
+        "[08:28 Day 1] Jordan moving to bathroom"
+      ]
+    },
+    {
+      "t": 123.26,
+      "game": {
+        "day": 1,
+        "hour": 8.58333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 6,
+          "leaf_state": "2",
+          "gate_cd": "0.11686200000002"
+        },
+        "jordan": {
+          "room": "bedroom_2",
+          "nav": true,
+          "action_running": true,
+          "x": 629.997253417969,
+          "y": 245.000137329102,
+          "action": "{'action': 'move', 'target_room': 'bathroom', 'reason': 'schedule fall",
+          "source": "rule_based",
+          "seq": 7,
+          "leaf_state": "3",
+          "gate_cd": "0.36685200000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 9,
+          "leaf_state": "3",
+          "gate_cd": "4.550018"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 5,
+          "leaf_state": "2",
+          "gate_cd": "0.26685600000002"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 8,
+          "leaf_state": "3",
+          "gate_cd": "3.73338400000001"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 9,
+          "leaf_state": "3",
+          "gate_cd": "4.38335800000001"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 128.72,
+      "game": {
+        "day": 1,
+        "hour": 8.68333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 7,
+          "leaf_state": "2",
+          "gate_cd": "4.650014"
+        },
+        "jordan": {
+          "room": "bathroom",
+          "nav": false,
+          "action_running": false,
+          "x": 629.997253417969,
+          "y": 245.000137329102,
+          "action": "{'action': 'move', 'target_room': 'bathroom', 'reason': 'schedule fall",
+          "source": "rule_based",
+          "seq": 7,
+          "leaf_state": "2",
+          "gate_cd": "1.58347000000003"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 9,
+          "leaf_state": "2",
+          "gate_cd": "4.05003800000001"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 6,
+          "leaf_state": "2",
+          "gate_cd": "4.766676"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 8,
+          "leaf_state": "2",
+          "gate_cd": "3.21673800000002"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 9,
+          "leaf_state": "2",
+          "gate_cd": "3.85004600000001"
+        }
+      },
+      "new_log": [
+        "[08:37 Day 1] Jordan could not reach kitchen - movement blocked",
+        "[08:37 Day 1] Jordan decided to move to bathroom"
+      ]
+    },
+    {
+      "t": 134.26,
+      "game": {
+        "day": 1,
+        "hour": 8.76666666666667
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 8,
+          "leaf_state": "3",
+          "gate_cd": "4.16670000000001"
+        },
+        "jordan": {
+          "room": "bathroom",
+          "nav": false,
+          "action_running": false,
+          "x": 629.997253417969,
+          "y": 245.000137329102,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 8,
+          "leaf_state": "3",
+          "gate_cd": "1.11682200000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 10,
+          "leaf_state": "3",
+          "gate_cd": "3.43339600000001"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 7,
+          "leaf_state": "3",
+          "gate_cd": "4.16670000000001"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 9,
+          "leaf_state": "3",
+          "gate_cd": "2.63342800000002"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 10,
+          "leaf_state": "3",
+          "gate_cd": "3.26673600000002"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 139.86,
+      "game": {
+        "day": 1,
+        "hour": 8.86666666666667
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 8,
+          "leaf_state": "2",
+          "gate_cd": "3.58339000000001"
+        },
+        "jordan": {
+          "room": "bathroom",
+          "nav": false,
+          "action_running": false,
+          "x": 629.997253417969,
+          "y": 245.000137329102,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 8,
+          "leaf_state": "2",
+          "gate_cd": "0.53351200000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 10,
+          "leaf_state": "2",
+          "gate_cd": "3.00008000000002"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 7,
+          "leaf_state": "2",
+          "gate_cd": "3.73338400000001"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 9,
+          "leaf_state": "2",
+          "gate_cd": "2.20011200000003"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 10,
+          "leaf_state": "2",
+          "gate_cd": "2.81675400000002"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 145.31,
+      "game": {
+        "day": 1,
+        "hour": 8.95
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 9,
+          "leaf_state": "3",
+          "gate_cd": "3.15007400000002"
+        },
+        "jordan": {
+          "room": "bathroom",
+          "nav": true,
+          "action_running": true,
+          "x": 242.727752685547,
+          "y": 162.01350402832,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 9,
+          "leaf_state": "3",
+          "gate_cd": "0.41685000000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 11,
+          "leaf_state": "3",
+          "gate_cd": "2.53343200000002"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 8,
+          "leaf_state": "3",
+          "gate_cd": "3.25007000000002"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 10,
+          "leaf_state": "3",
+          "gate_cd": "1.68346600000003"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 920.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 11,
+          "leaf_state": "3",
+          "gate_cd": "2.20011200000003"
+        }
+      },
+      "new_log": [
+        "[08:52 Day 1] Jordan moving to kitchen",
+        "[08:57 Day 1] Jordan moving to kitchen"
+      ]
+    },
+    {
+      "t": 150.96,
+      "game": {
+        "day": 1,
+        "hour": 9.05
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 9,
+          "leaf_state": "2",
+          "gate_cd": "2.51676600000002"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 9,
+          "leaf_state": "2",
+          "gate_cd": "1.11682200000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 11,
+          "leaf_state": "2",
+          "gate_cd": "1.91679000000003"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 8,
+          "leaf_state": "2",
+          "gate_cd": "2.65009400000002"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 10,
+          "leaf_state": "2",
+          "gate_cd": "1.13348800000002"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": false,
+          "x": 662.351806640625,
+          "y": 520.066589355469,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 11,
+          "leaf_state": "3",
+          "gate_cd": "0.51684600000002"
+        }
+      },
+      "new_log": [
+        "[08:59 Day 1] Jordan decided to move to kitchen",
+        "[09:00 Day 1] Jordan arrived at hallway",
+        "[09:00 Day 1] Morgan arrived at bedroom_5",
+        "[09:00 Day 1] Casey moving to kitchen"
+      ]
+    },
+    {
+      "t": 156.39,
+      "game": {
+        "day": 1,
+        "hour": 9.13333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 10,
+          "leaf_state": "3",
+          "gate_cd": "2.10011600000003"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 10,
+          "leaf_state": "3",
+          "gate_cd": "0.70017200000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 12,
+          "leaf_state": "3",
+          "gate_cd": "1.51680600000003"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 9,
+          "leaf_state": "3",
+          "gate_cd": "2.25011000000003"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 11,
+          "leaf_state": "3",
+          "gate_cd": "0.73350400000002"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": false,
+          "x": 660.003784179688,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 11,
+          "leaf_state": "3",
+          "gate_cd": "0.51684600000002"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 161.81,
+      "game": {
+        "day": 1,
+        "hour": 9.23333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 10,
+          "leaf_state": "2",
+          "gate_cd": "1.70013200000003"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 10,
+          "leaf_state": "2",
+          "gate_cd": "0.26685600000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 12,
+          "leaf_state": "2",
+          "gate_cd": "1.08349000000002"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 9,
+          "leaf_state": "2",
+          "gate_cd": "1.80012800000003"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 11,
+          "leaf_state": "2",
+          "gate_cd": "0.28352200000002"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": false,
+          "action_running": false,
+          "x": 660.00390625,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 11,
+          "leaf_state": "2",
+          "gate_cd": "0.28352200000002"
+        }
+      },
+      "new_log": [
+        "[09:09 Day 1] Casey could not reach kitchen - movement blocked"
+      ]
+    },
+    {
+      "t": 167.28,
+      "game": {
+        "day": 1,
+        "hour": 9.31666666666667
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 11,
+          "leaf_state": "3",
+          "gate_cd": "1.25015000000002"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 11,
+          "leaf_state": "2",
+          "gate_cd": "4.816674"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 13,
+          "leaf_state": "3",
+          "gate_cd": "0.61684200000002"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 10,
+          "leaf_state": "3",
+          "gate_cd": "1.35014600000002"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 12,
+          "leaf_state": "2",
+          "gate_cd": "4.850006"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 640.279357910156,
+          "y": 503.707946777344,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 12,
+          "leaf_state": "2",
+          "gate_cd": "4.850006"
+        }
+      },
+      "new_log": [
+        "[09:14 Day 1] Casey moving to kitchen"
+      ]
+    },
+    {
+      "t": 172.74,
+      "game": {
+        "day": 1,
+        "hour": 9.41666666666667
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 11,
+          "leaf_state": "2",
+          "gate_cd": "0.80016800000002"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 12,
+          "leaf_state": "3",
+          "gate_cd": "4.41669000000001"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 13,
+          "leaf_state": "2",
+          "gate_cd": "0.18352600000002"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 10,
+          "leaf_state": "2",
+          "gate_cd": "0.91683000000002"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": true,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 13,
+          "leaf_state": "3",
+          "gate_cd": "4.41669000000001"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 640.279357910156,
+          "y": 503.707946777344,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 13,
+          "leaf_state": "3",
+          "gate_cd": "4.28336200000001"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 178.36,
+      "game": {
+        "day": 1,
+        "hour": 9.5
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 12,
+          "leaf_state": "3",
+          "gate_cd": "0.20019200000002"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 12,
+          "leaf_state": "2",
+          "gate_cd": "3.81671400000001"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 14,
+          "leaf_state": "2",
+          "gate_cd": "4.633348"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 11,
+          "leaf_state": "3",
+          "gate_cd": "0.35018600000002"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 13,
+          "leaf_state": "2",
+          "gate_cd": "3.85004600000001"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 558.117736816406,
+          "y": 391.998901367188,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 13,
+          "leaf_state": "2",
+          "gate_cd": "4.43335600000001"
+        }
+      },
+      "new_log": [
+        "[09:29 Day 1] Casey moving to kitchen"
+      ]
+    },
+    {
+      "t": 183.81,
+      "game": {
+        "day": 1,
+        "hour": 9.6
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": true,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 13,
+          "leaf_state": "3",
+          "gate_cd": "4.783342"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 13,
+          "leaf_state": "3",
+          "gate_cd": "3.31673400000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 15,
+          "leaf_state": "3",
+          "gate_cd": "4.11670200000001"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": true,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 12,
+          "leaf_state": "3",
+          "gate_cd": "4.850006"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 14,
+          "leaf_state": "3",
+          "gate_cd": "3.33340000000002"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 14,
+          "leaf_state": "3",
+          "gate_cd": "3.91671000000001"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 189.33,
+      "game": {
+        "day": 1,
+        "hour": 9.68333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 13,
+          "leaf_state": "2",
+          "gate_cd": "4.28336200000001"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 13,
+          "leaf_state": "2",
+          "gate_cd": "2.88341800000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 15,
+          "leaf_state": "2",
+          "gate_cd": "3.68338600000001"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 12,
+          "leaf_state": "2",
+          "gate_cd": "4.41669000000001"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 14,
+          "leaf_state": "2",
+          "gate_cd": "2.90008400000002"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 14,
+          "leaf_state": "2",
+          "gate_cd": "3.48339400000001"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 194.76,
+      "game": {
+        "day": 1,
+        "hour": 9.78333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 14,
+          "leaf_state": "3",
+          "gate_cd": "3.86671200000001"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 14,
+          "leaf_state": "3",
+          "gate_cd": "2.46676800000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 16,
+          "leaf_state": "3",
+          "gate_cd": "3.28340200000002"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 13,
+          "leaf_state": "3",
+          "gate_cd": "4.01670600000001"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 15,
+          "leaf_state": "3",
+          "gate_cd": "2.48343400000002"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 15,
+          "leaf_state": "3",
+          "gate_cd": "3.06674400000002"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 200.53,
+      "game": {
+        "day": 1,
+        "hour": 9.86666666666667
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 14,
+          "leaf_state": "2",
+          "gate_cd": "3.20000000000001"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 14,
+          "leaf_state": "2",
+          "gate_cd": "1.75000000000001"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 16,
+          "leaf_state": "2",
+          "gate_cd": "2.56666666666668"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 13,
+          "leaf_state": "2",
+          "gate_cd": "3.28333333333334"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 15,
+          "leaf_state": "2",
+          "gate_cd": "1.76666666666668"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 15,
+          "leaf_state": "2",
+          "gate_cd": "2.35000000000001"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 206.04,
+      "game": {
+        "day": 1,
+        "hour": 9.96666666666667
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 15,
+          "leaf_state": "3",
+          "gate_cd": "2.73333333333334"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 15,
+          "leaf_state": "3",
+          "gate_cd": "1.33333333333335"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 17,
+          "leaf_state": "3",
+          "gate_cd": "2.13333333333334"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 14,
+          "leaf_state": "3",
+          "gate_cd": "2.86666666666667"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 16,
+          "leaf_state": "3",
+          "gate_cd": "1.35000000000001"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 16,
+          "leaf_state": "3",
+          "gate_cd": "1.91666666666668"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 211.51,
+      "game": {
+        "day": 1,
+        "hour": 10.05
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": true,
+          "action_running": false,
+          "x": 520.066528320313,
+          "y": 500.000122070313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 15,
+          "leaf_state": "3",
+          "gate_cd": "1.20000000000001"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 15,
+          "leaf_state": "2",
+          "gate_cd": "0.86666666666668"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 17,
+          "leaf_state": "2",
+          "gate_cd": "1.68333333333335"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 14,
+          "leaf_state": "2",
+          "gate_cd": "2.40000000000001"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 16,
+          "leaf_state": "2",
+          "gate_cd": "0.86666666666668"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 16,
+          "leaf_state": "2",
+          "gate_cd": "1.45000000000001"
+        }
+      },
+      "new_log": [
+        "[10:00 Day 1] Alex moving to common_room"
+      ]
+    },
+    {
+      "t": 217.02,
+      "game": {
+        "day": 1,
+        "hour": 10.15
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 520.066528320313,
+          "y": 500.000122070313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 15,
+          "leaf_state": "2",
+          "gate_cd": "2.80000000000001"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 16,
+          "leaf_state": "3",
+          "gate_cd": "0.36666666666668"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 18,
+          "leaf_state": "3",
+          "gate_cd": "1.18333333333335"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 15,
+          "leaf_state": "3",
+          "gate_cd": "1.88333333333334"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 17,
+          "leaf_state": "3",
+          "gate_cd": "0.35000000000001"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 17,
+          "leaf_state": "3",
+          "gate_cd": "0.86666666666668"
+        }
+      },
+      "new_log": [
+        "[10:06 Day 1] Alex could not reach common_room - movement blocked"
+      ]
+    },
+    {
+      "t": 222.68,
+      "game": {
+        "day": 1,
+        "hour": 10.25
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 520.066528320313,
+          "y": 500.000122070313,
+          "action": "{'action': 'move', 'target_room': 'common_room', 'reason': 'schedule f",
+          "source": "rule_based",
+          "seq": 16,
+          "leaf_state": "3",
+          "gate_cd": "2.15000000000001"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": true,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 17,
+          "leaf_state": "3",
+          "gate_cd": "4.66666666666667"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 18,
+          "leaf_state": "2",
+          "gate_cd": "0.36666666666668"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 15,
+          "leaf_state": "2",
+          "gate_cd": "0.83333333333335"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 18,
+          "leaf_state": "3",
+          "gate_cd": "4.23333333333334"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 18,
+          "leaf_state": "3",
+          "gate_cd": "4.41666666666667"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 229.55,
+      "game": {
+        "day": 1,
+        "hour": 10.35
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 520.066528320313,
+          "y": 500.000122070313,
+          "action": "{'action': 'move', 'target_room': 'common_room', 'reason': 'schedule f",
+          "source": "rule_based",
+          "seq": 16,
+          "leaf_state": "2",
+          "gate_cd": "0.30000000000001"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 17,
+          "leaf_state": "2",
+          "gate_cd": "2.80000000000001"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 19,
+          "leaf_state": "2",
+          "gate_cd": "3.58333333333334"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 16,
+          "leaf_state": "2",
+          "gate_cd": "4.28333333333334"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 18,
+          "leaf_state": "2",
+          "gate_cd": "2.65000000000001"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 18,
+          "leaf_state": "2",
+          "gate_cd": "3.21666666666667"
+        }
+      },
+      "new_log": [
+        "[10:22 Day 1] Alex moving to common_room"
+      ]
+    },
+    {
+      "t": 235.38,
+      "game": {
+        "day": 1,
+        "hour": 10.45
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 579.037231445313,
+          "y": 322.891326904297,
+          "action": "{'action': 'move', 'target_room': 'common_room', 'reason': 'schedule f",
+          "source": "rule_based",
+          "seq": 17,
+          "leaf_state": "2",
+          "gate_cd": "4.5"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 18,
+          "leaf_state": "3",
+          "gate_cd": "2.08333333333334"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 20,
+          "leaf_state": "3",
+          "gate_cd": "2.81666666666667"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 17,
+          "leaf_state": "3",
+          "gate_cd": "3.53333333333334"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 19,
+          "leaf_state": "3",
+          "gate_cd": "2.00000000000001"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 19,
+          "leaf_state": "3",
+          "gate_cd": "2.58333333333334"
+        }
+      },
+      "new_log": [
+        "[10:24 Day 1] Alex decided to move to common_room"
+      ]
+    },
+    {
+      "t": 240.96,
+      "game": {
+        "day": 1,
+        "hour": 10.55
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 579.037231445313,
+          "y": 322.891326904297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 18,
+          "leaf_state": "3",
+          "gate_cd": "3.78333333333334"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 18,
+          "leaf_state": "2",
+          "gate_cd": "1.18333333333335"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 20,
+          "leaf_state": "2",
+          "gate_cd": "1.93333333333334"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 17,
+          "leaf_state": "2",
+          "gate_cd": "2.60000000000001"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 19,
+          "leaf_state": "2",
+          "gate_cd": "1.03333333333335"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 19,
+          "leaf_state": "2",
+          "gate_cd": "1.51666666666668"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 247.28,
+      "game": {
+        "day": 1,
+        "hour": 10.65
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 579.037231445313,
+          "y": 322.891326904297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 18,
+          "leaf_state": "2",
+          "gate_cd": "2.61666666666668"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 19,
+          "leaf_state": "3",
+          "gate_cd": "0.15000000000001"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 21,
+          "leaf_state": "3",
+          "gate_cd": "0.90000000000001"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 18,
+          "leaf_state": "3",
+          "gate_cd": "1.56666666666668"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 20,
+          "leaf_state": "3",
+          "gate_cd": "0.01666666666668"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 20,
+          "leaf_state": "3",
+          "gate_cd": "0.51666666666668"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 253.14,
+      "game": {
+        "day": 1,
+        "hour": 10.75
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 579.037231445313,
+          "y": 322.891326904297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 19,
+          "leaf_state": "3",
+          "gate_cd": "1.78333333333334"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 20,
+          "leaf_state": "3",
+          "gate_cd": "4.35"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 21,
+          "leaf_state": "2",
+          "gate_cd": "0.11666666666668"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 18,
+          "leaf_state": "2",
+          "gate_cd": "0.81666666666668"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": true,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 21,
+          "leaf_state": "3",
+          "gate_cd": "4.26666666666667"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 21,
+          "leaf_state": "3",
+          "gate_cd": "4.8"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 258.81,
+      "game": {
+        "day": 1,
+        "hour": 10.85
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 579.037231445313,
+          "y": 322.891326904297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 19,
+          "leaf_state": "2",
+          "gate_cd": "0.98333333333335"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 20,
+          "leaf_state": "2",
+          "gate_cd": "3.53333333333334"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 22,
+          "leaf_state": "2",
+          "gate_cd": "4.31666666666667"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 19,
+          "leaf_state": "3",
+          "gate_cd": "0.00000000000001"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 21,
+          "leaf_state": "2",
+          "gate_cd": "3.43333333333334"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 21,
+          "leaf_state": "2",
+          "gate_cd": "3.98333333333334"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 264.64,
+      "game": {
+        "day": 1,
+        "hour": 10.9333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 579.037231445313,
+          "y": 322.891326904297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 20,
+          "leaf_state": "3",
+          "gate_cd": "0.18333333333335"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 21,
+          "leaf_state": "3",
+          "gate_cd": "2.73333333333334"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 440.0,
+          "y": 580.0,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 23,
+          "leaf_state": "3",
+          "gate_cd": "3.50000000000001"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": true,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 20,
+          "leaf_state": "3",
+          "gate_cd": "4.2"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 581.187377929688,
+          "y": 323.601837158203,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 22,
+          "leaf_state": "3",
+          "gate_cd": "2.63333333333334"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 22,
+          "leaf_state": "3",
+          "gate_cd": "3.18333333333334"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 270.48,
+      "game": {
+        "day": 1,
+        "hour": 11.0333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": true,
+          "x": 579.037231445313,
+          "y": 322.891326904297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 21,
+          "leaf_state": "3",
+          "gate_cd": "4.53333333333334"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 21,
+          "leaf_state": "2",
+          "gate_cd": "2.08333333333334"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": true,
+          "action_running": false,
+          "x": 499.997100830078,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 23,
+          "leaf_state": "3",
+          "gate_cd": "0.90000000000001"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 20,
+          "leaf_state": "2",
+          "gate_cd": "3.55000000000001"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": true,
+          "action_running": false,
+          "x": 470.066558837891,
+          "y": 245.016998291016,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 22,
+          "leaf_state": "3",
+          "gate_cd": "0.21666666666668"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 22,
+          "leaf_state": "2",
+          "gate_cd": "2.53333333333334"
+        }
+      },
+      "new_log": [
+        "[11:00 Day 1] Sam moving to kitchen",
+        "[11:00 Day 1] Morgan moving to kitchen"
+      ]
+    },
+    {
+      "t": 276.18,
+      "game": {
+        "day": 1,
+        "hour": 11.1333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 579.037231445313,
+          "y": 322.891326904297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 21,
+          "leaf_state": "2",
+          "gate_cd": "3.83333333333334"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 22,
+          "leaf_state": "3",
+          "gate_cd": "1.38333333333335"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": false,
+          "action_running": false,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 23,
+          "leaf_state": "2",
+          "gate_cd": "4.4"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 21,
+          "leaf_state": "3",
+          "gate_cd": "2.86666666666667"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": false,
+          "action_running": false,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 22,
+          "leaf_state": "2",
+          "gate_cd": "3.66666666666667"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 23,
+          "leaf_state": "3",
+          "gate_cd": "1.78333333333334"
+        }
+      },
+      "new_log": [
+        "[11:07 Day 1] Sam could not reach kitchen - movement blocked",
+        "[11:07 Day 1] Morgan could not reach kitchen - movement blocked"
+      ]
+    },
+    {
+      "t": 281.99,
+      "game": {
+        "day": 1,
+        "hour": 11.2333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 579.037231445313,
+          "y": 322.891326904297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 22,
+          "leaf_state": "3",
+          "gate_cd": "3.01666666666667"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 22,
+          "leaf_state": "2",
+          "gate_cd": "0.41666666666668"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": true,
+          "action_running": true,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 24,
+          "leaf_state": "3",
+          "gate_cd": "3.06666666666667"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 21,
+          "leaf_state": "2",
+          "gate_cd": "1.25000000000001"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": true,
+          "action_running": true,
+          "x": 469.852874755859,
+          "y": 242.078811645508,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 23,
+          "leaf_state": "3",
+          "gate_cd": "2.05000000000001"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 23,
+          "leaf_state": "2",
+          "gate_cd": "0.08333333333335"
+        }
+      },
+      "new_log": [
+        "[11:12 Day 1] Morgan moving to kitchen",
+        "[11:13 Day 1] Sam moving to kitchen"
+      ]
+    },
+    {
+      "t": 288.66,
+      "game": {
+        "day": 1,
+        "hour": 11.35
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 579.037231445313,
+          "y": 322.891326904297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 22,
+          "leaf_state": "2",
+          "gate_cd": "1.38333333333335"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 23,
+          "leaf_state": "2",
+          "gate_cd": "3.95"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": true,
+          "action_running": true,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 24,
+          "leaf_state": "2",
+          "gate_cd": "1.95000000000001"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 22,
+          "leaf_state": "3",
+          "gate_cd": "0.41666666666668"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": true,
+          "action_running": true,
+          "x": 469.852874755859,
+          "y": 242.078811645508,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 23,
+          "leaf_state": "2",
+          "gate_cd": "1.25000000000001"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 24,
+          "leaf_state": "2",
+          "gate_cd": "4.41666666666667"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 294.33,
+      "game": {
+        "day": 1,
+        "hour": 11.4333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 579.037231445313,
+          "y": 322.891326904297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 23,
+          "leaf_state": "3",
+          "gate_cd": "0.73333333333335"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 24,
+          "leaf_state": "3",
+          "gate_cd": "3.30000000000001"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": true,
+          "action_running": true,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 25,
+          "leaf_state": "3",
+          "gate_cd": "1.23333333333335"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 23,
+          "leaf_state": "3",
+          "gate_cd": "4.7"
+        },
+        "morgan": {
+          "room": "bedroom_5",
+          "nav": true,
+          "action_running": true,
+          "x": 469.852874755859,
+          "y": 242.078811645508,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 24,
+          "leaf_state": "3",
+          "gate_cd": "0.43333333333335"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 25,
+          "leaf_state": "3",
+          "gate_cd": "3.58333333333334"
+        }
+      },
+      "new_log": [
+        "[11:27 Day 1] Sam moving to kitchen",
+        "[11:27 Day 1] Morgan moving to kitchen"
+      ]
+    },
+    {
+      "t": 300.55,
+      "game": {
+        "day": 1,
+        "hour": 11.5333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 579.037231445313,
+          "y": 322.891326904297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 24,
+          "leaf_state": "3",
+          "gate_cd": "4.61666666666667"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 24,
+          "leaf_state": "2",
+          "gate_cd": "2.13333333333334"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": true,
+          "action_running": true,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 25,
+          "leaf_state": "2",
+          "gate_cd": "2.88333333333334"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 23,
+          "leaf_state": "2",
+          "gate_cd": "3.61666666666667"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 142.955978393555,
+          "y": 140.802978515625,
+          "action": "{'action': 'move', 'target_room': 'kitchen', 'reason': 'schedule fallb",
+          "source": "rule_based",
+          "seq": 24,
+          "leaf_state": "2",
+          "gate_cd": "4.21666666666667"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 25,
+          "leaf_state": "2",
+          "gate_cd": "2.50000000000001"
+        }
+      },
+      "new_log": [
+        "[11:32 Day 1] Morgan decided to move to kitchen",
+        "[11:32 Day 1] Morgan arrived at common_room"
+      ]
+    },
+    {
+      "t": 306.37,
+      "game": {
+        "day": 1,
+        "hour": 11.6333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 579.037231445313,
+          "y": 322.891326904297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 24,
+          "leaf_state": "2",
+          "gate_cd": "3.78333333333334"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 25,
+          "leaf_state": "3",
+          "gate_cd": "1.31666666666668"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": true,
+          "action_running": true,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 26,
+          "leaf_state": "3",
+          "gate_cd": "2.05000000000001"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 24,
+          "leaf_state": "3",
+          "gate_cd": "2.78333333333334"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 142.955978393555,
+          "y": 140.802978515625,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 25,
+          "leaf_state": "3",
+          "gate_cd": "3.38333333333334"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 26,
+          "leaf_state": "3",
+          "gate_cd": "1.76666666666668"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 312.15,
+      "game": {
+        "day": 1,
+        "hour": 11.7333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 579.037231445313,
+          "y": 322.891326904297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 25,
+          "leaf_state": "3",
+          "gate_cd": "3.01666666666667"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 25,
+          "leaf_state": "2",
+          "gate_cd": "0.46666666666668"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": true,
+          "action_running": true,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 26,
+          "leaf_state": "2",
+          "gate_cd": "0.80000000000001"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 24,
+          "leaf_state": "2",
+          "gate_cd": "1.28333333333335"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 142.955978393555,
+          "y": 140.802978515625,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 25,
+          "leaf_state": "2",
+          "gate_cd": "1.45206733333334"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 27,
+          "leaf_state": "3",
+          "gate_cd": "4.733344"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 319.26,
+      "game": {
+        "day": 1,
+        "hour": 11.85
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 579.037231445313,
+          "y": 322.891326904297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 25,
+          "leaf_state": "2",
+          "gate_cd": "0.91683000000002"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 26,
+          "leaf_state": "2",
+          "gate_cd": "3.48339400000001"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": true,
+          "action_running": true,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 27,
+          "leaf_state": "2",
+          "gate_cd": "4.21669800000001"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 25,
+          "leaf_state": "2",
+          "gate_cd": "4.950002"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 142.955978393555,
+          "y": 140.802978515625,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 26,
+          "leaf_state": "3",
+          "gate_cd": "0.53351200000002"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 27,
+          "leaf_state": "2",
+          "gate_cd": "3.91671000000001"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 324.96,
+      "game": {
+        "day": 1,
+        "hour": 11.95
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 579.037231445313,
+          "y": 322.891326904297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 26,
+          "leaf_state": "3",
+          "gate_cd": "0.23352400000002"
+        },
+        "jordan": {
+          "room": "hallway",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 27,
+          "leaf_state": "3",
+          "gate_cd": "2.78342200000002"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": true,
+          "action_running": true,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 28,
+          "leaf_state": "3",
+          "gate_cd": "3.50006000000001"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": true,
+          "x": 577.546508789063,
+          "y": 318.196014404297,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 26,
+          "leaf_state": "3",
+          "gate_cd": "4.23336400000001"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 142.955978393555,
+          "y": 140.802978515625,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 27,
+          "leaf_state": "3",
+          "gate_cd": "4.850006"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 28,
+          "leaf_state": "3",
+          "gate_cd": "3.21673800000002"
+        }
+      },
+      "new_log": []
+    },
+    {
+      "t": 330.66,
+      "game": {
+        "day": 1,
+        "hour": 12.0333333333333
+      },
+      "ai": [
+        "RULE_BASED",
+        "RULE",
+        false,
+        false,
+        0,
+        0,
+        0,
+        false,
+        ""
+      ],
+      "npcs": {
+        "alex": {
+          "room": "common_room",
+          "nav": true,
+          "action_running": false,
+          "x": 470.066558837891,
+          "y": 245.032531738281,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 26,
+          "leaf_state": "2",
+          "gate_cd": "2.60009600000002"
+        },
+        "jordan": {
+          "room": "kitchen",
+          "nav": false,
+          "action_running": false,
+          "x": 143.643402099609,
+          "y": 140.78076171875,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 27,
+          "leaf_state": "2",
+          "gate_cd": "2.11678200000003"
+        },
+        "sam": {
+          "room": "bedroom_3",
+          "nav": true,
+          "action_running": true,
+          "x": 499.999786376953,
+          "y": 520.066528320313,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 28,
+          "leaf_state": "2",
+          "gate_cd": "2.61676200000002"
+        },
+        "riley": {
+          "room": "common_room",
+          "nav": true,
+          "action_running": false,
+          "x": 470.066558837891,
+          "y": 245.003036499023,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 26,
+          "leaf_state": "3",
+          "gate_cd": "1.88345800000003"
+        },
+        "morgan": {
+          "room": "common_room",
+          "nav": false,
+          "action_running": false,
+          "x": 142.955978393555,
+          "y": 140.802978515625,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 27,
+          "leaf_state": "2",
+          "gate_cd": "3.78338200000001"
+        },
+        "casey": {
+          "room": "bedroom_6",
+          "nav": true,
+          "action_running": true,
+          "x": 470.002685546875,
+          "y": 245.000137329102,
+          "action": "{'action': 'idle', 'reason': 'schedule fallback'}",
+          "source": "rule_based",
+          "seq": 28,
+          "leaf_state": "2",
+          "gate_cd": "2.13344800000003"
+        }
+      },
+      "new_log": [
+        "[12:00 Day 1] Alex moving to kitchen",
+        "[12:00 Day 1] Jordan moving to kitchen",
+        "[12:00 Day 1] Riley moving to kitchen",
+        "[12:00 Day 1] Jordan arrived at kitchen"
+      ]
+    }
+  ],
+  "tcp_calls": 61,
+  "ipc_calls": 459,
+  "ipc_badjson": 12,
+  "game_log": {
+    "mtime": 1792516548.6548235,
+    "before_mtime": 1792515429.5132654,
+    "lines": 0,
+    "errors": [],
+    "error_kinds": {},
+    "gdextension_lines": []
+  }
+}

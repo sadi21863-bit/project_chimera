@@ -75,6 +75,11 @@ func _initialize() -> void:
 ## and get physically stuck by move_and_slide(). Splits the walkable area into three rectangles
 ## (above the wall band / the door gap / the corridor below) so pathfinding routes through the gap.
 func _rebuild_nav_mesh(root: Node) -> void:
+	push_warning(
+		"add_corridor: this writes a navmesh with agent_radius = 0 (outlines flush with "
+		+ "the walls). A 20 px NPC body will wedge on wall corners. After running this "
+		+ "tool, re-bake with: godot --headless --path godot "
+		+ "--script res://tests/_bake_navmesh.gd")
 	var nav_region: NavigationRegion2D = root.get_node("NavigationRegion2D")
 	var navpoly := NavigationPolygon.new()
 	var verts := PackedVector2Array([

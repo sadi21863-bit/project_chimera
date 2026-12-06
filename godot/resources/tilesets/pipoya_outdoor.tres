@@ -1,0 +1,19 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/2d/pipoya_tileset/[Base]BaseChip_pipo.png" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/2d/pipoya_tileset/[A]_type1/[A]Grass1_pipo.png" id="2_grass"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_base"]
+texture = ExtResource("1_base")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_grass"]
+texture = ExtResource("2_grass")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_base")
+sources/1 = SubResource("TileSetAtlasSource_grass")

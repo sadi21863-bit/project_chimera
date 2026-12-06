@@ -1,0 +1,58 @@
+[gd_scene load_steps=2 format=3 uid="uid://evidence_board"]
+
+[ext_resource type="Script" path="res://scenes/ui/evidence_board.gd" id="1"]
+
+[node name="EvidenceBoard" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 40.0
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+text = "EVIDENCE BOARD — drag cards to position, right-click to connect, middle-click to disconnect"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+
+[node name="BoardScroll" type="ScrollContainer" parent="Panel/VBox"]
+size_flags_vertical = 3
+size_flags_horizontal = 3
+
+[node name="Board" type="Control" parent="Panel/VBox/BoardScroll"]
+custom_minimum_size = Vector2(2400, 1600)
+
+[node name="Connections" type="Node2D" parent="Panel/VBox/BoardScroll/Board"]
+
+[node name="Cards" type="Control" parent="Panel/VBox/BoardScroll/Board"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="TheoryRow" type="HBoxContainer" parent="Panel/VBox"]
+theme_override_constants/separation = 8
+
+[node name="TheoryLabel" type="Label" parent="Panel/VBox/TheoryRow"]
+text = "My Theory:"
+theme_override_font_sizes/font_size = 13
+
+[node name="TheoryInput" type="TextEdit" parent="Panel/VBox/TheoryRow"]
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 40)
+placeholder_text = "Write your theory about what happened here..."
+theme_override_font_sizes/font_size = 12
+
+[node name="HintLabel" type="Label" parent="Panel/VBox"]
+text = "Drag cards to arrange. Right-click two cards to draw a red-string connection. Middle-click a connection to remove it."
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.5, 0.45, 0.35, 1)
+
+[node name="CloseButton" type="Button" parent="Panel/VBox"]
+text = "Close Board"

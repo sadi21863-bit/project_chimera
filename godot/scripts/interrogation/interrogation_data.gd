@@ -4,10 +4,16 @@ class_name InterrogationData
 ## Authored interrogation content. Topics with trust_min reveal a clue only once the detective
 ## has earned enough standing — interrogation is a real evidence source (the same clues can also
 ## be examined or witnessed). evidence[clue_id] is how the suspect reacts when shown that clue.
+## unknown_answer is the persona's deflection when a free-text question gets no usable answer
+## (no server, no model, or a provider that answers with an internal marker).
+
+## What a suspect says when the clue is not theirs / means nothing to them.
+const EVIDENCE_DEFLECTION := "I don't see what that has to do with me."
 
 const SUSPECTS := {
 	"alex": {
 		"persona": "Alex the RA: controlling, protective of authority, hiding a quietly failed semester — not a crime.",
+		"unknown_answer": "I'm an RA, not a fortune teller. Ask me about the doors.",
 		"topics": [
 			{"id": "that_night", "label": "Where were you that night?", "trust_min": 0.0, "reveal_clue": "",
 				"response": "Doing my rounds. I have keys to every door — that's the job, not a motive."},
@@ -21,6 +27,7 @@ const SUSPECTS := {
 	},
 	"jordan": {
 		"persona": "Jordan the actor: dramatic, anxious, lied about being in the hallway because he froze, not because he's guilty.",
+		"unknown_answer": "Ask me again, slower. I'm not following.",
 		"topics": [
 			{"id": "that_night", "label": "Were you near the victim's room?", "trust_min": 0.0, "reveal_clue": "",
 				"response": "No. I mean — I was rehearsing. In the hallway. That's all."},
@@ -38,6 +45,7 @@ const SUSPECTS := {
 	},
 	"sam": {
 		"persona": "Sam the hacker: terse, evasive about the wiring and a borrowed camera feed for a secret app, owes Alex a favor.",
+		"unknown_answer": "Next question. Maybe one with a syntax error.",
 		"topics": [
 			{"id": "that_night", "label": "What were you doing late?", "trust_min": 0.0, "reveal_clue": "",
 				"response": "Up. Coding. I'm always up. Ask anyone — actually, don't ask anyone."},
@@ -54,6 +62,7 @@ const SUSPECTS := {
 	},
 	"riley": {
 		"persona": "Riley the pre-med: kind, anxious, wracked with guilt for giving the victim a harmless sleep aid.",
+		"unknown_answer": "I don't know what you want me to say. Ask me something I can answer.",
 		"topics": [
 			{"id": "that_night", "label": "How did the victim seem?", "trust_min": 0.0, "reveal_clue": "",
 				"response": "Stressed. Worn down. I wanted to help. I always want to help."},
@@ -67,6 +76,7 @@ const SUSPECTS := {
 	},
 	"morgan": {
 		"persona": "Morgan the athlete: loyal, blunt, panicked when finding the body and moved one object, hiding an injury.",
+		"unknown_answer": "Ask me about the run. Anything else, ask someone else.",
 		"topics": [
 			{"id": "that_night", "label": "You were up early?", "trust_min": 0.0, "reveal_clue": "",
 				"response": "Always am. Morning run. Found... I found things quiet."},
@@ -80,6 +90,7 @@ const SUSPECTS := {
 	},
 	"casey": {
 		"persona": "Casey the artist: quiet, watchful, sketched the courtyard window the night before; knows everyone's secrets.",
+		"unknown_answer": "I draw what I see. You're not very interesting.",
 		"topics": [
 			{"id": "that_night", "label": "What did you see?", "trust_min": 0.0, "reveal_clue": "",
 				"response": "I see a lot. People forget I'm there. That's not the same as doing anything."},
@@ -95,6 +106,7 @@ const SUSPECTS := {
 	},
 	"dean": {
 		"persona": "Dean Whitfield: measured, careful with words, protective of the university's name.",
+		"unknown_answer": "I'm sure there's a question in there somewhere. Try again.",
 		"topics": [
 			{"id": "that_night", "label": "What can you tell me about Daniel?", "trust_min": 0.0, "reveal_clue": "",
 				"response": "A promising student. Bright future. Beyond that, I'd rather not speculate — grief doesn't need my commentary."},
@@ -134,4 +146,4 @@ static func respond_to_evidence(suspect_id: String, clue_id: String) -> String:
 		var ev: Dictionary = SUSPECTS[suspect_id]["evidence"]
 		if ev.has(clue_id):
 			return str(ev[clue_id])
-	return "I don't see what that has to do with me."
+	return EVIDENCE_DEFLECTION

@@ -1,0 +1,241 @@
+[gd_scene load_steps=17 format=4]
+
+[ext_resource type="TileSet" path="res://resources/tilesets/floor.tres" id="ext_1"]
+[ext_resource type="Script" path="res://scenes/dorm/bedroom.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/player/door_trigger.gd" id="ext_3"]
+[ext_resource type="Script" path="res://scripts/player/search_point.gd" id="ext_4"]
+
+[sub_resource type="RectangleShape2D" id="sub_1"]
+size = Vector2(224, 10)
+
+[sub_resource type="RectangleShape2D" id="sub_2"]
+size = Vector2(224, 10)
+
+[sub_resource type="RectangleShape2D" id="sub_3"]
+size = Vector2(10, 160)
+
+[sub_resource type="RectangleShape2D" id="sub_4"]
+size = Vector2(10, 160)
+
+[sub_resource type="CircleShape2D" id="sub_5"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="sub_6"]
+radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="sub_7"]
+size = Vector2(64, 24)
+
+[sub_resource type="RectangleShape2D" id="sub_8"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="sub_9"]
+size = Vector2(32, 48)
+
+[sub_resource type="RectangleShape2D" id="sub_10"]
+size = Vector2(48, 32)
+
+[sub_resource type="RectangleShape2D" id="sub_11"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="sub_12"]
+size = Vector2(24, 24)
+
+[node name="Kitchen" type="Node2D"]
+script = ExtResource("ext_2")
+room_id = "kitchen"
+display_name = "Kitchen"
+
+[node name="Floor" type="TileMapLayer" parent="."]
+modulate = Color(1, 1, 0.95, 1)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAALAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAANAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAKAAIAAAAAAAAAAAALAAIAAAAAAAAAAAAMAAIAAAAAAAAAAAANAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAANAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAANAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAMAAYAAAAAAAAAAAANAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAcAAAAAAAAAAAALAAcAAAAAAAAAAAAMAAcAAAAAAAAAAAANAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAA=")
+tile_set = ExtResource("ext_1")
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = 72.0
+offset_top = 140.0
+offset_right = 152.0
+offset_bottom = 160.0
+text = "Kitchen"
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="North" type="CollisionShape2D" parent="Walls"]
+position = Vector2(112, 5)
+shape = SubResource("sub_1")
+
+[node name="NorthVisual" type="ColorRect" parent="Walls"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 224.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="South" type="CollisionShape2D" parent="Walls"]
+position = Vector2(112, 155)
+shape = SubResource("sub_2")
+
+[node name="SouthVisual" type="ColorRect" parent="Walls"]
+offset_left = 0.0
+offset_top = 150.0
+offset_right = 224.0
+offset_bottom = 160.0
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="West" type="CollisionShape2D" parent="Walls"]
+position = Vector2(5, 80)
+shape = SubResource("sub_3")
+
+[node name="WestVisual" type="ColorRect" parent="Walls"]
+offset_left = 0.0
+offset_top = 10.0
+offset_right = 10.0
+offset_bottom = 150.0
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="East" type="CollisionShape2D" parent="Walls"]
+position = Vector2(219, 80)
+shape = SubResource("sub_4")
+
+[node name="EastVisual" type="ColorRect" parent="Walls"]
+offset_left = 214.0
+offset_top = 10.0
+offset_right = 224.0
+offset_bottom = 150.0
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="DoorToHallway" type="Area2D" parent="."]
+position = Vector2(112, 152)
+script = ExtResource("ext_3")
+dest_id = "hallway"
+dest_label = "the hallway"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToHallway"]
+shape = SubResource("sub_5")
+
+[node name="Furniture" type="Node2D" parent="."]
+
+[node name="Counter" type="StaticBody2D" parent="Furniture"]
+position = Vector2(24, 24)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Counter"]
+offset_left = -32.0
+offset_top = -12.0
+offset_right = 32.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Counter"]
+shape = SubResource("sub_7")
+
+[node name="Stove" type="StaticBody2D" parent="Furniture"]
+position = Vector2(96, 24)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Stove"]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Stove"]
+shape = SubResource("sub_8")
+
+[node name="Fridge" type="StaticBody2D" parent="Furniture"]
+position = Vector2(176, 24)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Fridge"]
+offset_left = -16.0
+offset_top = -24.0
+offset_right = 16.0
+offset_bottom = 24.0
+mouse_filter = 2
+color = Color(0.8, 0.8, 0.8, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Fridge"]
+shape = SubResource("sub_9")
+
+[node name="Table" type="StaticBody2D" parent="Furniture"]
+position = Vector2(24, 80)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Table"]
+offset_left = -24.0
+offset_top = -16.0
+offset_right = 24.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.5, 0.4, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Table"]
+shape = SubResource("sub_10")
+
+[node name="Chair1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(80, 80)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Chair1"]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Chair1"]
+shape = SubResource("sub_11")
+
+[node name="Chair2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(80, 104)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Chair2"]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Chair2"]
+shape = SubResource("sub_11")
+
+[node name="Sink" type="StaticBody2D" parent="Furniture"]
+position = Vector2(56, 24)
+
+[node name="Visual" type="ColorRect" parent="Furniture/Sink"]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.7, 0.7, 0.75, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Sink"]
+shape = SubResource("sub_12")
+
+[node name="SearchPoints" type="Node2D" parent="."]
+
+[node name="Counter" type="Area2D" parent="SearchPoints"]
+position = Vector2(56, 40)
+script = ExtResource("ext_4")
+point_id = "kitchen_counter"
+label = "the kitchen counter"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SearchPoints/Counter"]
+shape = SubResource("sub_6")
+
+[node name="Label" type="Label" parent="SearchPoints/Counter"]
+offset_left = -20.0
+offset_top = -24.0
+offset_right = 80.0
+offset_bottom = -4.0
+text = "the kitchen counter"
+visible = false
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(112, 104)
