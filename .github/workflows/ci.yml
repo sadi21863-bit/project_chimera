@@ -22,6 +22,73 @@ jobs:
       - name: Run tests
         run: python -m pytest tests/ -v --tb=short
 
+  # The game itself. Until this job existed, CI could be green while the project
+  # did not boot: the public tree was missing autoload scripts and assets for
+  # several weeks while every check passed.
+  godot-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Import state (.godot/) holds the imported textures AND
+      # global_script_class_cache.cfg, which is what makes `class_name` globals
+      # such as CaseData resolve. Without it, every autoload that references one
+      # fails to parse. A cold import of ~1900 assets takes ~20 minutes; a warm
+      # one takes ~2.
+      - name: Cache Godot import state
+        uses: actions/cache@v4
+        with:
+          path: godot/.godot
+          key: godot-import-${{ hashFiles('godot/assets/**') }}
+          restore-keys: |
+            godot-import-
+
+      - name: Install Godot 4.7.2
+        env:
+          GODOT_SHA256: cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/godot.zip \
+            https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          echo "${GODOT_SHA256}  /tmp/godot.zip" | sha256sum -c -
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          sudo mv /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 /usr/local/bin/godot
+          sudo chmod +x /usr/local/bin/godot
+          godot --version
+
+      # Godot exits 0 even when it prints parse errors, so assert on the output.
+      # This is what catches a malformed .tscn or a missing ext_resource: a clean
+      # checkout must import with no errors, not merely exit successfully.
+      - name: Import assets
+        run: |
+          set -euo pipefail
+          godot --headless --path godot --import 2>&1 | tee /tmp/import.log
+          if grep -E "Parse Error|Failed to load|Failed to instantiate an autoload" /tmp/import.log; then
+            echo "::error::Godot import reported errors; see the log above."
+            exit 1
+          fi
+
+      # test_all.gd runs each test in its own Godot process. That process becomes
+      # unreliable after roughly 15 children (it dies with exit -1), so the suite
+      # is sharded rather than run in one invocation.
+      - name: Godot tests
+        run: |
+          set -euo pipefail
+          for k in $(seq 1 10); do
+            echo "::group::shard ${k}/10"
+            godot --headless --path godot --script res://tests/test_all.gd -- --shard=${k}/10
+            echo "::endgroup::"
+          done
+
+      - name: Headless boot smoke test
+        run: |
+          set -euo pipefail
+          godot --headless --path godot --quit-after 240 2>&1 | tee /tmp/boot.log
+          if grep -E "Parse Error|Failed to load|Failed to instantiate an autoload" /tmp/boot.log; then
+            echo "::error::Game boot reported errors."
+            exit 1
+          fi
+
   gdscript-lint:
     runs-on: ubuntu-latest
     steps:
@@ -31,6 +98,10 @@ jobs:
           python-version: "3.13"
       - name: Install gdtoolkit
         run: pip install gdtoolkit
+      # gdtoolkit provides gdlint/gdformat; the previous step invoked `gdstyle`,
+      # which is a different project and is not installed here, so this job could
+      # never have linted anything. Still advisory: the existing tree has not been
+      # linted yet, so making it blocking now would fail on legacy style only.
       - name: Lint GDScript files
-        run: find godot -name "*.gd" -exec gdstyle {} +
+        run: find godot -name "*.gd" -print0 | xargs -0 gdlint
         continue-on-error: true
