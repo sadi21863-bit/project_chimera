@@ -7,7 +7,10 @@ extends SceneTree
 ##   2. a change made right before the game closes is still written (the
 ##      debounced write would never fire otherwise);
 ##   3. the SFX API the settings screen can call later exists and works
-##      (set/get volume on the SFX bus, plus mute).
+##      (set/get volume on the SFX bus, plus mute);
+##   4. the music / ambience / SFX players sit on the buses their sliders
+##      govern, and an ambience slider move reaches the player that is
+##      playing the loop - the settings really control the audio.
 ##
 ## Everything is written to a scratch file so the test never touches the
 ## player's real preferences.
@@ -105,6 +108,25 @@ func _body() -> void:
 	_check("the flushed file holds the last value set",
 		flushed is Dictionary and is_equal_approx(float(flushed.get("ambience_db", 0.0)), -7.0))
 
+	# --- the loops play on the buses the sliders govern ----------------------
+	# The asset ambience loops run through the ambience player on the Ambience
+	# bus, so the ambience slider and mute actually govern them (the same for
+	# music on Music and stingers on SFX).
+	_check("ambience loop plays on the Ambience bus", str(mm._ambience_player.bus) == "Ambience")
+	_check("music plays on the Music bus", str(mm._music_player.bus) == "Music")
+	var sfx_pool_on_bus := true
+	for p in mm._sfx_players:
+		if str(p.bus) != "SFX":
+			sfx_pool_on_bus = false
+	_check("every SFX pool player plays on the SFX bus", sfx_pool_on_bus)
+
+	# A slider move must reach the player that is playing the loop. While a
+	# crossfade is in flight the ramp owns the volume, so settle it first.
+	_settle_ambience_player(mm)
+	mm.set_ambience_volume(-15.0)
+	_check("ambience slider move reaches the ambience player",
+		is_equal_approx(float(mm._ambience_player.volume_db), -15.0))
+
 	# --- cleanup -------------------------------------------------------------
 	# Cancel any pending write before restoring the real path, so the test can
 	# never leave the player's preferences changed.
@@ -115,6 +137,16 @@ func _body() -> void:
 	mm2.queue_free()
 	mm3.queue_free()
 	_remove_scratch()
+
+
+## Stops the boot-time ambience crossfade so a volume set is applied to the
+## player immediately (while a crossfade runs, the fade's own ramp owns the
+## volume and application is deferred).
+func _settle_ambience_player(mm: Variant) -> void:
+	var tween: Variant = mm.get("_ambience_crossfade")
+	if tween != null and tween.is_valid():
+		tween.kill()
+	mm.set("_ambience_crossfading", false)
 
 
 func _read_scratch() -> Variant:

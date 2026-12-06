@@ -3,20 +3,13 @@ class_name ProceduralSFX
 
 ## Generates procedural AudioStreamWAV sound effects at runtime.
 ## All streams are mono, 16-bit, at 22050 Hz sample rate.
+##
+## The waveform parameters come from SFXData (scripts/audio/sfx_data.gd) - the
+## curated catalogue. This script used to embed a drifted duplicate of that
+## dict, which meant the designed sounds (e.g. the C5 -> C6 clue sweep) were
+## dead data that nothing ever played.
 
 const MIX_RATE := 22050
-
-# Embedded SFX definitions (categories match SFXHelper constants)
-const SFX := {
-	0: {"duration_sec": 0.4, "amp": 0.5, "waveform": "sine", "harmonics": [1.0, 0.3], "freq_hz": 880.0, "envelope": [{"time": 0.0, "amp": 0.0}, {"time": 0.05, "amp": 1.0}, {"time": 0.4, "amp": 0.0}], "pitch_sweep": [880.0, 1320.0]},
-	1: {"duration_sec": 0.3, "amp": 0.4, "waveform": "square", "harmonics": [1.0], "freq_hz": 220.0, "envelope": [{"time": 0.0, "amp": 0.0}, {"time": 0.02, "amp": 1.0}, {"time": 0.3, "amp": 0.5}], "pitch_sweep": []},
-	2: {"duration_sec": 0.5, "amp": 0.45, "waveform": "saw", "harmonics": [1.0, 0.5], "freq_hz": 330.0, "envelope": [{"time": 0.0, "amp": 0.0}, {"time": 0.03, "amp": 1.0}, {"time": 0.5, "amp": 0.0}], "pitch_sweep": [330.0, 440.0]},
-	3: {"duration_sec": 0.6, "amp": 0.35, "waveform": "sine", "harmonics": [1.0, 0.7, 0.3], "freq_hz": 185.0, "envelope": [{"time": 0.0, "amp": 0.0}, {"time": 0.1, "amp": 1.0}, {"time": 0.6, "amp": 0.0}], "pitch_sweep": [185.0, 120.0]},
-	4: {"duration_sec": 0.35, "amp": 0.4, "waveform": "triangle", "harmonics": [1.0], "freq_hz": 523.0, "envelope": [{"time": 0.0, "amp": 0.0}, {"time": 0.02, "amp": 1.0}, {"time": 0.35, "amp": 0.0}], "pitch_sweep": [523.0, 784.0]},
-	5: {"duration_sec": 0.45, "amp": 0.4, "waveform": "square", "harmonics": [1.0, 0.2], "freq_hz": 440.0, "envelope": [{"time": 0.0, "amp": 0.0}, {"time": 0.03, "amp": 1.0}, {"time": 0.45, "amp": 0.0}], "pitch_sweep": [440.0, 660.0]},
-	6: {"duration_sec": 0.8, "amp": 0.55, "waveform": "saw", "harmonics": [1.0, 0.6, 0.2], "freq_hz": 150.0, "envelope": [{"time": 0.0, "amp": 0.0}, {"time": 0.05, "amp": 1.0}, {"time": 0.8, "amp": 0.0}], "pitch_sweep": [150.0, 80.0]},
-	7: {"duration_sec": 1.0, "amp": 0.5, "waveform": "sine", "harmonics": [1.0, 0.5, 0.25], "freq_hz": 262.0, "envelope": [{"time": 0.0, "amp": 0.0}, {"time": 0.1, "amp": 1.0}, {"time": 1.0, "amp": 0.0}], "pitch_sweep": [262.0, 392.0]},
-}
 
 var _cache: Dictionary = {}
 
@@ -25,7 +18,9 @@ func generate(category: int) -> AudioStreamWAV:
 	if _cache.has(category):
 		return _cache[category]
 
-	var params: Dictionary = SFX.get(category, {})
+	# Single source of truth: the SFXData catalogue. An unknown category
+	# stays silent rather than inventing a sound nobody designed.
+	var params: Dictionary = SFXData.SFX.get(category, {})
 	if params.is_empty():
 		return _silence(0.3)
 

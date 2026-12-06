@@ -4,6 +4,10 @@ class_name SFXData
 ## Catalogue of procedural SFX used throughout the game.
 ## Each entry defines the waveform parameters so ProceduralSFX can generate
 ## the AudioStreamWAV on demand.
+##
+## This is the single source of truth for SFX parameters: ProceduralSFX.generate()
+## reads SFX directly. It used to be dead data - ProceduralSFX carried its own
+## drifted duplicate dict, so none of the designed sounds below ever played.
 
 enum Category {
 	CLUE_FOUND,

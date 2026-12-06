@@ -5,7 +5,9 @@ extends Node
 
 var _gen = null
 
-# Category constants (matches SFXData.Category enum)
+# Category constants (mirror SFXData.Category's values). The waveform
+# parameters themselves live in sfx_data.gd, which ProceduralSFX reads -
+# add new sounds THERE, then add the matching constant here.
 const CLUE_FOUND := 0
 const INTERROGATION_START := 1
 const PRESSURE_INCREASE := 2

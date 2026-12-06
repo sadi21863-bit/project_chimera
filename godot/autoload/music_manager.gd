@@ -92,7 +92,10 @@ const LOCATION_AMBIENCE := {
 	"campus": "ambience_outside",
 	"courtyard": "ambience_outside",
 	"server_room": "ambience_server",
-	"library": "ambience_quiet",
+	# The library is the university wing's terminal room (search_data.gd puts
+	# the research terminal there), so it shares the server-room machine bed
+	# instead of falling back to a generated pad.
+	"library": "ambience_server",
 	"hospital": "ambience_hospital",
 	"bar": "ambience_bar",
 }
