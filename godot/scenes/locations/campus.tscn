@@ -1,4 +1,4 @@
-﻿[gd_scene format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/locations/campus.gd" id="1_j27ie"]
 [ext_resource type="Texture2D" path="res://assets/buildings/campus_backdrop.png" id="2_o70an"]
