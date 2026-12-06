@@ -1,9 +1,10 @@
-[gd_scene load_steps=16 format=4]
+[gd_scene load_steps=17 format=4]
 
 [ext_resource type="TileSet" path="res://resources/tilesets/floor.tres" id="ext_1"]
 [ext_resource type="Script" path="res://scenes/dorm/bedroom.gd" id="ext_2"]
 [ext_resource type="Script" path="res://scripts/player/door_trigger.gd" id="ext_3"]
 [ext_resource type="Script" path="res://scripts/player/search_point.gd" id="ext_4"]
+[ext_resource type="Script" path="res://scripts/ui/archival_backdrop.gd" id="ext_bd"]
 
 [sub_resource type="RectangleShape2D" id="sub_1"]
 size = Vector2(192, 10)
@@ -42,6 +43,10 @@ size = Vector2(40, 32)
 script = ExtResource("ext_2")
 room_id = "bedroom_3"
 display_name = "Sam's Room"
+
+[node name="Backdrop" type="Node2D" parent="."]
+script = ExtResource("ext_bd")
+plate_set = "room"
 
 [node name="Floor" type="TileMapLayer" parent="."]
 modulate = Color(1, 0.95, 0.9, 1)

@@ -4,9 +4,28 @@ class_name ArchivalBackdrop
 ## Paints a pre-rendered Archival Cutaway floor plan behind a room and hides the
 ## legacy tilemap and wall ColorRects. Collision, navigation, doors, markers and
 ## NPCs are untouched, so the room keeps behaving exactly as before.
+##
+## plate_set picks the art pair: "dorm" is the whole-floor Crestwood Hall plan
+## (the default, so that scene renders exactly as before), "room" is the
+## approved-for-prototype single-room cutaway plate used by every other interior.
+## The plate is cover-fitted onto the room's walled enclosure (the same rect
+## main.gd uses to fit the camera), so smaller rooms crop the 1280x720 art
+## instead of showing only its top-left corner.
 
-const DAY_TEXTURE := "res://assets/prototypes/archival_dorm_backdrop_day_inked.png"
-const NIGHT_TEXTURE := "res://assets/prototypes/archival_dorm_backdrop_night_inked.png"
+@export_enum("dorm", "room") var plate_set := "dorm"
+
+const PLATE_SETS := {
+	"dorm": {
+		"day": "res://assets/prototypes/archival_dorm_backdrop_day_inked.png",
+		"night": "res://assets/prototypes/archival_dorm_backdrop_night_inked.png",
+		"flip_v": true,
+	},
+	"room": {
+		"day": "res://assets/prototypes/archival_cutaway_room_day_inked.png",
+		"night": "res://assets/prototypes/archival_cutaway_room_night_inked.png",
+		"flip_v": false,
+	},
+}
 
 const DAY_START := 6.0
 const DAY_END := 19.0
@@ -30,9 +49,11 @@ var _night := false
 
 func _ready() -> void:
 	z_index = -100
-	_day_sprite = _make_sprite(DAY_TEXTURE)
-	_night_sprite = _make_sprite(NIGHT_TEXTURE)
+	var plate := _plate()
+	_day_sprite = _make_sprite(str(plate["day"]), bool(plate["flip_v"]))
+	_night_sprite = _make_sprite(str(plate["night"]), bool(plate["flip_v"]))
 	_hide_legacy_visuals()
+	_fit_to_room()
 	_night = is_night(_current_hour())
 	set_night(_night)
 	var scheduler := _scheduler()
@@ -40,11 +61,19 @@ func _ready() -> void:
 		scheduler.time_changed.connect(_on_time_changed)
 
 
-func _make_sprite(path: String) -> Sprite2D:
+func _plate() -> Dictionary:
+	var plate: Dictionary = PLATE_SETS.get(plate_set, {})
+	if plate.is_empty():
+		push_warning("ArchivalBackdrop unknown plate_set '%s'; using dorm plates" % plate_set)
+		plate = PLATE_SETS["dorm"]
+	return plate
+
+
+func _make_sprite(path: String, flip_v: bool) -> Sprite2D:
 	var sprite := Sprite2D.new()
 	sprite.name = path.get_file().get_basename().to_pascal_case()
 	sprite.centered = false
-	sprite.flip_v = true
+	sprite.flip_v = flip_v
 	sprite.position = Vector2.ZERO
 	if ResourceLoader.exists(path):
 		sprite.texture = load(path)
@@ -54,11 +83,72 @@ func _make_sprite(path: String) -> Sprite2D:
 	return sprite
 
 
+func _fit_to_room() -> void:
+	var rect := _room_rect()
+	if _day_sprite == null or _day_sprite.texture == null:
+		return
+	var size := _day_sprite.texture.get_size()
+	if rect.size.x < 1.0 or rect.size.y < 1.0 or size.x < 1.0 or size.y < 1.0:
+		return
+	var cover := maxf(rect.size.x / size.x, rect.size.y / size.y)
+	var drawn := size * cover
+	var origin := rect.position + (rect.size - drawn) * 0.5
+	for sprite in [_day_sprite, _night_sprite]:
+		sprite.position = origin
+		sprite.scale = Vector2(cover, cover)
+
+
+func _room_rect() -> Rect2:
+	var room := get_parent()
+	if room == null:
+		return Rect2()
+	var walls := room.get_node_or_null("Walls")
+	if walls == null:
+		return Rect2()
+	var rect := Rect2()
+	var first := true
+	for child in walls.get_children():
+		if child is Control:
+			var r := (child as Control).get_global_rect()
+			rect = r if first else rect.merge(r)
+			first = false
+	return rect
+
+
 func _hide_legacy_visuals() -> void:
 	for path in LEGACY_VISUALS:
 		var node := get_node_or_null(NodePath(".." + "/" + path))
 		if node is CanvasItem:
 			(node as CanvasItem).visible = false
+	var room := get_parent()
+	if room == null:
+		return
+	# Root-level "Floor" is the tilemap everywhere except Crestwood Hall, whose
+	# Floor is a Node2D container handled by the path list above (its room labels
+	# stay visible).
+	var floor_node := room.get_node_or_null("Floor")
+	if floor_node is TileMapLayer:
+		(floor_node as TileMapLayer).visible = false
+	# Flat ColorRect walls under any root-level StaticBody2D (Walls, CorridorWalls,
+	# InteriorWalls). CollisionShape2D siblings are not CanvasItems and stay.
+	for body in room.get_children():
+		if body is StaticBody2D:
+			for child in body.get_children():
+				if child is ColorRect:
+					(child as ColorRect).visible = false
+	# Legacy flat-rect furniture (Furniture/<item>/Visual) and the authored Kenney
+	# furniture sprites in location scenes. Props that PropVisuals adds later run
+	# from the room script's _ready, which fires after this node's, so the styled
+	# sprites are never touched by this pass.
+	var furniture := room.get_node_or_null("Furniture")
+	if furniture != null:
+		for item in furniture.get_children():
+			if item is Sprite2D:
+				(item as Sprite2D).visible = false
+			elif item is StaticBody2D:
+				for child in item.get_children():
+					if child is ColorRect:
+						(child as ColorRect).visible = false
 
 
 func _scheduler() -> Node:
