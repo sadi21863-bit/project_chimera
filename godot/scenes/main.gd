@@ -31,6 +31,11 @@ const ZOOM_MIN := 0.5
 # left small rooms filling only ~1/3 of the screen).
 const ZOOM_MAX := 6.0
 const ZOOM_FIT_PADDING := 0.85
+## Target on-screen character height from the research notes ("characters display
+## around 96 px high"). The detective sprite is baked 32 px and scaled per location
+## against the fitted zoom so every room reads at this apparent size.
+const CHARACTER_APPARENT_PX := 96.0
+const CHARACTER_SOURCE_PX := 32.0
 const OUTDOOR_WORLD_SCENE := preload("res://scenes/locations/outdoor_world.tscn")
 const FreeTextRouter = preload("res://scripts/interrogation/free_text_router.gd")
 const OUTDOOR_ENTRY_POSITIONS := {
@@ -161,6 +166,10 @@ func _configure_outdoor_camera() -> void:
 	_camera.limit_right = int(bounds.end.x)
 	_camera.limit_bottom = int(bounds.end.y)
 	_camera.zoom = Vector2.ONE
+	# The outdoor world always plays at zoom 1.0, so this keeps the character at the
+	# same apparent height as every fitted interior instead of inheriting whatever the
+	# previous room set on a different detective instance.
+	_scale_detective_to_view(_outdoor_world, 1.0)
 
 
 ## Zoom both cameras so the room's floor fills most of the viewport. Small dorm
@@ -177,8 +186,28 @@ func _fit_camera_to_location(loc: Node2D) -> void:
 		var cam := loc.detective.get_node_or_null("Camera2D") as Camera2D
 		if cam != null:
 			cam.zoom = z
+	_scale_detective_to_view(loc, fit)
 	_camera.zoom = z
 	_camera.position = rect.get_center()
+
+
+## One baked sprite size cannot be right for every room: the same 32 px frame is
+## ~82 px apparent in the hall (zoom 0.85) but ~367 px in a bedroom (zoom 3.8),
+## where it would stand taller than the furniture. The research notes call for a
+## constant APPARENT height — "characters display around 96 px high"
+## (docs/visual_redesign_research.md) — so the sprite is scaled against the fitted
+## zoom instead. Collision is untouched: this only sets the visual node's scale.
+func _scale_detective_to_view(loc: Node2D, zoom: float) -> void:
+	if loc.detective == null:
+		return
+	var sprite: Node2D = loc.detective.get_node_or_null("Sprite") as Node2D
+	if sprite == null:
+		return
+	var s := CHARACTER_APPARENT_PX / (CHARACTER_SOURCE_PX * maxf(zoom, 0.01))
+	sprite.scale = Vector2(s, s)
+	# Centered sprite: keep the frame's bottom edge (the feet) on the body origin
+	# whatever the scale.
+	sprite.position = Vector2(0.0, -0.5 * CHARACTER_SOURCE_PX * s)
 
 
 func _location_floor_rect(loc: Node2D) -> Rect2:
