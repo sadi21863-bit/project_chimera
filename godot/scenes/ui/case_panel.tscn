@@ -23,5 +23,6 @@ grow_vertical = 2
 [node name="Title" type="Label" parent="Panel/VBox"]
 text = "CASE FILE — accuse only with enough evidence"
 horizontal_alignment = 1
+theme_type_variation = &"Header"
 
 [node name="Rows" type="VBoxContainer" parent="Panel/VBox"]

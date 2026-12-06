@@ -174,7 +174,7 @@ func _create_map_node(loc_id: String, pos: Vector2) -> Control:
 			loc_name = str(result)
 	label.text = loc_name
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 10)
+	label.theme_type_variation = "Small"
 	if is_current:
 		label.add_theme_color_override("font_color", Color(0.2, 0.9, 0.3))
 	elif not is_visited:

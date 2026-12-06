@@ -55,7 +55,6 @@ func refresh(case_file: Node) -> void:
 				var clue_info: Dictionary = CaseData.CLUES[clue_id]
 				var clue_label := Label.new()
 				clue_label.text = "  • %s" % str(clue_info["title"])
-				clue_label.add_theme_font_size_override("font_size", 14)
 				clue_label.add_theme_color_override("font_color", Color(0.8, 0.8, 0.6))
 				clues_vbox.add_child(clue_label)
 		vbox.add_child(clues_vbox)

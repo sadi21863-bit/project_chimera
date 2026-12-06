@@ -22,9 +22,11 @@ grow_vertical = 2
 
 [node name="NameLabel" type="Label" parent="Panel/VBox"]
 text = "Interrogating"
+theme_type_variation = &"Header"
 
 [node name="StyleLabel" type="Label" parent="Panel/VBox"]
 text = "Style: Direct"
+theme_type_variation = &"Small"
 
 [node name="StyleRow" type="HBoxContainer" parent="Panel/VBox"]
 

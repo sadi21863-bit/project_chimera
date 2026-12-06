@@ -121,7 +121,6 @@ func _make_suspect_card(suspect_id: String, info: Dictionary) -> PanelContainer:
 
 	var name_lbl := Label.new()
 	name_lbl.text = info["name"]
-	name_lbl.add_theme_font_size_override("font_size", 15)
 	name_lbl.add_theme_color_override("font_color", Color(0.95, 0.85, 0.65))
 	vbox.add_child(name_lbl)
 
@@ -129,15 +128,13 @@ func _make_suspect_card(suspect_id: String, info: Dictionary) -> PanelContainer:
 	var threshold: int = info["threshold"]
 	var status_lbl := Label.new()
 	status_lbl.text = "%d/%d evidence" % [strength, threshold]
-	status_lbl.add_theme_font_size_override("font_size", 11)
-	status_lbl.add_theme_color_override("font_color", Color(0.7, 0.65, 0.55))
+	status_lbl.theme_type_variation = "Small"
 	vbox.add_child(status_lbl)
 
 	var standing_val: float = Standing.get_standing(suspect_id)
 	var stand_lbl := Label.new()
 	stand_lbl.text = "Trust: %.0f%%" % (standing_val * 100)
-	stand_lbl.add_theme_font_size_override("font_size", 10)
-	stand_lbl.add_theme_color_override("font_color", Color(0.6, 0.6, 0.5))
+	stand_lbl.theme_type_variation = "Small"
 	vbox.add_child(stand_lbl)
 
 	card.add_child(vbox)
@@ -168,15 +165,12 @@ func _make_clue_card(clue: Dictionary) -> PanelContainer:
 
 	var title_lbl := Label.new()
 	title_lbl.text = clue["title"]
-	title_lbl.add_theme_font_size_override("font_size", 12)
-	title_lbl.add_theme_color_override("font_color", Color(0.92, 0.88, 0.8))
 	title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vbox.add_child(title_lbl)
 
 	var room_lbl := Label.new()
 	room_lbl.text = clue["room"].replace("_", " ").capitalize()
-	room_lbl.add_theme_font_size_override("font_size", 10)
-	room_lbl.add_theme_color_override("font_color", Color(0.6, 0.55, 0.45))
+	room_lbl.theme_type_variation = "Small"
 	vbox.add_child(room_lbl)
 
 	var impl_names: Array[String] = []
@@ -186,7 +180,7 @@ func _make_clue_card(clue: Dictionary) -> PanelContainer:
 	if impl_names.size() > 0:
 		var impl_lbl := Label.new()
 		impl_lbl.text = "-> %s" % ", ".join(impl_names)
-		impl_lbl.add_theme_font_size_override("font_size", 10)
+		impl_lbl.theme_type_variation = "Small"
 		impl_lbl.add_theme_color_override("font_color", Color(0.8, 0.5, 0.3))
 		vbox.add_child(impl_lbl)
 

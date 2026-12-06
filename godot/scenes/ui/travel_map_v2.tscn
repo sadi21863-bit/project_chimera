@@ -29,7 +29,7 @@ anchor_bottom = 1.0
 [node name="Title" type="Label" parent="Panel/VBox"]
 text = "Crestwood Hall — Map"
 horizontal_alignment = 1
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"Header"
 
 [node name="MapContainer" type="Control" parent="Panel/VBox"]
 custom_minimum_size = Vector2(700, 400)
@@ -38,7 +38,6 @@ size_flags_vertical = 3
 [node name="Tooltip" type="Label" parent="Panel/VBox"]
 text = ""
 horizontal_alignment = 1
-theme_override_font_sizes/font_size = 14
 
 [node name="Legend" type="HBoxContainer" parent="Panel/VBox"]
 alignment = 1

@@ -165,11 +165,11 @@ func _build_local_ai_section() -> void:
 
 	# Runtime licensing notice (NobodyWho / EUPL-1.2). The model line above only covers the
 	# downloaded weights; the addon that runs them carries its own terms. Kept in fine print
-	# (12 px) so the Legal/Local AI block still fits the fixed-height panel.
+	# (the theme's Small role, 13 px) so the Legal/Local AI block still fits the fixed-height panel.
 	_local_runtime_attr = Label.new()
 	_local_runtime_attr.name = "LocalRuntimeAttribution"
 	_local_runtime_attr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_local_runtime_attr.add_theme_font_size_override("font_size", 12)
+	_local_runtime_attr.theme_type_variation = "Small"
 	_local_runtime_attr.text = Attribution.runtime_attribution()
 	$Panel/VBox.add_child(_local_runtime_attr)
 

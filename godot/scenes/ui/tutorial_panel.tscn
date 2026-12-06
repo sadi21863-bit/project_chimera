@@ -30,7 +30,7 @@ grow_vertical = 2
 [node name="VBox" type="VBoxContainer" parent="Panel"]
 
 [node name="Title" type="Label" parent="Panel/VBox"]
-theme_override_font_sizes/font_size = 18
+theme_type_variation = &"Header"
 text = "Tutorial"
 
 [node name="Body" type="RichTextLabel" parent="Panel/VBox"]

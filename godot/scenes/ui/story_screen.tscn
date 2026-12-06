@@ -21,6 +21,7 @@ custom_minimum_size = Vector2(700, 0)
 
 [node name="Title" type="Label" parent="Center/VBox"]
 horizontal_alignment = 1
+theme_type_variation = &"Header"
 text = "Title"
 
 [node name="Body" type="Label" parent="Center/VBox"]

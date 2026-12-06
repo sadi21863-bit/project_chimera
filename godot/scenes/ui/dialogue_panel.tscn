@@ -28,9 +28,9 @@ mouse_filter = 2
 
 [node name="Panel" type="Panel" parent="."]
 offset_left = 150.0
-offset_top = 505.0
+offset_top = 497.0
 offset_right = 1130.0
-offset_bottom = 670.0
+offset_bottom = 690.0
 theme = ExtResource("2")
 theme_override_styles/panel = SubResource("dialog_panel")
 
@@ -63,21 +63,18 @@ theme_override_constants/separation = 3
 
 [node name="Name" type="Label" parent="Panel/Margin/Row/Body"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_type_variation = &"Header"
 text = "Alex"
 
 [node name="Role" type="Label" parent="Panel/Margin/Row/Body"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.56, 0.60, 0.65, 1)
-theme_override_font_sizes/font_size = 10
+theme_type_variation = &"Small"
 text = "Resident Advisor"
 
 [node name="Line" type="Label" parent="Panel/Margin/Row/Body"]
 layout_mode = 2
 autowrap_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.92, 0.89, 0.82, 1)
-theme_override_font_sizes/font_size = 14
 text = "You’re looking into Daniel’s death?"
 
 [node name="Continue" type="Button" parent="Panel/Margin/Row/Body"]

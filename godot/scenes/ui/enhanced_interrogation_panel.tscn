@@ -22,9 +22,11 @@ grow_vertical = 2
 
 [node name="NameLabel" type="Label" parent="Panel/VBox"]
 text = "Interrogating"
+theme_type_variation = &"Header"
 
 [node name="TrustLabel" type="Label" parent="Panel/VBox"]
 text = "Trust: Neutral (0%)"
+theme_type_variation = &"Small"
 
 [node name="StyleRow" type="HBoxContainer" parent="Panel/VBox"]
 
@@ -32,6 +34,7 @@ text = "Trust: Neutral (0%)"
 
 [node name="PressureLabel" type="Label" parent="Panel/VBox/PressureRow"]
 text = "Pressure: 0/10"
+theme_type_variation = &"Small"
 
 [node name="PressureBar" type="ProgressBar" parent="Panel/VBox/PressureRow"]
 custom_minimum_size = Vector2(200, 20)
@@ -41,6 +44,7 @@ value = 0.0
 [node name="StyleHint" type="Label" parent="Panel/VBox"]
 autowrap_mode = 3
 text = ""
+theme_type_variation = &"Small"
 
 [node name="Response" type="Label" parent="Panel/VBox"]
 autowrap_mode = 3
@@ -51,6 +55,7 @@ visible = false
 
 [node name="EvidenceLabel" type="Label" parent="Panel/VBox/EvidenceRow"]
 text = "Evidence:"
+theme_type_variation = &"Small"
 
 [node name="EvidenceButtons" type="HBoxContainer" parent="Panel/VBox/EvidenceRow"]
 size_flags_horizontal = 3

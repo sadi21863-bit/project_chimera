@@ -12,7 +12,7 @@ anchor_right = 1.0
 offset_left = 10.0
 offset_top = 10.0
 offset_right = -10.0
-offset_bottom = 60.0
+offset_bottom = 82.0
 grow_horizontal = 2
 
 [node name="Margin" type="MarginContainer" parent="Panel"]
@@ -31,5 +31,6 @@ text = "Day 1 - 7:00 AM"
 
 [node name="EventLabel" type="Label" parent="Panel/Margin/VBox"]
 layout_mode = 2
+theme_type_variation = &"Small"
 text = ""
 visible = false

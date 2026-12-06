@@ -109,8 +109,6 @@ func _render_clues_tab() -> void:
 		var card := _make_card()
 		var title_lbl := Label.new()
 		title_lbl.text = clue["title"]
-		title_lbl.add_theme_font_size_override("font_size", 16)
-		title_lbl.add_theme_color_override("font_color", Color(0.92, 0.88, 0.8))
 		card.add_child(title_lbl)
 
 		var meta_lbl := Label.new()
@@ -119,8 +117,7 @@ func _render_clues_tab() -> void:
 			str(clue.get("discovered_day", "?")),
 			clue.get("discovered_at", "?"),
 		]
-		meta_lbl.add_theme_font_size_override("font_size", 12)
-		meta_lbl.add_theme_color_override("font_color", Color(0.7, 0.65, 0.55))
+		meta_lbl.theme_type_variation = "Small"
 		card.add_child(meta_lbl)
 
 		var impl_lbl := Label.new()
@@ -129,14 +126,14 @@ func _render_clues_tab() -> void:
 			if CaseData.SUSPECTS.has(sid):
 				impl_names.append(CaseData.SUSPECTS[sid]["name"])
 		impl_lbl.text = "Implicates: %s" % (", ".join(impl_names) if impl_names.size() > 0 else "Unknown")
-		impl_lbl.add_theme_font_size_override("font_size", 12)
+		impl_lbl.theme_type_variation = "Small"
 		impl_lbl.add_theme_color_override("font_color", Color(0.8, 0.6, 0.4))
 		card.add_child(impl_lbl)
 
 		if not clue.get("notes", "").is_empty():
 			var notes_lbl := Label.new()
 			notes_lbl.text = "Your notes: %s" % clue["notes"]
-			notes_lbl.add_theme_font_size_override("font_size", 12)
+			notes_lbl.theme_type_variation = "Small"
 			notes_lbl.add_theme_color_override("font_color", Color(0.6, 0.8, 0.6))
 			notes_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			card.add_child(notes_lbl)
@@ -163,8 +160,7 @@ func _render_suspects_tab() -> void:
 
 		var name_lbl := Label.new()
 		name_lbl.text = info["name"]
-		name_lbl.add_theme_font_size_override("font_size", 18)
-		name_lbl.add_theme_color_override("font_color", Color(0.92, 0.88, 0.8))
+		name_lbl.theme_type_variation = "Header"
 		card.add_child(name_lbl)
 
 		var strength: int = CaseFile.case_strength(suspect_id)
@@ -174,7 +170,7 @@ func _render_suspects_tab() -> void:
 			strength, threshold,
 			"Sufficient" if CaseFile.can_accuse(suspect_id) else "Needs more evidence"
 		]
-		status_lbl.add_theme_font_size_override("font_size", 13)
+		status_lbl.theme_type_variation = "Small"
 		var status_color := Color(0.6, 0.8, 0.6) if CaseFile.can_accuse(suspect_id) else Color(0.8, 0.6, 0.4)
 		status_lbl.add_theme_color_override("font_color", status_color)
 		card.add_child(status_lbl)
@@ -182,21 +178,19 @@ func _render_suspects_tab() -> void:
 		var standing_val: float = Standing.get_standing(suspect_id)
 		var standing_lbl := Label.new()
 		standing_lbl.text = "Standing: %s (%.2f)" % [_standing_label(standing_val), standing_val]
-		standing_lbl.add_theme_font_size_override("font_size", 12)
-		standing_lbl.add_theme_color_override("font_color", Color(0.7, 0.65, 0.55))
+		standing_lbl.theme_type_variation = "Small"
 		card.add_child(standing_lbl)
 
 		var suspect_clues: Array[Dictionary] = Notebook.get_clues_for_suspect(suspect_id)
 		if suspect_clues.size() > 0:
 			var clues_header := Label.new()
 			clues_header.text = "Known evidence:"
-			clues_header.add_theme_font_size_override("font_size", 12)
-			clues_header.add_theme_color_override("font_color", Color(0.7, 0.65, 0.55))
+			clues_header.theme_type_variation = "Small"
 			card.add_child(clues_header)
 			for c in suspect_clues:
 				var clue_lbl := Label.new()
 				clue_lbl.text = "  • %s (%s)" % [c["title"], c["room"].replace("_", " ").capitalize()]
-				clue_lbl.add_theme_font_size_override("font_size", 12)
+				clue_lbl.theme_type_variation = "Small"
 				clue_lbl.add_theme_color_override("font_color", Color(0.8, 0.8, 0.6))
 				card.add_child(clue_lbl)
 
@@ -241,8 +235,6 @@ func _render_notes_tab() -> void:
 		var text_lbl := Label.new()
 		text_lbl.text = note["text"]
 		text_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		text_lbl.add_theme_font_size_override("font_size", 14)
-		text_lbl.add_theme_color_override("font_color", Color(0.92, 0.88, 0.8))
 		card.add_child(text_lbl)
 
 		var meta_lbl := Label.new()
@@ -253,8 +245,7 @@ func _render_notes_tab() -> void:
 					source = " | About: %s" % c["title"]
 					break
 		meta_lbl.text = "Day %s, %s%s" % [str(note.get("created_day", "?")), note.get("created_at", "?"), source]
-		meta_lbl.add_theme_font_size_override("font_size", 11)
-		meta_lbl.add_theme_color_override("font_color", Color(0.6, 0.55, 0.45))
+		meta_lbl.theme_type_variation = "Small"
 		card.add_child(meta_lbl)
 
 		var row := HBoxContainer.new()
@@ -326,14 +317,13 @@ func _render_timeline_filtered(category: String) -> void:
 
 		var time_lbl := Label.new()
 		time_lbl.text = "Day %s %s" % [str(entry.get("day", "?")), entry.get("time", "")]
-		time_lbl.add_theme_font_size_override("font_size", 12)
-		time_lbl.add_theme_color_override("font_color", Color(0.6, 0.55, 0.45))
+		time_lbl.theme_type_variation = "Small"
 		time_lbl.custom_minimum_size.x = 140
 		row.add_child(time_lbl)
 
 		var event_lbl := Label.new()
 		event_lbl.text = entry.get("event", "")
-		event_lbl.add_theme_font_size_override("font_size", 13)
+		event_lbl.theme_type_variation = "Small"
 		var event_color := Color(0.8, 0.8, 0.6)
 		if entry.get("category", "") == "clue":
 			event_color = Color(0.9, 0.75, 0.4)
@@ -368,7 +358,6 @@ func _make_card() -> VBoxContainer:
 func _add_placeholder(text: String) -> void:
 	var lbl := Label.new()
 	lbl.text = text
-	lbl.add_theme_font_size_override("font_size", 14)
 	lbl.add_theme_color_override("font_color", Color(0.6, 0.55, 0.45))
 	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lbl.horizontal_alignment = 1

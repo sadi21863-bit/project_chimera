@@ -46,7 +46,7 @@ func _check_upcoming_events(day: int, hour: int) -> void:
 	var hours_left: float = nearest.get("hours_left", 0.0)
 	var event_name: String = nearest.get("name", "")
 	if hours_left <= 2.0:
-		_event_label.text = "[COLOR=RED]WARNING:[/COLOR] %s in %d hours!" % [event_name, int(ceil(hours_left))]
+		_event_label.text = "WARNING: %s in %d hours!" % [event_name, int(ceil(hours_left))]
 		_event_label.visible = true
 		_warning_active = true
 	elif hours_left <= 6.0:
@@ -63,16 +63,16 @@ func _on_event_triggered(event_id: String) -> void:
 	var events: Dictionary = ScheduledEvents.EVENTS
 	if events.has(event_id):
 		var event: Dictionary = events[event_id]
-		_event_label.text = "[COLOR=YELLOW]EVENT:[/COLOR] %s" % str(event.get("name", event_id))
+		_event_label.text = "EVENT: %s" % str(event.get("name", event_id))
 		_event_label.visible = true
 		Effects.flash(Color(1.0, 0.8, 0.2), 0.3)
 
 
 func _on_deadline_warning(remaining_hours: float) -> void:
 	if remaining_hours <= 1.0:
-		_event_label.text = "[COLOR=RED]DEADLINE:[/COLOR] Less than 1 hour remaining!"
+		_event_label.text = "DEADLINE: Less than 1 hour remaining!"
 		_event_label.visible = true
 		Effects.shake_dramatic()
 	elif remaining_hours <= 3.0:
-		_event_label.text = "[COLOR=RED]DEADLINE:[/COLOR] %d hours remaining" % int(ceil(remaining_hours))
+		_event_label.text = "DEADLINE: %d hours remaining" % int(ceil(remaining_hours))
 		_event_label.visible = true

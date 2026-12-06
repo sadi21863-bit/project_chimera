@@ -31,9 +31,9 @@ mouse_filter = 2
 [node name="LocationPanel" type="PanelContainer" parent="TopBar"]
 layout_mode = 0
 offset_left = 18.0
-offset_top = 14.0
+offset_top = 8.0
 offset_right = 355.0
-offset_bottom = 60.0
+offset_bottom = 68.0
 theme = ExtResource("2")
 theme_override_styles/panel = SubResource("top_panel")
 mouse_filter = 2
@@ -51,21 +51,20 @@ theme_override_constants/separation = 0
 
 [node name="Location" type="Label" parent="TopBar/LocationPanel/Margin/Column"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_type_variation = &"Header"
 text = "CRESTWOOD HALL"
 
 [node name="Phase" type="Label" parent="TopBar/LocationPanel/Margin/Column"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.57, 0.61, 0.65, 1)
-theme_override_font_sizes/font_size = 9
+theme_type_variation = &"Small"
 text = "ACTIVE INVESTIGATION"
 
 [node name="TimePanel" type="PanelContainer" parent="TopBar"]
 layout_mode = 0
 offset_left = 505.0
-offset_top = 10.0
+offset_top = 4.0
 offset_right = 775.0
-offset_bottom = 64.0
+offset_bottom = 70.0
 grow_horizontal = 2
 theme = ExtResource("2")
 theme_override_styles/panel = SubResource("top_panel")
@@ -85,15 +84,13 @@ alignment = 1
 
 [node name="Time" type="Label" parent="TopBar/TimePanel/Margin/Column"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.91, 0.78, 1)
-theme_override_font_sizes/font_size = 22
+theme_type_variation = &"Header"
 text = "7:00 AM"
 horizontal_alignment = 1
 
 [node name="Day" type="Label" parent="TopBar/TimePanel/Margin/Column"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.57, 0.61, 0.65, 1)
-theme_override_font_sizes/font_size = 9
+theme_type_variation = &"Small"
 text = "DAY 1  •  MORNING"
 horizontal_alignment = 1
 
@@ -126,13 +123,12 @@ theme_override_constants/separation = 2
 
 [node name="Evidence" type="Label" parent="EvidencePanel/Margin/Column"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
 text = "EVIDENCE  00 / 00"
 horizontal_alignment = 2
 
 [node name="Status" type="Label" parent="EvidencePanel/Margin/Column"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 9
+theme_type_variation = &"Small"
 text = "CASE DEVELOPING"
 horizontal_alignment = 2
 visible = false
@@ -144,14 +140,13 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -430.0
-offset_top = -38.0
+offset_top = -40.0
 offset_right = -240.0
-offset_bottom = -18.0
+offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("2")
-theme_override_colors/font_color = Color(0.55, 0.57, 0.59, 1)
-theme_override_font_sizes/font_size = 9
+theme_type_variation = &"Small"
 text = "E  INTERACT   N  NOTES   B  BOARD   M  MAP   C  CASE"
 horizontal_alignment = 2
 mouse_filter = 2

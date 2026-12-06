@@ -20,7 +20,7 @@ theme_override_constants/separation = 6
 [node name="Title" type="Label" parent="Panel/VBox"]
 text = "EVIDENCE BOARD — drag cards to position, right-click to connect, middle-click to disconnect"
 horizontal_alignment = 1
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"Header"
 
 [node name="BoardScroll" type="ScrollContainer" parent="Panel/VBox"]
 size_flags_vertical = 3
@@ -41,18 +41,16 @@ theme_override_constants/separation = 8
 
 [node name="TheoryLabel" type="Label" parent="Panel/VBox/TheoryRow"]
 text = "My Theory:"
-theme_override_font_sizes/font_size = 13
+theme_type_variation = &"Small"
 
 [node name="TheoryInput" type="TextEdit" parent="Panel/VBox/TheoryRow"]
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 40)
 placeholder_text = "Write your theory about what happened here..."
-theme_override_font_sizes/font_size = 12
 
 [node name="HintLabel" type="Label" parent="Panel/VBox"]
 text = "Drag cards to arrange. Right-click two cards to draw a red-string connection. Middle-click a connection to remove it."
-theme_override_font_sizes/font_size = 11
-theme_override_colors/font_color = Color(0.5, 0.45, 0.35, 1)
+theme_type_variation = &"Small"
 
 [node name="CloseButton" type="Button" parent="Panel/VBox"]
 text = "Close Board"
