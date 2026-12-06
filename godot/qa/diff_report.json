@@ -3,7 +3,7 @@
 	"results": [
 		{
 			"baseline": false,
-			"brightness": 0.152544689394882,
+			"brightness": 0.153053131673037,
 			"changed_bbox": [],
 			"changed_pct": 0.0,
 			"height": 720,
@@ -13,7 +13,7 @@
 		},
 		{
 			"baseline": false,
-			"brightness": 0.382423213797581,
+			"brightness": 0.331146070407651,
 			"changed_bbox": [],
 			"changed_pct": 0.0,
 			"height": 720,
@@ -23,7 +23,7 @@
 		},
 		{
 			"baseline": false,
-			"brightness": 0.348131024723099,
+			"brightness": 0.307257339597107,
 			"changed_bbox": [],
 			"changed_pct": 0.0,
 			"height": 720,
@@ -33,7 +33,7 @@
 		},
 		{
 			"baseline": false,
-			"brightness": 0.0368280697006771,
+			"brightness": 0.0387198181052485,
 			"changed_bbox": [],
 			"changed_pct": 0.0,
 			"height": 720,
@@ -43,7 +43,7 @@
 		},
 		{
 			"baseline": false,
-			"brightness": 0.211685007924022,
+			"brightness": 0.201081816861617,
 			"changed_bbox": [],
 			"changed_pct": 0.0,
 			"height": 720,
@@ -53,7 +53,7 @@
 		},
 		{
 			"baseline": false,
-			"brightness": 0.403546671969095,
+			"brightness": 0.396362938909473,
 			"changed_bbox": [],
 			"changed_pct": 0.0,
 			"height": 720,
@@ -63,7 +63,7 @@
 		},
 		{
 			"baseline": false,
-			"brightness": 0.226814458276787,
+			"brightness": 0.225759742288996,
 			"changed_bbox": [],
 			"changed_pct": 0.0,
 			"height": 720,
@@ -73,7 +73,7 @@
 		},
 		{
 			"baseline": false,
-			"brightness": 0.0821392767340911,
+			"brightness": 0.109608753899269,
 			"changed_bbox": [],
 			"changed_pct": 0.0,
 			"height": 720,
@@ -83,7 +83,7 @@
 		},
 		{
 			"baseline": false,
-			"brightness": 0.0746605181652479,
+			"brightness": 0.0786551851267598,
 			"changed_bbox": [],
 			"changed_pct": 0.0,
 			"height": 720,
@@ -93,7 +93,7 @@
 		},
 		{
 			"baseline": false,
-			"brightness": 0.0900243771300477,
+			"brightness": 0.091190499175199,
 			"changed_bbox": [],
 			"changed_pct": 0.0,
 			"height": 720,
