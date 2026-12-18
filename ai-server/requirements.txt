@@ -2,6 +2,9 @@
 fastapi>=0.115.0
 uvicorn[standard]>=0.34.0
 httpx>=0.28.0
-chromadb>=0.5.0,<1.5.0
+# Pinned to the versions in uv.lock: a newer tokenizers release removed
+# Tokenizer.enable_truncation, which Chroma's default embedding calls in add().
+chromadb==1.4.1
+tokenizers==0.23.1
 pydantic>=2.0.0
 pydantic-settings>=2.0.0
