@@ -90,11 +90,11 @@ func _process(_delta: float) -> bool:
 	var fake := FakeManager.new()
 	screen.bind_manager(fake)
 
-	_check(screen.get_node_or_null("Panel/VBox/LocalStatus") != null, "LocalStatus node must exist")
-	_check(screen.get_node_or_null("Panel/VBox/LocalDownload") != null, "LocalDownload node must exist")
-	_check(screen.get_node_or_null("Panel/VBox/LocalChoice") != null,
+	_check(screen.get_node_or_null("Panel/Scroll/VBox/LocalStatus") != null, "LocalStatus node must exist")
+	_check(screen.get_node_or_null("Panel/Scroll/VBox/LocalDownload") != null, "LocalDownload node must exist")
+	_check(screen.get_node_or_null("Panel/Scroll/VBox/LocalChoice") != null,
 		"LocalChoice must exist (catalog has 2 entries)")
-	_check(screen.get_node_or_null("Panel/VBox/LocalAttribution") != null, "LocalAttribution node must exist")
+	_check(screen.get_node_or_null("Panel/Scroll/VBox/LocalAttribution") != null, "LocalAttribution node must exist")
 
 	# idle: download offered, progress hidden
 	_check(String(screen._local_status.text).contains("Not installed"),
