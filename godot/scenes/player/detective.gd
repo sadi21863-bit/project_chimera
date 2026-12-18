@@ -17,6 +17,12 @@ func _physics_process(_delta: float) -> void:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
+	# Typing in a text field (free-text interrogation) must not also walk the detective
+	# or fire examine/talk on the same keys.
+	if _text_input_has_focus():
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
 	# Reuse the WASD actions (camera_pan_* = W/A/S/D). The observer camera only pans in
 	# OBSERVER mode, and the detective only reads these in PLAY mode, so there's no conflict.
 	var dir := Vector2.ZERO
@@ -36,6 +42,11 @@ func _physics_process(_delta: float) -> void:
 		_interactor.try_examine()
 	if Input.is_action_just_pressed("talk"):
 		_interactor.try_talk()
+
+
+func _text_input_has_focus() -> bool:
+	var focused := get_viewport().gui_get_focus_owner()
+	return focused is LineEdit or focused is TextEdit
 
 
 func _update_facing(dir: Vector2) -> void:

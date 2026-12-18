@@ -30,6 +30,11 @@ var _pressure: int = 0
 var _selected_style: int = EID.Style.DIRECT
 var _asked_topics: Array = []
 var _unlocked_topics: Array = []
+## suspect_id -> topics asked / follow-ups unlocked, kept for the whole run. Clearing
+## these on open() let a player close and re-open the interrogation to re-ask a topic
+## and collect its standing reward again every time.
+var _asked_by_suspect: Dictionary = {}
+var _unlocked_by_suspect: Dictionary = {}
 ## suspect_id -> clue ids already presented. One-shot per suspect AND clue, kept for the whole
 ## run so a clue cannot be farmed for standing by re-opening the interrogation.
 var _presented: Dictionary = {}
@@ -39,6 +44,7 @@ var _evidence_buttons_by_clue: Dictionary = {}
 
 func _ready() -> void:
 	$Panel/VBox/InputRow/SubmitButton.pressed.connect(_on_submit_pressed)
+	_input.text_submitted.connect(_on_input_submitted)
 	$Panel/VBox/CloseButton.pressed.connect(close)
 	$Panel/VBox/ConfessButton.pressed.connect(_on_confess_pressed)
 	visible = false
@@ -52,8 +58,12 @@ func open(suspect_id: String, investigation: Node, standing: Node) -> void:
 	_npc_relationships = get_node_or_null("/root/NPCRelationships")
 	_pressure = 0
 	_selected_style = EID.Style.DIRECT
-	_asked_topics.clear()
-	_unlocked_topics.clear()
+	if not _asked_by_suspect.has(suspect_id):
+		_asked_by_suspect[suspect_id] = []
+	if not _unlocked_by_suspect.has(suspect_id):
+		_unlocked_by_suspect[suspect_id] = []
+	_asked_topics = _asked_by_suspect[suspect_id]
+	_unlocked_topics = _unlocked_by_suspect[suspect_id]
 	SFXHelper.interrogation_start()
 	Effects.show_vignette()
 	_name.text = "Interrogating %s" % str(CaseData.SUSPECTS.get(suspect_id, {}).get("name", suspect_id))
@@ -101,10 +111,10 @@ func _refresh_topics() -> void:
 		var trust_min := _get_topic_trust_min(topic_id)
 		if trust_min > 0.0:
 			if standing_val >= trust_min:
-				label += " [GREEN]Ready"
+				label += " (Ready)"
 				btn.add_theme_color_override("font_color", Color(0.3, 0.9, 0.3))
 			else:
-				label += " [LOCKED]Need rapport"
+				label += " (Needs rapport)"
 				btn.add_theme_color_override("font_color", Color(0.6, 0.6, 0.6))
 		btn.text = label
 		btn.pressed.connect(select_topic.bind(topic_id))
@@ -261,6 +271,10 @@ func submit_free_text(text: String) -> void:
 
 func _on_submit_pressed() -> void:
 	submit_free_text(_input.text)
+
+
+func _on_input_submitted(_text: String) -> void:
+	_on_submit_pressed()
 
 
 func _on_confess_pressed() -> void:
