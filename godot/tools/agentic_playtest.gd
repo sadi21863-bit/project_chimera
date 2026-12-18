@@ -314,14 +314,16 @@ func _game_textbook() -> void:
 	_act_invariants(func():
 		var result: Dictionary = _case_file.accuse("riley")
 		_check("accuse riley accepted (2/2)", bool(result["accepted"]))
-		_check("ending id is ending_riley", str(result["ending_id"]) == "ending_riley")
+		# accuse() now resolves endings through _determine_ending(), like the preview:
+		# with average standing 0.17 (< 0.3) this is the tabloid story (see case_file.gd).
+		_check("ending id is ending_tabloid", str(result["ending_id"]) == "ending_tabloid")
 		_check("case resolved", _case_file.resolved and _case_file.accused_id == "riley")
 		_game_flow.trigger_ending(str(result["ending_id"])))
 
 	# ending UI: story shows ending, choice buttons hidden, new game shown
 	_act_invariants(func():
 		_check("story visible at ending", _story.visible)
-		_check("ending title from content", not str(EndingContent.ending_for("ending_riley").get("title", "")).is_empty())
+		_check("ending title from content", not str(EndingContent.ending_for("ending_tabloid").get("title", "")).is_empty())
 		_check("choice buttons hidden at ending", not _story._buttons.visible)
 		_check("new game button shown at ending", _story._new_game_button.visible))
 	_act(_finish_game)

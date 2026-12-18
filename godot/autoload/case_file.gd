@@ -85,13 +85,16 @@ func accuse(suspect_id: String) -> Dictionary:
 
 	resolved = true
 	accused_id = suspect_id
+	# Resolve the ending here, before the accusation's standing penalties, so the
+	# reveal preview (_determine_ending) and the committed result can never disagree.
+	var ending_id := _determine_ending(suspect_id)
 
 	if _standing != null:
 		_standing.adjust(suspect_id, -0.5)
 		for friend_id in CaseData.SUSPECTS[suspect_id]["friends"]:
 			_standing.adjust(friend_id, -0.3)
 
-	return {"accepted": true, "ending_id": "ending_%s" % suspect_id, "strength": strength, "threshold": threshold}
+	return {"accepted": true, "ending_id": ending_id, "strength": strength, "threshold": threshold}
 
 
 func _determine_ending(suspect_id: String) -> String:
