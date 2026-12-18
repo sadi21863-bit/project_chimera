@@ -53,6 +53,17 @@ func tick(delta: float) -> Status:
 		_reset_move()
 		return Status.FAILURE
 
+	# Validate the destination before moving. Otherwise move_to_room() returns without
+	# navigating, the arrival check below sees is_navigating() == false, and the NPC is
+	# teleported logically into a room it never reached.
+	if npc.has_method("has_room_marker") and not npc.has_room_marker(target_room):
+		EventLog.log_action(
+			"%s cannot move to unknown room %s" % [npc.display_name, target_room],
+			"error", npc.npc_id)
+		_blocked_target = target_room
+		_retry_in = RETRY_COOLDOWN_S
+		return Status.FAILURE
+
 	if npc.current_room == target_room:
 		_reset_move()
 		return Status.SUCCESS

@@ -125,6 +125,10 @@ func _on_time_changed(hour: float, _minute: int, _day: int) -> void:
 			tree.get_blackboard().set_value("schedule_target_room", entry.target_room)
 
 
+func has_room_marker(room_id: String) -> bool:
+	return _room_markers.has(room_id)
+
+
 func move_to_room(room_id: String) -> void:
 	if not _room_markers.has(room_id):
 		EventLog.log_action("%s: unknown room %s" % [display_name, room_id], "error", npc_id)
@@ -188,12 +192,19 @@ func execute_action(action: Dictionary) -> void:
 	match action_type:
 		"move":
 			var room: String = str(action.get("target_room", ""))
-			if not room.is_empty():
+			if room.is_empty() or not _room_markers.has(room):
+				# Refuse an unknown destination instead of setting current_room anyway:
+				# move_to_room() returns without navigating, and the NPC would be placed
+				# in a room it never walked to.
+				EventLog.log_action("%s: cannot move to unknown room '%s'" % [display_name, room], "error", npc_id)
+			else:
 				move_to_room(room)
-				await _wait_for_navigation()
-				current_room = room
-				EventLog.log_action("%s decided to move to %s" % [display_name, room], "ai", npc_id)
-				AIClient.record_memory(npc_id, "Moved to %s: %s" % [room, action.get("reason", "")])
+				if await _wait_for_navigation():
+					current_room = room
+					EventLog.log_action("%s decided to move to %s" % [display_name, room], "ai", npc_id)
+					AIClient.record_memory(npc_id, "Moved to %s: %s" % [room, action.get("reason", "")])
+				else:
+					EventLog.log_action("%s could not finish moving to %s" % [display_name, room], "movement", npc_id)
 		"speak":
 			var target_id: String = str(action.get("target_npc", ""))
 			var text: String = str(action.get("text", "..."))
@@ -214,9 +225,19 @@ func execute_action(action: Dictionary) -> void:
 	_action_running = false
 
 
-func _wait_for_navigation() -> void:
-	while _navigating:
-		await get_tree().process_frame
+## Wait for the move to finish. Returns true when navigation completed, false when the
+## timeout hit first (the body is stuck or the move was never started). Bounded so a
+## wedged move can no longer hang the coroutine forever.
+func _wait_for_navigation(timeout_s: float = 30.0) -> bool:
+	var elapsed := 0.0
+	while _navigating and elapsed < timeout_s:
+		await get_tree().physics_frame
+		elapsed += 1.0 / float(Engine.physics_ticks_per_second)
+	if _navigating:
+		_navigating = false
+		velocity = Vector2.ZERO
+		return false
+	return true
 
 
 ## Resolve the object the AI named against the world catalogue, claim it so two NPCs
