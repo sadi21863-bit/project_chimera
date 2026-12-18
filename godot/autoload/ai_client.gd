@@ -22,7 +22,16 @@ const MAX_RETRIES := 3
 ## Hard bound on a single /npc/decide HTTP call. Without it a connection that is accepted but
 ## never answered keeps the request pending forever: `_active` is never decremented, the queue
 ## freezes and the NPC decision callback is never delivered (CHI-003 defect #2).
-const DECIDE_TIMEOUT_SECONDS := 3.0
+## Must exceed the server's own worst case: its per-decision health probe (2 s) plus
+## Ollama generation (30 s default). At 3 s every real SERVER decision timed out and
+## silently fell back to the rule-based action.
+const DECIDE_TIMEOUT_SECONDS := 40.0
+## Bound for the non-decision HTTP calls (memory, events, relationships).
+const REQUEST_TIMEOUT_SECONDS := 10.0
+## While the decide request is still resolving/connecting after this long, the backend is
+## treated as unreachable and the rule-based fallback is delivered now. A generation that
+## has already connected keeps the full DECIDE_TIMEOUT_SECONDS.
+const CONNECT_GRACE_SECONDS := 4.0
 ## Health probe: hard bound so a hung backend cannot leave server_online unresolved, plus the
 ## re-probe interval (previously the probe ran once and never again).
 const HEALTH_TIMEOUT_SECONDS := 3.0
@@ -166,6 +175,7 @@ func request_decision(npc_id: String, context: Dictionary, callback: Callable) -
 func request_decision_batch(contexts: Array[Dictionary], callback: Callable) -> void:
 	if resolve_mode() == AiMode.SERVER and not contexts.is_empty():
 		var req := HTTPRequest.new()
+		req.timeout = DECIDE_TIMEOUT_SECONDS
 		add_child(req)
 		req.request_completed.connect(func(result, code, _h, body):
 			req.queue_free()
@@ -257,7 +267,11 @@ func _send_decide_request(item: Dictionary) -> void:
 	add_child(req)
 	_requests.append(req)
 	var npc_id: String = item["npc_id"]
+	var state := {"settled": false}
 	req.request_completed.connect(func(result, code, _h, body):
+		if state["settled"]:
+			return
+		state["settled"] = true
 		_release_request(req)
 		if result == HTTPRequest.RESULT_SUCCESS and code == 200:
 			_retry_counts.erase(npc_id)
@@ -279,8 +293,23 @@ func _send_decide_request(item: Dictionary) -> void:
 	# with _active pinned and no fallback ever delivered (CHI-003 defect #2).
 	var err := req.request(BASE_URL + "/npc/decide", _headers(), HTTPClient.METHOD_POST, payload)
 	if err != OK:
+		state["settled"] = true
 		_release_request(req)
 		_deliver_fallback(item)
+		return
+	# A connection that never establishes must not hold the NPC for the full generation
+	# budget: after a short grace, stop waiting while still resolving/connecting and take
+	# the rule-based action (same instant-fallback intent as _is_unreachable).
+	get_tree().create_timer(CONNECT_GRACE_SECONDS).timeout.connect(func():
+		if state["settled"] or not is_instance_valid(req):
+			return
+		var status: int = req.get_http_client_status()
+		if status == HTTPClient.STATUS_RESOLVING or status == HTTPClient.STATUS_CONNECTING:
+			state["settled"] = true
+			req.cancel_request()
+			_release_request(req)
+			_deliver_fallback(item)
+	)
 
 
 func _is_unreachable(result: int) -> bool:
@@ -328,6 +357,7 @@ func _retry_or_fallback(item: Dictionary) -> void:
 func record_memory(npc_id: String, text: String, event_type: String = "observation") -> void:
 	if resolve_mode() == AiMode.SERVER:
 		var req := HTTPRequest.new()
+		req.timeout = REQUEST_TIMEOUT_SECONDS
 		add_child(req)
 		req.request_completed.connect(func(_r, _c, _h, _b): req.queue_free())
 		var payload := JSON.stringify({"npc_id": npc_id, "text": text, "event_type": event_type})
@@ -339,6 +369,7 @@ func record_memory(npc_id: String, text: String, event_type: String = "observati
 func recall_memory(npc_id: String, query: String, callback: Callable) -> void:
 	if resolve_mode() == AiMode.SERVER:
 		var req := HTTPRequest.new()
+		req.timeout = REQUEST_TIMEOUT_SECONDS
 		add_child(req)
 		req.request_completed.connect(func(result, code, _h, body):
 			req.queue_free()
@@ -360,6 +391,7 @@ func recall_memory(npc_id: String, query: String, callback: Callable) -> void:
 func inject_event(text: String, severity: String = "normal", target_room: String = "") -> void:
 	if resolve_mode() == AiMode.SERVER:
 		var req := HTTPRequest.new()
+		req.timeout = REQUEST_TIMEOUT_SECONDS
 		add_child(req)
 		req.request_completed.connect(func(_r, c, _h, body):
 			req.queue_free()
@@ -384,6 +416,7 @@ func inject_event(text: String, severity: String = "normal", target_room: String
 func fetch_relationships(callback: Callable) -> void:
 	if resolve_mode() == AiMode.SERVER:
 		var req := HTTPRequest.new()
+		req.timeout = REQUEST_TIMEOUT_SECONDS
 		add_child(req)
 		req.request_completed.connect(func(result, code, _h, body):
 			req.queue_free()
