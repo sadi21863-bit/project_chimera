@@ -40,7 +40,11 @@ func _run() -> void:
 		var inst: Node = ps.instantiate()
 		root.add_child(inst)
 		await process_frame
-		await process_frame
+		# The navigation server syncs a new region on physics frames; querying before
+		# that returned the map origin (offset ~500 px) on CI for a varying location.
+		await physics_frame
+		await physics_frame
+		await create_timer(0.05).timeout
 		var det = inst.get("detective")
 		_check(det != null, "%s (%s) spawned no detective" % [id, scene_path.get_file()])
 		# Rooms without an authored navmesh (dorm bedrooms) are fine: the player moves
