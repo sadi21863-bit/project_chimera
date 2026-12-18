@@ -6,6 +6,10 @@ var npcs: Array = []
 var detective: CharacterBody2D = null
 
 const PROP_VISUALS := preload("res://scripts/ui/prop_visuals.gd")
+const DETECTIVE_SCENE := preload("res://scenes/player/detective.tscn")
+
+## The first search offset is walkable floor in every one of these rooms.
+const SPAWN_POINT := Vector2(400, 300)
 
 const SPOT_OFFSETS := [
 	Vector2(400, 300),
@@ -18,6 +22,16 @@ const SPOT_OFFSETS := [
 func _ready() -> void:
 	_spawn_search_points()
 	PROP_VISUALS.decorate_generic(self, "bar")
+	_spawn_detective()
+
+
+## Every location owns its own detective instance: main.gd fits the camera to
+## loc.detective and binds the interaction prompt to its Interactor. This scene
+## shipped without one, so the player could travel here but not move or search.
+func _spawn_detective() -> void:
+	detective = DETECTIVE_SCENE.instantiate() as CharacterBody2D
+	add_child(detective)
+	detective.global_position = SPAWN_POINT
 
 
 func _spawn_search_points() -> void:
