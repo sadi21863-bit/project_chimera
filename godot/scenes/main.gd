@@ -593,6 +593,10 @@ func _on_new_game() -> void:
 	Notebook.reset()
 	LocationManager.reset()
 	Tutorial.reset()
+	# Without these, used object actions and triggered deadlines survived a New Game.
+	WorldObjects.reset()
+	ScheduledEvents.reset()
+	NPCRelationships.reset()
 	get_tree().reload_current_scene()
 
 
