@@ -84,6 +84,9 @@ var _triggered_events: Dictionary = {}
 var _locked_npcs: Dictionary = {}
 var _locked_locations: Dictionary = {}
 var _reduced_access: Dictionary = {}
+## event_id -> last game-hour bucket a deadline warning was emitted for. Without this
+## the warning fired on every minute tick and the HUD shook the screen each time.
+var _warned_hour: Dictionary = {}
 
 
 func _ready() -> void:
@@ -106,7 +109,12 @@ func _on_time_changed(hour: float, _minute: int, day: int) -> void:
 		if diff_minutes <= 0:
 			_trigger_event(event_id)
 		elif diff_minutes <= int(warning_hours * 60):
-			deadline_warning.emit(diff_minutes / 60.0)
+			# Emit once per game-hour per event: this used to fire on every minute tick
+			# and hud_clock calls Effects.shake_dramatic() on each warning.
+			var hour_bucket := int(current_minutes / 60.0)
+			if int(_warned_hour.get(event_id, -1)) != hour_bucket:
+				_warned_hour[event_id] = hour_bucket
+				deadline_warning.emit(diff_minutes / 60.0)
 
 
 func _trigger_event(event_id: String) -> void:
@@ -185,6 +193,7 @@ func reset() -> void:
 	_locked_npcs.clear()
 	_locked_locations.clear()
 	_reduced_access.clear()
+	_warned_hour.clear()
 
 
 func get_save_data() -> Dictionary:
