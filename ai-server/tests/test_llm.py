@@ -90,6 +90,30 @@ def test_prompt_reports_no_objects_when_the_client_offers_none():
     assert "Valid interact_object ids (use only these, or null): none" in prompt
 
 
+def test_rule_based_action_honours_a_named_bedroom_in_the_goal():
+    ctx = _make_context(
+        npc_id="alex",
+        schedule_goal="sleep in bedroom_3",
+        game_hour=15.0,
+        current_room="kitchen",
+    )
+    action = llm.rule_based_action(ctx)
+    assert action.action == ActionType.MOVE
+    assert action.target_room == "bedroom_3"
+
+
+def test_rule_based_action_generic_bedroom_goal_falls_back_to_own_room():
+    ctx = _make_context(
+        npc_id="alex",
+        schedule_goal="go to the bedroom",
+        game_hour=15.0,
+        current_room="kitchen",
+    )
+    action = llm.rule_based_action(ctx)
+    assert action.action == ActionType.MOVE
+    assert action.target_room == "bedroom_1"
+
+
 def test_extract_json_handles_direct_and_embedded_json():
     assert llm._extract_json('{"a": 1}') == {"a": 1}
     assert llm._extract_json('noise before {"a": 1} noise after') == {"a": 1}

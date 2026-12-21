@@ -163,10 +163,18 @@ def rule_based_action(context: NpcContext) -> NpcAction:
     if not goal or goal in ("free time", "idle", ""):
         goal = _time_based_goal(context.game_hour).lower()
 
+    # A goal that names a specific bedroom ("sleep in bedroom_3") wins over the NPC's
+    # own room, as the Godot-side fallback already does. Only a generic "bedroom" goal
+    # falls back to the NPC's own bedroom.
+    named_bedroom = re.search(r"bedroom_\d+", goal)
+    bedroom_room = (
+        named_bedroom.group(0) if named_bedroom else _safe_room_from_npc_id(context.npc_id)
+    )
+
     room_map = {
         "kitchen": "kitchen",
         "common": "common_room",
-        "bedroom": _safe_room_from_npc_id(context.npc_id),
+        "bedroom": bedroom_room,
         "bathroom": "bathroom",
         "hallway": "hallway",
         "dorm": "common_room",
