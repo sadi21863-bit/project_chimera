@@ -31,20 +31,30 @@ static func decorate_bedroom(root: Node, room_id: String) -> void:
 	hide_legacy_furniture(root)
 	if room_id == "daniel_room":
 		# Daniel's authored room is substantially larger than the six suspect rooms.
-		add_sprite(furniture, "bed", Vector2(92, 95), 0.30, 1)
+		add_sprite(furniture, "bed_daniel", Vector2(92, 95), 0.30, 1)
 		add_sprite(furniture, "desk", Vector2(350, 95), 0.28, 2)
 		add_sprite(furniture, "chair", Vector2(375, 150), 0.19, 3)
-		add_sprite(furniture, "bookshelf", Vector2(95, 250), 0.27, 2)
+		add_sprite(furniture, "bookshelf_daniel", Vector2(95, 250), 0.27, 2)
 		add_sprite(furniture, "locker", Vector2(350, 255), 0.25, 2)
 		add_sprite(furniture, "evidence_board", Vector2(255, 74), 0.22, 2)
 		add_sprite(furniture, "lamp", Vector2(435, 185), 0.17, 4)
 		add_sprite(furniture, "suitcase", Vector2(250, 300), 0.17, 2)
 		return
 	# Keep props compact because the authored bedrooms are intentionally small.
-	add_sprite(furniture, "bed", Vector2(24, 24), 0.18, 1)
+	# Each suspect gets their own bed variant (same family: camera/light/scale).
+	var bed_asset := "bed"
+	var shelf_asset := "bookshelf"
+	if room_id.begins_with("bedroom_"):
+		var bed_for := {
+			"bedroom_1": "bed_alex", "bedroom_2": "bed_jordan", "bedroom_3": "bed_sam",
+			"bedroom_4": "bed_riley", "bedroom_5": "bed_morgan", "bedroom_6": "bed_casey",
+		}
+		bed_asset = str(bed_for.get(room_id, "bed"))
+		shelf_asset = bed_asset.replace("bed_", "bookshelf_")
+	add_sprite(furniture, bed_asset, Vector2(24, 24), 0.18, 1)
 	add_sprite(furniture, "desk", Vector2(120, 24), 0.17, 2)
 	add_sprite(furniture, "chair", Vector2(136, 56), 0.12, 3)
-	add_sprite(furniture, "bookshelf", Vector2(24, 80), 0.16, 2)
+	add_sprite(furniture, shelf_asset, Vector2(24, 80), 0.16, 2)
 	add_sprite(furniture, "locker", Vector2(120, 100), 0.16, 2)
 	add_sprite(furniture, "lamp", Vector2(154, 72), 0.11, 4)
 	add_sprite(furniture, "suitcase", Vector2(74, 116), 0.12, 2)
@@ -72,7 +82,7 @@ static func decorate_generic(root: Node, location_id: String) -> void:
 	# university 570x360 interior) — the source pass assumed larger rooms.
 	match location_id:
 		"common_room":
-			add_sprite(props, "bookshelf", Vector2(60, 50), 0.25, 1)
+			add_sprite(props, "bookshelf_morgan", Vector2(60, 50), 0.25, 1)
 			add_location_sprite(props, "couch", Vector2(170, 110), 0.50, 2)
 			add_sprite(props, "desk", Vector2(250, 60), 0.23, 2)
 			add_sprite(props, "chair", Vector2(268, 105), 0.17, 3)
@@ -102,8 +112,8 @@ static func decorate_generic(root: Node, location_id: String) -> void:
 			add_location_sprite(props, "terminal", Vector2(550, 190), 0.50, 3)
 			add_sprite(props, "security_camera", Vector2(690, 75), 0.13, 5)
 		"library":
-			add_sprite(props, "bookshelf", Vector2(150, 140), 0.36, 1)
-			add_sprite(props, "bookshelf", Vector2(690, 140), 0.36, 1)
+			add_sprite(props, "bookshelf_library", Vector2(150, 140), 0.36, 1)
+			add_sprite(props, "bookshelf_library", Vector2(690, 140), 0.36, 1)
 			add_location_sprite(props, "terminal", Vector2(420, 200), 0.50, 3)
 			add_sprite(props, "desk", Vector2(560, 430), 0.25, 2)
 			add_sprite(props, "chair", Vector2(595, 480), 0.17, 3)
@@ -122,14 +132,17 @@ static func decorate_generic(root: Node, location_id: String) -> void:
 			add_location_sprite(props, "courtyard_tree", Vector2(740, 430), 0.46, 1)
 			add_sprite(props, "suitcase", Vector2(350, 500), 0.13, 2)
 		"university":
-			# Same dressing as courtyard, refitted: university interior is
-			# x 115-685 / y 115-485 (trees at 740 / suitcase at y 500 land outside).
-			add_location_sprite(props, "courtyard_tree", Vector2(250, 180), 0.58, 1)
-			add_location_sprite(props, "courtyard_tree", Vector2(560, 350), 0.46, 1)
-			add_sprite(props, "suitcase", Vector2(350, 400), 0.13, 2)
+			# The dean's office is an interior: no outdoor trees/suitcase. Props sit
+			# on the two search points (noticeboard 300,220 / filing cabinet 220,300).
+			add_location_sprite(props, "noticeboard", Vector2(300, 190), 0.45, 3)
+			add_sprite(props, "locker", Vector2(220, 300), 0.26, 2)
+			add_sprite(props, "bookshelf_university", Vector2(615, 165), 0.28, 1)
+			add_sprite(props, "desk", Vector2(430, 200), 0.24, 2)
+			add_sprite(props, "chair", Vector2(465, 245), 0.16, 3)
 		"detective_room":
 			add_sprite(props, "desk", Vector2(250, 160), 0.29, 2)
-			add_sprite(props, "bookshelf", Vector2(620, 145), 0.32, 1)
+			add_sprite(props, "locker", Vector2(400, 235), 0.24, 1)  # closet
+			add_sprite(props, "bookshelf_morgan", Vector2(620, 145), 0.32, 1)
 			add_sprite(props, "lamp", Vector2(430, 110), 0.16, 4)
 		_:
 			add_sprite(props, "lamp", Vector2(390, 140), 0.14, 3)

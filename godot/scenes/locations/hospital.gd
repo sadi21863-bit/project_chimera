@@ -12,7 +12,7 @@ const DETECTIVE_SCENE := preload("res://scenes/player/detective.tscn")
 const SPAWN_POINT := Vector2(400, 300)
 
 const SPOT_OFFSETS := [
-	Vector2(400, 300),
+	Vector2(455, 170),
 	Vector2(300, 400),
 	Vector2(500, 400),
 	Vector2(400, 450),

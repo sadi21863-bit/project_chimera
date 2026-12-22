@@ -240,7 +240,7 @@ shape = SubResource("sub_12")
 [node name="SearchPoints" type="Node2D" parent="."]
 
 [node name="Couch" type="Area2D" parent="SearchPoints"]
-position = Vector2(56, 40)
+position = Vector2(170, 138)
 script = ExtResource("ext_4")
 point_id = "common_room_couch"
 label = "the common room couch"

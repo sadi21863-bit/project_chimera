@@ -12,8 +12,8 @@ var detective: CharacterBody2D = null
 var npcs: Array = []
 
 const SPOT_OFFSETS := [
-	Vector2(200, 200),
-	Vector2(400, 200),
+	Vector2(250, 190),
+	Vector2(400, 265),
 	Vector2(200, 350),
 	Vector2(400, 350),
 ]
