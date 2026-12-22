@@ -47,6 +47,7 @@ display_name = "Casey's Room"
 [node name="Backdrop" type="Node2D" parent="."]
 script = ExtResource("ext_bd")
 plate_set = "room"
+plate_key = "bedroom_6"
 
 [node name="Floor" type="TileMapLayer" parent="."]
 modulate = Color(1, 0.95, 0.9, 1)
@@ -195,7 +196,7 @@ shape = SubResource("sub_11")
 [node name="SearchPoints" type="Node2D" parent="."]
 
 [node name="Shelf" type="Area2D" parent="SearchPoints"]
-position = Vector2(40, 104)
+position = Vector2(36, 96)
 script = ExtResource("ext_4")
 point_id = "casey_shelf"
 label = "Casey's shelf"
@@ -212,7 +213,7 @@ text = "Casey's shelf"
 visible = false
 
 [node name="Easel" type="Area2D" parent="SearchPoints"]
-position = Vector2(140, 40)
+position = Vector2(136, 100)
 script = ExtResource("ext_4")
 point_id = "bedroom_6_easel"
 label = "Casey's easel"

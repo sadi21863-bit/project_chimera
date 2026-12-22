@@ -30,34 +30,35 @@ static func decorate_bedroom(root: Node, room_id: String) -> void:
 		return
 	hide_legacy_furniture(root)
 	if room_id == "daniel_room":
-		# Daniel's authored room is substantially larger than the six suspect rooms.
-		add_sprite(furniture, "bed_daniel", Vector2(92, 95), 0.30, 1)
-		add_sprite(furniture, "desk", Vector2(350, 95), 0.28, 2)
-		add_sprite(furniture, "chair", Vector2(375, 150), 0.19, 3)
-		add_sprite(furniture, "bookshelf_daniel", Vector2(95, 250), 0.27, 2)
-		add_sprite(furniture, "locker", Vector2(350, 255), 0.25, 2)
-		add_sprite(furniture, "evidence_board", Vector2(255, 74), 0.22, 2)
-		add_sprite(furniture, "lamp", Vector2(435, 185), 0.17, 4)
+		# Layout fitted to the room_plates/daniel_room shell.
+		add_sprite(furniture, "bed_daniel", Vector2(140, 238), 0.30, 1)
+		add_sprite(furniture, "bookshelf_daniel", Vector2(60, 180), 0.27, 2)
+		add_sprite(furniture, "desk", Vector2(330, 190), 0.28, 2)
+		add_sprite(furniture, "chair", Vector2(365, 225), 0.19, 3)
+		add_sprite(furniture, "locker", Vector2(440, 190), 0.25, 2)
+		add_sprite(furniture, "evidence_board", Vector2(250, 78), 0.20, 2)
+		add_sprite(furniture, "lamp", Vector2(405, 160), 0.17, 4)
 		add_sprite(furniture, "suitcase", Vector2(250, 300), 0.17, 2)
 		return
-	# Keep props compact because the authored bedrooms are intentionally small.
-	# Each suspect gets their own bed variant (same family: camera/light/scale).
-	var bed_asset := "bed"
-	var shelf_asset := "bookshelf"
+	# Suspect bedrooms: layout fitted to the room_plates/<room> shell
+	# (floor starts below the wall V at y=40.3+|x-96|*0.577).
 	if room_id.begins_with("bedroom_"):
 		var bed_for := {
 			"bedroom_1": "bed_alex", "bedroom_2": "bed_jordan", "bedroom_3": "bed_sam",
 			"bedroom_4": "bed_riley", "bedroom_5": "bed_morgan", "bedroom_6": "bed_casey",
 		}
-		bed_asset = str(bed_for.get(room_id, "bed"))
-		shelf_asset = bed_asset.replace("bed_", "bookshelf_")
-	add_sprite(furniture, bed_asset, Vector2(24, 24), 0.18, 1)
-	add_sprite(furniture, "desk", Vector2(120, 24), 0.17, 2)
-	add_sprite(furniture, "chair", Vector2(136, 56), 0.12, 3)
-	add_sprite(furniture, shelf_asset, Vector2(24, 80), 0.16, 2)
-	add_sprite(furniture, "locker", Vector2(120, 100), 0.16, 2)
-	add_sprite(furniture, "lamp", Vector2(154, 72), 0.11, 4)
-	add_sprite(furniture, "suitcase", Vector2(74, 116), 0.12, 2)
+		var bed_asset := str(bed_for.get(room_id, "bed"))
+		var shelf_asset := bed_asset.replace("bed_", "bookshelf_")
+		add_sprite(furniture, bed_asset, Vector2(62, 112), 0.18, 1)
+		add_sprite(furniture, shelf_asset, Vector2(34, 72), 0.155, 2)
+		add_sprite(furniture, "desk", Vector2(142, 84), 0.17, 2)
+		add_sprite(furniture, "chair", Vector2(163, 104), 0.12, 3)
+		add_sprite(furniture, "locker", Vector2(166, 130), 0.15, 2)
+		add_sprite(furniture, "lamp", Vector2(110, 98), 0.09, 4)
+		add_sprite(furniture, "suitcase", Vector2(100, 140), 0.11, 2)
+		return
+	# Fallback generic bedroom layout.
+	add_sprite(furniture, "bed", Vector2(24, 24), 0.18, 1)
 
 static func add_location_sprite(parent: Node2D, asset: String, at: Vector2, scale_factor: float = 0.5, z: int = 1) -> Sprite2D:
 	var sprite := Sprite2D.new()

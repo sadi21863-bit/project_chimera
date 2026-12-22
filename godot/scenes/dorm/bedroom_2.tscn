@@ -47,6 +47,7 @@ display_name = "Jordan's Room"
 [node name="Backdrop" type="Node2D" parent="."]
 script = ExtResource("ext_bd")
 plate_set = "room"
+plate_key = "bedroom_2"
 
 [node name="Floor" type="TileMapLayer" parent="."]
 modulate = Color(1, 0.95, 0.9, 1)
@@ -195,7 +196,7 @@ shape = SubResource("sub_11")
 [node name="SearchPoints" type="Node2D" parent="."]
 
 [node name="Dresser" type="Area2D" parent="SearchPoints"]
-position = Vector2(120, 100)
+position = Vector2(166, 142)
 script = ExtResource("ext_4")
 point_id = "jordan_dresser"
 label = "Jordan's dresser"
@@ -212,7 +213,7 @@ text = "Jordan's dresser"
 visible = false
 
 [node name="CostumeTrunk" type="Area2D" parent="SearchPoints"]
-position = Vector2(48, 72)
+position = Vector2(62, 130)
 script = ExtResource("ext_4")
 point_id = "jordan_costume_trunk"
 label = "the trunk under Jordan's bed"
@@ -229,7 +230,7 @@ text = "the trunk under Jordan's bed"
 visible = false
 
 [node name="Mirror" type="Area2D" parent="SearchPoints"]
-position = Vector2(140, 40)
+position = Vector2(142, 98)
 script = ExtResource("ext_4")
 point_id = "bedroom_2_mirror"
 label = "Jordan's mirror"

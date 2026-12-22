@@ -47,6 +47,7 @@ display_name = "Morgan's Room"
 [node name="Backdrop" type="Node2D" parent="."]
 script = ExtResource("ext_bd")
 plate_set = "room"
+plate_key = "bedroom_5"
 
 [node name="Floor" type="TileMapLayer" parent="."]
 modulate = Color(1, 0.95, 0.9, 1)
@@ -195,7 +196,7 @@ shape = SubResource("sub_11")
 [node name="SearchPoints" type="Node2D" parent="."]
 
 [node name="Desk" type="Area2D" parent="SearchPoints"]
-position = Vector2(48, 104)
+position = Vector2(142, 98)
 script = ExtResource("ext_4")
 point_id = "morgan_desk"
 label = "Morgan's desk"
@@ -212,7 +213,7 @@ text = "Morgan's desk"
 visible = false
 
 [node name="Window" type="Area2D" parent="SearchPoints"]
-position = Vector2(140, 40)
+position = Vector2(26, 102)
 script = ExtResource("ext_4")
 point_id = "bedroom_5_window"
 label = "Morgan's window"

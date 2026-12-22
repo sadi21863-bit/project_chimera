@@ -47,6 +47,7 @@ display_name = "Daniel's Room"
 [node name="Backdrop" type="Node2D" parent="."]
 script = ExtResource("ext_bd")
 plate_set = "room"
+plate_key = "daniel_room"
 
 [node name="Floor" type="TileMapLayer" parent="."]
 modulate = Color(0.72, 0.75, 0.8, 1)
@@ -195,7 +196,7 @@ shape = SubResource("sub_11")
 [node name="SearchPoints" type="Node2D" parent="."]
 
 [node name="Desk" type="Area2D" parent="SearchPoints"]
-position = Vector2(360, 110)
+position = Vector2(330, 224)
 script = ExtResource("ext_4")
 point_id = "daniel_desk"
 label = "Daniel's desk"
@@ -212,7 +213,7 @@ text = "Daniel's desk"
 visible = false
 
 [node name="Ledger" type="Area2D" parent="SearchPoints"]
-position = Vector2(120, 125)
+position = Vector2(156, 218)
 script = ExtResource("ext_4")
 point_id = "daniel_ledger"
 label = "a notebook tucked behind the headboard"
@@ -229,7 +230,7 @@ text = "a notebook tucked behind the headboard"
 visible = false
 
 [node name="Nightstand" type="Area2D" parent="SearchPoints"]
-position = Vector2(60, 185)
+position = Vector2(96, 256)
 script = ExtResource("ext_4")
 point_id = "daniel_nightstand"
 label = "Daniel's nightstand"

@@ -47,6 +47,7 @@ display_name = "Sam's Room"
 [node name="Backdrop" type="Node2D" parent="."]
 script = ExtResource("ext_bd")
 plate_set = "room"
+plate_key = "bedroom_3"
 
 [node name="Floor" type="TileMapLayer" parent="."]
 modulate = Color(1, 0.95, 0.9, 1)
@@ -195,7 +196,7 @@ shape = SubResource("sub_11")
 [node name="SearchPoints" type="Node2D" parent="."]
 
 [node name="Nightstand" type="Area2D" parent="SearchPoints"]
-position = Vector2(48, 72)
+position = Vector2(96, 132)
 script = ExtResource("ext_4")
 point_id = "sam_nightstand"
 label = "Sam's nightstand"
@@ -212,7 +213,7 @@ text = "Sam's nightstand"
 visible = false
 
 [node name="Desk" type="Area2D" parent="SearchPoints"]
-position = Vector2(140, 40)
+position = Vector2(142, 98)
 script = ExtResource("ext_4")
 point_id = "bedroom_3_desk"
 label = "Sam's desk"

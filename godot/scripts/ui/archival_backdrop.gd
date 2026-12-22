@@ -13,6 +13,47 @@ class_name ArchivalBackdrop
 ## instead of showing only its top-left corner.
 
 @export_enum("dorm", "room") var plate_set := "dorm"
+## Optional per-room plate key (see ROOM_PLATES). Wins over plate_set; rooms
+## without an entry keep the shared prototype plate.
+@export var plate_key := ""
+
+const ROOM_PLATES := {
+	"bedroom_1": {
+		"day": "res://assets/2d/room_plates/bedroom_1_day.png",
+		"night": "res://assets/2d/room_plates/bedroom_1_night.png",
+		"flip_v": false,
+	},
+	"bedroom_2": {
+		"day": "res://assets/2d/room_plates/bedroom_2_day.png",
+		"night": "res://assets/2d/room_plates/bedroom_2_night.png",
+		"flip_v": false,
+	},
+	"bedroom_3": {
+		"day": "res://assets/2d/room_plates/bedroom_3_day.png",
+		"night": "res://assets/2d/room_plates/bedroom_3_night.png",
+		"flip_v": false,
+	},
+	"bedroom_4": {
+		"day": "res://assets/2d/room_plates/bedroom_4_day.png",
+		"night": "res://assets/2d/room_plates/bedroom_4_night.png",
+		"flip_v": false,
+	},
+	"bedroom_5": {
+		"day": "res://assets/2d/room_plates/bedroom_5_day.png",
+		"night": "res://assets/2d/room_plates/bedroom_5_night.png",
+		"flip_v": false,
+	},
+	"bedroom_6": {
+		"day": "res://assets/2d/room_plates/bedroom_6_day.png",
+		"night": "res://assets/2d/room_plates/bedroom_6_night.png",
+		"flip_v": false,
+	},
+	"daniel_room": {
+		"day": "res://assets/2d/room_plates/daniel_room_day.png",
+		"night": "res://assets/2d/room_plates/daniel_room_night.png",
+		"flip_v": false,
+	},
+}
 
 const PLATE_SETS := {
 	"dorm": {
@@ -62,6 +103,8 @@ func _ready() -> void:
 
 
 func _plate() -> Dictionary:
+	if plate_key != "" and ROOM_PLATES.has(plate_key):
+		return ROOM_PLATES[plate_key]
 	var plate: Dictionary = PLATE_SETS.get(plate_set, {})
 	if plate.is_empty():
 		push_warning("ArchivalBackdrop unknown plate_set '%s'; using dorm plates" % plate_set)
@@ -136,6 +179,11 @@ func _hide_legacy_visuals() -> void:
 			for child in body.get_children():
 				if child is ColorRect:
 					(child as ColorRect).visible = false
+	# The HUD top bar already names the current location; the in-world NameLabel
+	# scales with camera zoom (22px to 88px) and collides with prompts/controls.
+	var name_label := room.get_node_or_null("NameLabel")
+	if name_label is CanvasItem:
+		(name_label as CanvasItem).visible = false
 	# Legacy flat-rect furniture (Furniture/<item>/Visual) and the authored Kenney
 	# furniture sprites in location scenes. Props that PropVisuals adds later run
 	# from the room script's _ready, which fires after this node's, so the styled

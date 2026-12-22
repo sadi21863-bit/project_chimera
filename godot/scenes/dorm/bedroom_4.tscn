@@ -47,6 +47,7 @@ display_name = "Riley's Room"
 [node name="Backdrop" type="Node2D" parent="."]
 script = ExtResource("ext_bd")
 plate_set = "room"
+plate_key = "bedroom_4"
 
 [node name="Floor" type="TileMapLayer" parent="."]
 modulate = Color(1, 0.95, 0.9, 1)
@@ -195,7 +196,7 @@ shape = SubResource("sub_11")
 [node name="SearchPoints" type="Node2D" parent="."]
 
 [node name="Bed" type="Area2D" parent="SearchPoints"]
-position = Vector2(48, 40)
+position = Vector2(62, 130)
 script = ExtResource("ext_4")
 point_id = "bedroom_4_bed"
 label = "Riley's bed"
@@ -212,7 +213,7 @@ text = "Riley's bed"
 visible = false
 
 [node name="Closet" type="Area2D" parent="SearchPoints"]
-position = Vector2(140, 104)
+position = Vector2(166, 142)
 script = ExtResource("ext_4")
 point_id = "riley_closet"
 label = "Riley's closet"
