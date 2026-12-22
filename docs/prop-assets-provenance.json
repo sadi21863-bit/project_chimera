@@ -1,0 +1,33 @@
+{
+  "family": "dorm_props_procedural",
+  "generator": "tools/blender/prop_factory.py",
+  "renderer": "Blender 5.3.1 headless, Cycles CPU, orthographic isometric (az 45 deg, el 35.264 deg), transparent film + shadow catcher",
+  "normalizer": "tools/normalize_props.py -> 320x320 RGBA, bottom anchor at y=0.87*height",
+  "palette_source": "godot/assets/prototypes/archival_cutaway_room_day_inked.png (sampled) plus curated variant accents",
+  "license": "Project-owned generated asset",
+  "references": {
+    "tool": "tools/ref_fetch.py",
+    "source": "Wikimedia Commons (CC-licensed, per-image licence/artist recorded in refs meta.json)",
+    "families": ["bed", "desk", "chair", "bookshelf", "locker", "lamp", "suitcase", "trash_bin", "evidence_board", "security_camera"],
+    "counts": {"bed": 48, "desk": 48, "chair": 48, "bookshelf": 39, "locker": 40, "lamp": 29, "suitcase": 40, "trash_bin": 40, "evidence_board": 34, "security_camera": 40}
+  },
+  "assets": [
+    {"file": "godot/assets/2d/dorm_props/bed_alex.png", "family": "bed", "variant": "soundbox panel headboard, teal blanket, amber throw"},
+    {"file": "godot/assets/2d/dorm_props/bed_jordan.png", "family": "bed", "variant": "spindle headboard, crimson blanket, script stack"},
+    {"file": "godot/assets/2d/dorm_props/bed_sam.png", "family": "bed", "variant": "low platform, navy blanket, closed laptop"},
+    {"file": "godot/assets/2d/dorm_props/bed_riley.png", "family": "bed", "variant": "thin metal frame, pale blue blanket, textbooks"},
+    {"file": "godot/assets/2d/dorm_props/bed_morgan.png", "family": "bed", "variant": "slat headboard, charcoal blanket, mustard scarf"},
+    {"file": "godot/assets/2d/dorm_props/bed_casey.png", "family": "bed", "variant": "painted panel, teal blanket, sketchbook + paint cup"},
+    {"file": "godot/assets/2d/dorm_props/bed_daniel.png", "family": "bed", "variant": "antique posts with finials, olive blanket, wooden box"},
+    {"file": "godot/assets/2d/dorm_props/bookshelf_alex.png", "family": "bookshelf", "variant": "tidy wood bookcase, plant, stacked books"},
+    {"file": "godot/assets/2d/dorm_props/bookshelf_jordan.png", "family": "bookshelf", "variant": "mixed books, leaning volume, scripts, trophy"},
+    {"file": "godot/assets/2d/dorm_props/bookshelf_sam.png", "family": "bookshelf", "variant": "slate shelf, binders, storage boxes, router"},
+    {"file": "godot/assets/2d/dorm_props/bookshelf_riley.png", "family": "bookshelf", "variant": "light shelf, clinical binders and textbooks, specimen jar"},
+    {"file": "godot/assets/2d/dorm_props/bookshelf_morgan.png", "family": "bookshelf", "variant": "wide low shelf, journals, photo frame, clock"},
+    {"file": "godot/assets/2d/dorm_props/bookshelf_casey.png", "family": "bookshelf", "variant": "art shelf, sketchbook stack, brush jars, rolled paper"},
+    {"file": "godot/assets/2d/dorm_props/bookshelf_daniel.png", "family": "bookshelf", "variant": "dark antique shelf, old tomes, lockbox"},
+    {"file": "godot/assets/2d/dorm_props/bookshelf_library.png", "family": "bookshelf", "variant": "tall wide library shelf, dense books, globe"},
+    {"file": "godot/assets/2d/dorm_props/bookshelf_university.png", "family": "bookshelf", "variant": "office shelf, binders + books, plant"}
+  ],
+  "notes": "Replaces the wireframe/mud GLB sprite renders from tools/render_glb_sprites.py. Remaining families (desk, chair, lamp, locker, suitcase, trash_bin, evidence_board, security_camera) still use the earlier Python-procedural or clean GLB renders until their Blender variant families are produced."
+}
