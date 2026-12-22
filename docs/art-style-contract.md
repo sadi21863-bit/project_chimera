@@ -1,0 +1,141 @@
+# Project Chimera — Art Style Contract & Color Bible
+
+**Status:** locked 2026-12-22 (Job 01). Every new asset must comply; deviations need a note here.
+
+## 0. Working method (budget-adjusted hybrid pipeline)
+
+1. **One job per session** (see `docs/production-jobs.md`). Each job is small, isolated, and ends with a
+   **test gate** (numeric check + screenshot review). A failure redoes only that job.
+2. **References first:** curated references per asset/room (Wikimedia via `tools/ref_fetch.py`,
+   curated environment galleries, NLT environment study `docs/nlt-media-reference-research.md`).
+   No paid image/video generation: use local Blender + Python + free references.
+3. **Math before pixels:** dimensions in metres, camera projection formulas, room coordinates,
+   palette hex values. Models are generated procedurally by scripts (reproducible).
+4. **Iterate on renders, review at game scale and in-engine.**
+5. **Locked invariants** below (camera, light, palette, anchors, naming) are the "color bible".
+
+## 1. Camera contract
+
+| Use | Projection | Azimuth | Elevation | Notes |
+|---|---|---|---|---|
+| Rooms / props / characters / map dioramas | Orthographic | 45° (front-right) | 35.264° | Blender `prop_factory.py` convention; `screen_x=(x+y)/√2`, `screen_y=(x−y)/√6−2z/√6`, depth `(x−y+z)/√3` |
+| Building overview (Crestwood Hall, campus) | Orthographic | 45° | 50° | Wider plan view; same axes, floors readable behind low cutaway walls |
+| Room plates | Render at the room's own wall-rect aspect ratio | — | — | `ArchivalBackdrop` cover-fits 1:1; no pillarbox |
+| Character sprites | Same orthographic camera as rooms | 45° | 35.264° | 8 directions, 96 px apparent height in-game |
+
+No flat top-down 90° views, no front-view sprites in rooms.
+
+## 2. Scale contract (metres → world pixels)
+
+- Floor grid unit 1 m. Character height 1.72 m → **96 px apparent** in-game (`CHARACTER_APPARENT_PX`).
+- Door opening **0.95 × 2.05 m**; double entrance **1.9 × 2.2 m**; wall height 2.6 m; interior
+  partitions in overview renders are cut to **1.05 m** (dollhouse cutaway) with door frames.
+- Corridor width 2.5 m. Bedroom bay ~4.2 × 7.5 m (Crestwood Hall). Kitchen ~6 × 7 m. Common room ~9–13 × 7 m.
+- Props: 320×320 RGBA sprite, content bottom anchored at **y = 0.87 × 320**, width ≤ 0.94×320.
+- Typical prop world scales (metres): bed 2.0 × 0.95, desk 1.6 × 0.78, bookshelf 1.2 × 0.34, door 0.95 × 2.05.
+
+## 3. Lighting contract
+
+- **Key:** warm sun/area from upper-left of screen (`#fff2d2`), energy ~2.2–2.6 (Blender sun).
+- **Fill:** cool sun from right (`#b8d4ff` at ~0.5–0.7), ambient world `(0.70, 0.77, 0.86)` strength 0.45–0.55.
+- **Practical lights:** warm lamps/chandeliers/sconces/window glow; emissive materials for shades, screens, LEDs.
+- **Night:** world strength ~0.18–0.25, blue tint (0.45, 0.52, 0.75); windows dark blue with moon glow;
+  practical lights stronger; room lamps stay warm.
+- **Background:** cutaway dioramas float on dark charcoal `#1e1c19` → soft vignette. No kitchen plate, no
+  photo backgrounds.
+- Shading: soft bevels (1–2 segments), Principled BSDF roughness 0.78, metallic only on brass/steel.
+
+## 4. Color Bible
+
+### 4.1 Shared environment palette (sRGB, sampled from the archival plate)
+| Role | Hex | Use |
+|---|---|---|
+| Wood | `#b5896a` | table tops, doors, frames |
+| Wood light | `#c9a37a` | caps, shelves, trims |
+| Wood dark | `#7e5a3e` | furniture bodies, baseboards |
+| Wood deep | `#584032` | back panels, inlays, dark furniture |
+| Leg/deep | `#2f2a24` | legs, ironwork, outlines |
+| Teal | `#4e7470` | wainscot, upholstery, accents |
+| Teal light | `#6f948c` | highlights |
+| Teal dark | `#30585e` | cabinet sides |
+| Cream | `#ded4bc` | walls, sheets, blinds |
+| Paper | `#eae2ce` | notes, pages |
+| Cork | `#8a6244` | boards |
+| Red / Crimson | `#a6584c` / `#8f3b3f` | accents, theatre, danger |
+| Navy / Blue | `#3b5266` / `#688488` | tech, water, cool accents |
+| Slate | `#66727a` / dark `#3e4a52` / light `#8c989e` | metal, tech, lamps |
+| Amber / Brass | `#c68e4e` / `#c4a460` | throw blankets, handles, light fixtures |
+| Olive | `#6f7a4d` | Daniel, courtyard |
+| Charcoal | `#4f5357` | Morgan, cast iron |
+| Green / Leaf | `#5e8a5c` / `#5c8a5a` | plants, courtyard |
+| Night ambient | `#2b3340` | night vignette |
+| Charcoal void | `#1e1c19` | diorama background |
+
+### 4.2 Room color identities (floor / wall / wainscot / accent / rug)
+| Location | Floor | Wall | Wainscot | Accent | Rug |
+|---|---|---|---|---|---|
+| Alex's Room | honey planks `#b58a63` | cream `#d9cdb6` | teal `#4e7470` | amber `#c68e4e` | red/amber |
+| Jordan's Room | dark wood `#8f6a4c` | warm `#d6c6ae` | crimson `#7a3b3c` | crimson curtains | teal |
+| Sam's Room | cool grey planks `#858a8a` | `#d3d6d2` | navy `#3b5266` | light blue | navy |
+| Riley's Room | pale tile `#cfd2cb` | `#e2e5df` | mint `#7fa6a0` | pale blue `#a9c0c8` | pale blue |
+| Morgan's Room | mid wood `#a07c5a` | `#d3c4aa` | charcoal `#55574f` | mustard `#b8924a` | charcoal/mustard |
+| Casey's Room | warm planks `#b78c5c` | `#dcd0b6` | deep teal `#5d8680` | ochre `#b07a3e` | teal/ochre |
+| Daniel's Room | dark planks `#70573f` | `#94856c` | `#4a3a34` | oxblood curtains | olive |
+| Lobby / Corridor | checkered marble or runner on wood | cream | dark wood `#584032` | amber sconces / red runner | runner |
+| Kitchen | checker cream/sage tile | cream | teal | copper/amber | small mat |
+| Common Room | warm planks + area rug | cream | sage `#808e85` | teal sofas | large patterned |
+| Bathroom | pale blue-white tile | white-tile | teal | chrome | bath mat |
+| Library | dark wood + green carpet | `#b7a98f` | `#6b4a33` | brass lamps | green/teal |
+| Bar (Rusty Anchor) | dark planks | `#8a6f5c` | `#4a2f2a` | crimson/amber | worn red |
+| Hospital | pale clinical tile `#cfd6d4` | `#e2e8e5` | `#7fa9a4` | pale blue | none |
+| Server Room | dark tile `#4e565c` | slate `#5c666e` | `#2e3a44` | cyan/teal LEDs | dark mat |
+| Police Station | grey tile `#9aa0a4` | `#c9c4b8` | navy `#3f5368` | brass | navy |
+| University | wood `#9c7b5b` | `#d8ccb4` | `#7a6446` | amber | amber/red |
+| Your Room | wood `#a37e5c` | `#d2c4ab` | charcoal `#5a4a3a` | teal | teal/amber |
+| Campus/Courtyard | grass `#5e8a5c` + stone paths | — | — | autumn trees, fountain stone | — |
+
+### 4.3 Character accents
+Detective `#3e4a52`/amber; Alex teal `#4e7470`; Jordan crimson `#8f3b3f`; Sam navy `#3b5266`;
+Riley pale blue `#a9c0c8`; Morgan charcoal + mustard; Casey teal + ochre; Daniel olive `#6f7a4d`.
+
+## 5. Presentation contract
+
+- **Dioramas:** rooms = cutaway with two back walls + floor, floating on charcoal; buildings/campus = aerial
+  dioramas with tiny characters (6–8 % frame height).
+- **Doors:** visible, drawn in the render; `DoorTrigger` sits at the drawn threshold; the destination view
+  shows the matching door. No invisible circles, no chevron floor mats.
+- **UI:** amber `#f2d27a` + cream `#e6dcc4` on charcoal `#12100e`; gold hairline borders; serif/display font
+  (bundled face) for headings; flat code-native controls. Map screens = floor-plan dashboard
+  (orange/current rooms, red/other, yellow door markers, roster + clues side panels).
+- **Interaction:** interactables are separate bright sprite objects; clue reveal = centred item render
+  + "You found something!" + name; search titles never spoil counts.
+
+## 6. Naming & paths
+
+- Room plates: `godot/assets/2d/rooms/<location>_day.png`, `..._night.png`, `..._overhead.png`, `..._plan.png`.
+- Building dioramas: `godot/assets/2d/world/<building>_day.png`, `..._night.png`.
+- Props: `godot/assets/2d/dorm_props/<family>_<variant>.png` (or `assets/2d/props/<family>_<variant>.png` for
+  new families) — 320×320, anchor 0.87.
+- Characters: `godot/assets/characters_rendered/<id>_<dir>.png` sheet + `portraits/<id>_<expr>.png`.
+- Blender builders: `tools/blender/prop_factory.py`, `room_factory.py`, `crestwood_hall_factory.py`, ...
+- Provenance: `docs/prop-assets-provenance.json` (extend per family).
+
+## 7. Budget-adjusted tool stack (vs CanItCode)
+
+| CanItCode layer | Paid tool | Our local substitute |
+|---|---|---|
+| Concept/planning | Claude Fable/Opus | this session + docs/production-jobs.md |
+| 3D models | Tripo + GPT + Blender | **procedural Blender scripts** (prop/room/building factories) + references |
+| Shapes/detail source | Paid asset stores | free reference boards (Wikimedia, curated guides) + procedural builders |
+| Textures/2D art | Nano Banana / GPT image | **Pillow/SVG icon & UI work, Blender renders** (live image-gen credits currently empty) |
+| Motion reference | Seedance / Kimodo | Godot `AnimationPlayer`/Tweens + procedural camera/shake; short cycles keyed by code |
+| Engine automation | Claude scripts for Niagara | GDScript tooling + headless Godot commands + Blender CLI (`blender -b --python`) |
+| Render/engine | Unreal 5.8 | Blender 5.3.1 headless Cycles/EEVEE draft→final; Godot 4.7.2 |
+
+## 8. Definition of done for any asset job
+- [ ] Reference boards reviewed (no paid generation).
+- [ ] Dimensions/camera/palette from this contract used.
+- [ ] Script in `tools/` reproduces the asset; output path follows §6.
+- [ ] Render reviewed at 100 % and at game scale / in-engine capture.
+- [ ] Automated check passes (asset exists, dimensions/alpha/anchor; or scene test).
+- [ ] Provenance entry updated.
