@@ -9,13 +9,8 @@
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_8csuf"]
 agent_radius = 28.0
-parsed_geometry_type = 1
-parsed_collision_mask = 1
-source_geometry_mode = 0
-cell_size = 1.0
-vertices = PackedVector2Array(1212, 283, 1212, 652, 1188, 528, 1188, 462, 68, 652, 632, 528, 622, 283, 632, 462, 1212, 68, 1212, 217, 622, 217, 68, 68, 68, 528, 528, 528, 528, 462, 68, 462, 68, 283, 478, 283, 478, 217, 68, 217)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(2, 1, 4, 5), PackedInt32Array(6, 0, 3, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(4, 12, 13), PackedInt32Array(5, 4, 13), PackedInt32Array(7, 5, 13, 14, 6), PackedInt32Array(14, 15, 16, 17), PackedInt32Array(10, 6, 14, 17, 18), PackedInt32Array(11, 10, 18), PackedInt32Array(11, 18, 19)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(40, 40, 1240, 40, 1240, 680, 40, 680)])
+vertices = PackedVector2Array(88, 88, 1192, 88, 1192, 632, 88, 632)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 
 [sub_resource type="CircleShape2D" id="door_shape"]
 radius = 20.0
@@ -73,6 +68,7 @@ script = ExtResource("1")
 
 [node name="Backdrop" type="Node2D" parent="."]
 script = ExtResource("6_backdrop")
+plate_key = "crestwood_hall"
 
 [node name="Floor" type="Node2D" parent="." unique_id=1223005274]
 
@@ -124,42 +120,42 @@ navigation_polygon = SubResource("NavigationPolygon_8csuf")
 [node name="RoomMarkers" type="Node2D" parent="." unique_id=340517147]
 
 [node name="kitchen" type="Marker2D" parent="RoomMarkers" unique_id=855053211]
-position = Vector2(140, 140)
+position = Vector2(175.2, 225.1)
 
 [node name="common_room" type="Marker2D" parent="RoomMarkers" unique_id=1328158938]
-position = Vector2(580, 320)
+position = Vector2(537.1, 225.1)
 
 [node name="hallway" type="Marker2D" parent="RoomMarkers" unique_id=149486141]
-position = Vector2(450, 120)
+position = Vector2(678.1, 572.5)
 
 [node name="bathroom" type="Marker2D" parent="RoomMarkers" unique_id=217398723]
-position = Vector2(950, 140)
+position = Vector2(855.2, 225.1)
 
 [node name="bedroom_1" type="Marker2D" parent="RoomMarkers" unique_id=1323402058]
-position = Vector2(120, 580)
+position = Vector2(365.7, 543.5)
 
 [node name="bedroom_2" type="Marker2D" parent="RoomMarkers" unique_id=1962157637]
-position = Vector2(280, 580)
+position = Vector2(518.1, 543.5)
 
 [node name="bedroom_3" type="Marker2D" parent="RoomMarkers" unique_id=615198080]
-position = Vector2(440, 580)
+position = Vector2(838.1, 543.5)
 
 [node name="bedroom_4" type="Marker2D" parent="RoomMarkers" unique_id=2044374868]
-position = Vector2(600, 580)
+position = Vector2(990.5, 543.5)
 
 [node name="bedroom_5" type="Marker2D" parent="RoomMarkers" unique_id=1261332301]
-position = Vector2(760, 580)
+position = Vector2(998.1, 225.1)
 
 [node name="bedroom_6" type="Marker2D" parent="RoomMarkers" unique_id=623153008]
-position = Vector2(920, 580)
+position = Vector2(1142.9, 543.5)
 
 [node name="daniel_room" type="Marker2D" parent="RoomMarkers" unique_id=1169412641]
-position = Vector2(1080, 580)
+position = Vector2(175.2, 543.5)
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1553760604]
 
 [node name="DoorToUniversity" type="Area2D" parent="." unique_id=1906432666]
-position = Vector2(610, 150)
+position = Vector2(1142.9, 338.7)
 script = ExtResource("2")
 dest_id = "university"
 dest_label = "the university"
@@ -171,7 +167,7 @@ shape = SubResource("door_shape")
 collision_mask = 0
 
 [node name="North" type="CollisionShape2D" parent="Walls" unique_id=1045686624]
-position = Vector2(640, 20)
+position = Vector2(640, 40)
 shape = SubResource("RectangleShape2D_wx6aq")
 
 [node name="NorthVisual" type="ColorRect" parent="Walls" unique_id=2077634769]
@@ -181,7 +177,7 @@ mouse_filter = 2
 color = Color(0.1, 0.09, 0.08, 1)
 
 [node name="South" type="CollisionShape2D" parent="Walls" unique_id=616494020]
-position = Vector2(640, 700)
+position = Vector2(640, 680)
 shape = SubResource("RectangleShape2D_8csuf")
 
 [node name="SouthVisual" type="ColorRect" parent="Walls" unique_id=850946254]
@@ -192,7 +188,7 @@ mouse_filter = 2
 color = Color(0.1, 0.09, 0.08, 1)
 
 [node name="West" type="CollisionShape2D" parent="Walls" unique_id=1108767943]
-position = Vector2(20, 360)
+position = Vector2(40, 360)
 shape = SubResource("RectangleShape2D_xbijd")
 
 [node name="WestVisual" type="ColorRect" parent="Walls" unique_id=1506092906]
@@ -203,7 +199,7 @@ mouse_filter = 2
 color = Color(0.1, 0.09, 0.08, 1)
 
 [node name="East" type="CollisionShape2D" parent="Walls" unique_id=997176127]
-position = Vector2(1260, 360)
+position = Vector2(1240, 360)
 shape = SubResource("RectangleShape2D_dkt3s")
 
 [node name="EastVisual" type="ColorRect" parent="Walls" unique_id=1768776067]
@@ -215,7 +211,7 @@ mouse_filter = 2
 color = Color(0.1, 0.09, 0.08, 1)
 
 [node name="DoorToBedroom1" type="Area2D" parent="." unique_id=1743144667]
-position = Vector2(120, 580)
+position = Vector2(365.7, 417.7)
 script = ExtResource("2")
 dest_id = "bedroom_1"
 dest_label = "Alex's room"
@@ -224,7 +220,7 @@ dest_label = "Alex's room"
 shape = SubResource("CircleShape2D_wx6aq")
 
 [node name="DoorToBedroom2" type="Area2D" parent="." unique_id=1000054643]
-position = Vector2(280, 580)
+position = Vector2(518.1, 417.7)
 script = ExtResource("2")
 dest_id = "bedroom_2"
 dest_label = "Jordan's room"
@@ -233,7 +229,7 @@ dest_label = "Jordan's room"
 shape = SubResource("CircleShape2D_8csuf")
 
 [node name="DoorToBedroom3" type="Area2D" parent="." unique_id=975112977]
-position = Vector2(440, 580)
+position = Vector2(838.1, 417.7)
 script = ExtResource("2")
 dest_id = "bedroom_3"
 dest_label = "Sam's room"
@@ -242,7 +238,7 @@ dest_label = "Sam's room"
 shape = SubResource("CircleShape2D_xbijd")
 
 [node name="DoorToBedroom4" type="Area2D" parent="." unique_id=1339532951]
-position = Vector2(600, 580)
+position = Vector2(990.5, 417.7)
 script = ExtResource("2")
 dest_id = "bedroom_4"
 dest_label = "Riley's room"
@@ -251,7 +247,7 @@ dest_label = "Riley's room"
 shape = SubResource("CircleShape2D_dkt3s")
 
 [node name="DoorToBedroom5" type="Area2D" parent="." unique_id=277437367]
-position = Vector2(760, 580)
+position = Vector2(998.1, 338.7)
 script = ExtResource("2")
 dest_id = "bedroom_5"
 dest_label = "Morgan's room"
@@ -260,7 +256,7 @@ dest_label = "Morgan's room"
 shape = SubResource("CircleShape2D_efe6r")
 
 [node name="DoorToBedroom6" type="Area2D" parent="." unique_id=376855094]
-position = Vector2(920, 580)
+position = Vector2(1142.9, 417.7)
 script = ExtResource("2")
 dest_id = "bedroom_6"
 dest_label = "Casey's room"
@@ -269,7 +265,7 @@ dest_label = "Casey's room"
 shape = SubResource("CircleShape2D_kjynh")
 
 [node name="DoorToDanielroom" type="Area2D" parent="." unique_id=1654098404]
-position = Vector2(1080, 580)
+position = Vector2(175.2, 417.7)
 script = ExtResource("4_8csuf")
 required_clue = "item_master_key"
 locked_message = "Daniel's door is locked. It probably needs a key."
@@ -279,35 +275,8 @@ dest_label = "Daniel's room"
 [node name="@CollisionShape2D@2" type="CollisionShape2D" parent="DoorToDanielroom" unique_id=1294313082]
 shape = SubResource("CircleShape2D_imflg")
 
-[node name="CorridorWalls" type="StaticBody2D" parent="." unique_id=245721267]
-collision_mask = 0
-
-[node name="West" type="CollisionShape2D" parent="CorridorWalls" unique_id=330323455]
-position = Vector2(280, 495)
-shape = SubResource("RectangleShape2D_efe6r")
-
-[node name="WestVisual" type="ColorRect" parent="CorridorWalls" unique_id=1737825269]
-offset_left = 60.0
-offset_top = 490.0
-offset_right = 500.0
-offset_bottom = 500.0
-mouse_filter = 2
-color = Color(0.1, 0.09, 0.08, 1)
-
-[node name="East" type="CollisionShape2D" parent="CorridorWalls" unique_id=1918964590]
-position = Vector2(910, 495)
-shape = SubResource("RectangleShape2D_kjynh")
-
-[node name="EastVisual" type="ColorRect" parent="CorridorWalls" unique_id=1359083891]
-offset_left = 660.0
-offset_top = 490.0
-offset_right = 1160.0
-offset_bottom = 500.0
-mouse_filter = 2
-color = Color(0.1, 0.09, 0.08, 1)
-
 [node name="DoorToCampus" type="Area2D" parent="." unique_id=1675092611]
-position = Vector2(500, 86)
+position = Vector2(678.1, 643.5)
 script = ExtResource("2")
 dest_id = "campus"
 dest_label = "the campus"
@@ -316,7 +285,7 @@ dest_label = "the campus"
 shape = SubResource("CircleShape2D_trc5h")
 
 [node name="DoorToHallway" type="Area2D" parent="." unique_id=2001000001]
-position = Vector2(450, 120)
+position = Vector2(300, 378.2)
 script = ExtResource("2")
 dest_id = "hallway"
 dest_label = "the hallway"
@@ -325,7 +294,7 @@ dest_label = "the hallway"
 shape = SubResource("door_shape")
 
 [node name="DoorToKitchen" type="Area2D" parent="." unique_id=2001000003]
-position = Vector2(140, 140)
+position = Vector2(175.2, 338.7)
 script = ExtResource("2")
 dest_id = "kitchen"
 dest_label = "the kitchen"
@@ -334,7 +303,7 @@ dest_label = "the kitchen"
 shape = SubResource("door_shape")
 
 [node name="DoorToCommonRoom" type="Area2D" parent="." unique_id=2001000005]
-position = Vector2(580, 320)
+position = Vector2(518.1, 338.7)
 script = ExtResource("2")
 dest_id = "common_room"
 dest_label = "the common room"
@@ -343,40 +312,13 @@ dest_label = "the common room"
 shape = SubResource("door_shape")
 
 [node name="DoorToBathroom" type="Area2D" parent="." unique_id=2001000007]
-position = Vector2(950, 140)
+position = Vector2(855.2, 338.7)
 script = ExtResource("2")
 dest_id = "bathroom"
 dest_label = "the bathroom"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToBathroom" unique_id=2001000008]
 shape = SubResource("door_shape")
-
-[node name="InteriorWalls" type="StaticBody2D" parent="." unique_id=1556625283]
-collision_mask = 0
-
-[node name="UpperCommon_West" type="CollisionShape2D" parent="InteriorWalls" unique_id=346930012]
-position = Vector2(245, 250)
-shape = SubResource("RectangleShape2D_imflg")
-
-[node name="UpperCommon_WestVisual" type="ColorRect" parent="InteriorWalls" unique_id=656819017]
-offset_left = 40.0
-offset_top = 245.0
-offset_right = 450.0
-offset_bottom = 255.0
-mouse_filter = 2
-color = Color(0.1, 0.09, 0.08, 1)
-
-[node name="UpperCommon_East" type="CollisionShape2D" parent="InteriorWalls" unique_id=1359160646]
-position = Vector2(945, 250)
-shape = SubResource("RectangleShape2D_trc5h")
-
-[node name="UpperCommon_EastVisual" type="ColorRect" parent="InteriorWalls" unique_id=1612213202]
-offset_left = 650.0
-offset_top = 245.0
-offset_right = 1240.0
-offset_bottom = 255.0
-mouse_filter = 2
-color = Color(0.1, 0.09, 0.08, 1)
 
 [node name="Furniture" type="Node2D" parent="."]
 script = ExtResource("5_decorator")

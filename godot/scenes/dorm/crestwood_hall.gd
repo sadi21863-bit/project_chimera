@@ -170,6 +170,10 @@ func _spawn_npcs() -> void:
 		npcs.append(npc)
 	for npc in npcs:
 		npc.setup(npc.profile, room_markers, npcs)
+		# Match the building plate scale (~38 px/m): 2.4/3 of the room-view sprite.
+		var spr := npc.get_node_or_null("Sprite") as Node2D
+		if spr != null:
+			spr.scale = Vector2(2.4, 2.4)
 		_add_talk_area(npc)
 	npcs_ready.emit(npcs)
 
@@ -216,7 +220,13 @@ func _spawn_clue_hotspots() -> void:
 		var room_id: String = str(data["room"])
 		if room_markers.has(room_id):
 			var marker: Marker2D = room_markers[room_id]
-			hotspot.global_position = marker.global_position
+			# Keep clues clear of the marker/NPC/spawn spot: Interactor (40) + hotspot (20)
+			# overlap radius is 60 px, so the base offset is 77 px.
+			hotspot.global_position = marker.global_position + Vector2(70, 34) + Vector2((_clue_index % 2) * 30, (_clue_index / 2) * 22)
+			_clue_index += 1
+
+
+var _clue_index := 0
 
 
 func get_save_data() -> Dictionary:
@@ -237,40 +247,27 @@ func load_save_data(data: Dictionary) -> void:
 	_conversation_fired = data.get("conversation_fired", {})
 
 
-## Door triggers used to be invisible Area2D circles, so the dorm looked closed
-## off with no way outside. Every door now gets an isometric exit mat; the two
-## exterior doors (campus, university) also get an always-visible sign.
+## Doors are drawn on the new world plate at their thresholds; the two exterior
+## doors keep a visible text sign near the door (no floor mats — real doors only).
 func _mark_doors() -> void:
-	var mat_tex: Texture2D = null
-	if ResourceLoader.exists("res://assets/2d/investigation/exit_mat.png"):
-		mat_tex = load("res://assets/2d/investigation/exit_mat.png")
 	for ch in get_children():
 		if not (ch is DoorTrigger):
 			continue
 		var dest := str(ch.dest_id)
-		var exterior: bool = dest == "campus" or dest == "university"
-		if mat_tex != null:
-			var spr := Sprite2D.new()
-			spr.name = "DoorMat"
-			spr.texture = mat_tex
-			spr.position = ch.position
-			spr.scale = Vector2(0.62, 0.62) if exterior else Vector2(0.42, 0.42)
-			spr.modulate = Color(1, 1, 1, 0.98) if exterior else Color(1, 1, 1, 0.7)
-			spr.z_index = -5
-			add_child(spr)
-		if exterior:
-			var lbl := Label.new()
-			lbl.name = "DoorSign"
-			lbl.text = "EXIT · CAMPUS" if dest == "campus" else "TO UNIVERSITY"
-			lbl.position = ch.position + Vector2(-64, 26)
-			lbl.size = Vector2(128, 20)
-			lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			lbl.add_theme_font_size_override("font_size", 13)
-			lbl.add_theme_color_override("font_color", Color("#f2d27a"))
-			lbl.add_theme_color_override("font_outline_color", Color(0.08, 0.07, 0.06, 0.95))
-			lbl.add_theme_constant_override("outline_size", 5)
-			lbl.z_index = 20
-			add_child(lbl)
+		if dest != "campus" and dest != "university":
+			continue
+		var lbl := Label.new()
+		lbl.name = "DoorSign"
+		lbl.text = "EXIT · CAMPUS" if dest == "campus" else "TO UNIVERSITY"
+		lbl.position = ch.position + (Vector2(22, -92) if dest == "campus" else Vector2(-64, 12))
+		lbl.size = Vector2(128, 20)
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl.add_theme_font_size_override("font_size", 13)
+		lbl.add_theme_color_override("font_color", Color("#f2d27a"))
+		lbl.add_theme_color_override("font_outline_color", Color(0.08, 0.07, 0.06, 0.95))
+		lbl.add_theme_constant_override("outline_size", 5)
+		lbl.z_index = 20
+		add_child(lbl)
 
 
 func _decorate_scene() -> void:

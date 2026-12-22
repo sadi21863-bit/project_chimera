@@ -216,7 +216,12 @@ func _scale_detective_to_view(loc: Node2D, zoom: float) -> void:
 	var sprite: Node2D = loc.detective.get_node_or_null("Sprite") as Node2D
 	if sprite == null:
 		return
-	var s := CHARACTER_APPARENT_PX / (CHARACTER_SOURCE_PX * maxf(zoom, 0.01))
+	# The Crestwood Hall building plate is drawn at ~38 px per metre (a 1.7 m
+	# character is ~60 px there), unlike the zoomed room views which use 96 px.
+	var apparent := CHARACTER_APPARENT_PX
+	if _active_location_id == "dorm":
+		apparent = 64.0
+	var s := apparent / (CHARACTER_SOURCE_PX * maxf(zoom, 0.01))
 	sprite.scale = Vector2(s, s)
 	# Centered sprite: keep the frame's bottom edge (the feet) on the body origin
 	# whatever the scale.

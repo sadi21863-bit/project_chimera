@@ -34,10 +34,11 @@ func _initialize() -> void:
 	failures += _check_legacy_hidden(dorm, "Walls/SouthVisual")
 	failures += _check_legacy_hidden(dorm, "Walls/WestVisual")
 	failures += _check_legacy_hidden(dorm, "Walls/EastVisual")
-	failures += _check_legacy_hidden(dorm, "CorridorWalls/WestVisual")
-	failures += _check_legacy_hidden(dorm, "CorridorWalls/EastVisual")
-	failures += _check_legacy_hidden(dorm, "InteriorWalls/UpperCommon_WestVisual")
-	failures += _check_legacy_hidden(dorm, "InteriorWalls/UpperCommon_EastVisual")
+	# The old corridor/interior wall colliders were removed: walls are now baked
+	# into the rendered plate and the navmesh is a clean inset floor polygon.
+	if dorm.get_node_or_null("CorridorWalls") != null or dorm.get_node_or_null("InteriorWalls") != null:
+		print("FAIL: legacy CorridorWalls/InteriorWalls should be gone")
+		failures += 1
 
 	failures += _check_preserved(dorm, "Walls/North")
 	failures += _check_preserved(dorm, "NavigationRegion2D")
