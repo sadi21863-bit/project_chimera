@@ -87,6 +87,26 @@ func _check_current() -> int:
 	var path: String = DECORATED_SCENES[_scene_idx]
 	var props: Array = []
 	_props_of(_loc, props)
+	var backdrop := _loc.get_node_or_null("Backdrop")
+	var plate_key := str(backdrop.get("plate_key")) if backdrop != null else ""
+	var cutaway := false
+	if plate_key != "" and ArchivalBackdrop.ROOM_PLATES.has(plate_key):
+		cutaway = bool(ArchivalBackdrop.ROOM_PLATES[plate_key].get("cutaway", false))
+	if cutaway:
+		if not props.is_empty():
+			failures += 1
+			print("FAIL: %s is a baked cutaway room but still spawns %d sprite props" % [path.get_file(), props.size()])
+		for view in ["day", "night"]:
+			var res := str(ArchivalBackdrop.ROOM_PLATES[plate_key].get(view, ""))
+			if res == "" or not ResourceLoader.exists(res):
+				failures += 1
+				print("FAIL: %s cutaway plate missing %s (%s)" % [path.get_file(), view, res])
+		if _loc.get_node_or_null("Furniture/Bed") == null:
+			failures += 1
+			print("FAIL: %s cutaway room has no Furniture/Bed collider" % path.get_file())
+		if failures == 0:
+			print("OK: %s (baked cutaway plate, no sprite props)" % path.get_file())
+		return failures
 	if props.is_empty():
 		failures += 1
 		print("FAIL: %s spawned no prop sprites" % path.get_file())

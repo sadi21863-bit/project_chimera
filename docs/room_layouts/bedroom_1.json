@@ -1,0 +1,410 @@
+{
+ "room_id": "bedroom_1",
+ "display_name": "Alex's Room",
+ "camera": {
+  "az_deg": 45.0,
+  "el_deg": 35.2644,
+  "ortho_width_m": 6.8927
+ },
+ "plate": {
+  "width": 720,
+  "height": 600,
+  "logical_w": 192.0,
+  "logical_h": 160.0,
+  "px_per_m": 104.459,
+  "cx": 330.4545,
+  "cy": 582.0,
+  "unit": 3.75,
+  "floor_corners_logical": [
+   [
+    88.12,
+    155.2
+   ],
+   [
+    182.67,
+    100.61
+   ],
+   [
+    103.88,
+    55.13
+   ],
+   [
+    9.33,
+    109.71
+   ]
+  ],
+  "room_center_logical": [
+   96.0,
+   105.16
+  ]
+ },
+ "metres": {
+  "w": 4.8,
+  "d": 4.0,
+  "wall_height": 2.12
+ },
+ "exit": {
+  "node": "ExitDoor",
+  "dest_id": "dorm",
+  "dest_label": "the hallway",
+  "pos_floor_m": [
+   4.7,
+   1.0
+  ],
+  "pos_logical": [
+   161.0,
+   90.38
+  ],
+  "door_wall": "right",
+  "opening_y_m": [
+   0.55,
+   1.5
+  ]
+ },
+ "search_points": {
+  "bedroom_1_desk": {
+   "pos_floor_m": [
+    4.32,
+    2.32
+   ],
+   "pos_logical": [
+    127.52,
+    79.69
+   ]
+  }
+ },
+ "spawn": {
+  "pos_floor_m": [
+   2.35,
+   0.85
+  ],
+  "pos_logical": [
+   117.67,
+   118.81
+  ]
+ },
+ "objects": {
+  "bed": {
+   "center_floor_m": [
+    2.58,
+    2.86
+   ],
+   "size_m": [
+    1.06,
+    2.18
+   ]
+  },
+  "desk": {
+   "center_floor_m": [
+    4.42,
+    2.32
+   ],
+   "size_m": [
+    0.74,
+    1.54
+   ]
+  },
+  "bookshelf": {
+   "center_floor_m": [
+    0.72,
+    3.81
+   ],
+   "size_m": [
+    1.14,
+    0.34
+   ]
+  },
+  "wardrobe": {
+   "center_floor_m": [
+    4.54,
+    3.55
+   ],
+   "size_m": [
+    0.5,
+    0.86
+   ]
+  },
+  "rug": {
+   "center_floor_m": [
+    2.55,
+    1.05
+   ],
+   "size_m": [
+    2.45,
+    1.5
+   ]
+  },
+  "chair": {
+   "center_floor_m": [
+    3.58,
+    2.32
+   ]
+  },
+  "plant": {
+   "center_floor_m": [
+    1.68,
+    3.58
+   ]
+  },
+  "suitcase": {
+   "center_floor_m": [
+    1.62,
+    1.24
+   ]
+  },
+  "door": {
+   "wall": "right",
+   "opening_y_m": [
+    0.55,
+    1.5
+   ],
+   "height_m": 2.02,
+   "hinge_floor_m": [
+    4.785,
+    1.5
+   ]
+  },
+  "window": {
+   "wall": "left",
+   "opening_x_m": [
+    1.95,
+    3.15
+   ],
+   "sill_m": 1.08,
+   "top_m": 1.98
+  }
+ },
+ "colliders": [
+  {
+   "name": "Bed",
+   "polygon": [
+    [
+     93.05,
+     111.87
+    ],
+    [
+     114.71,
+     99.36
+    ],
+    [
+     71.18,
+     74.23
+    ],
+    [
+     49.52,
+     86.74
+    ]
+   ]
+  },
+  {
+   "name": "Desk",
+   "polygon": [
+    [
+     137.36,
+     91.52
+    ],
+    [
+     152.14,
+     82.99
+    ],
+    [
+     121.8,
+     65.47
+    ],
+    [
+     107.03,
+     74.0
+    ]
+   ]
+  },
+  {
+   "name": "Chair",
+   "polygon": [
+    [
+     113.14,
+     93.9
+    ],
+    [
+     123.38,
+     87.99
+    ],
+    [
+     113.14,
+     82.08
+    ],
+    [
+     102.89,
+     87.99
+    ]
+   ]
+  },
+  {
+   "name": "Bookcase",
+   "polygon": [
+    [
+     19.97,
+     112.9
+    ],
+    [
+     43.21,
+     99.48
+    ],
+    [
+     35.33,
+     94.93
+    ],
+    [
+     12.09,
+     108.35
+    ]
+   ]
+  },
+  {
+   "name": "Wardrobe",
+   "polygon": [
+    [
+     111.17,
+     71.39
+    ],
+    [
+     121.61,
+     65.36
+    ],
+    [
+     104.08,
+     55.24
+    ],
+    [
+     93.64,
+     61.27
+    ]
+   ]
+  },
+  {
+   "name": "Nightstand",
+   "polygon": [
+    [
+     83.0,
+     80.6
+    ],
+    [
+     93.64,
+     74.46
+    ],
+    [
+     83.79,
+     68.77
+    ],
+    [
+     73.15,
+     74.91
+    ]
+   ]
+  },
+  {
+   "name": "Plant",
+   "polygon": [
+    [
+     50.7,
+     99.48
+    ],
+    [
+     57.79,
+     95.38
+    ],
+    [
+     50.7,
+     91.29
+    ],
+    [
+     43.61,
+     95.38
+    ]
+   ]
+  },
+  {
+   "name": "Suitcase",
+   "polygon": [
+    [
+     98.11,
+     129.25
+    ],
+    [
+     105.07,
+     118.74
+    ],
+    [
+     93.11,
+     116.1
+    ],
+    [
+     86.14,
+     126.61
+    ]
+   ]
+  },
+  {
+   "name": "DoorLeaf",
+   "polygon": [
+    [
+     151.6,
+     84.11
+    ],
+    [
+     141.24,
+     96.93
+    ],
+    [
+     142.75,
+     97.34
+    ],
+    [
+     153.11,
+     84.51
+    ]
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "name": "WallFrontRight",
+   "center": [
+    139.9,
+    135.7
+   ],
+   "angle_deg": -30.0007,
+   "length": 109.18,
+   "thickness": 18.0
+  },
+  {
+   "name": "WallBackRight",
+   "center": [
+    147.77,
+    70.08
+   ],
+   "angle_deg": -150.0051,
+   "length": 90.97,
+   "thickness": 18.0
+  },
+  {
+   "name": "WallBackLeft",
+   "center": [
+    52.11,
+    74.63
+   ],
+   "angle_deg": 150.0038,
+   "length": 109.17,
+   "thickness": 18.0
+  },
+  {
+   "name": "WallFrontLeft",
+   "center": [
+    44.22,
+    140.25
+   ],
+   "angle_deg": 30.0003,
+   "length": 90.98,
+   "thickness": 18.0
+  }
+ ]
+}

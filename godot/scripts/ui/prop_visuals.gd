@@ -2,6 +2,19 @@ class_name PropVisuals
 extends Node
 
 const ROOT := "res://assets/2d/dorm_props/"
+const BACKDROP := preload("res://scripts/ui/archival_backdrop.gd")
+
+## True when the room's backdrop is a baked 3D cutaway plate (J07+): furniture
+## is rendered into the plate, so no flat prop sprites may be layered on top.
+static func is_baked_cutaway(root: Node) -> bool:
+	var backdrop := root.get_node_or_null("Backdrop")
+	if backdrop == null:
+		return false
+	var key := str(backdrop.get("plate_key"))
+	if key == "":
+		return false
+	var plate: Dictionary = BACKDROP.ROOM_PLATES.get(key, {})
+	return bool(plate.get("cutaway", false))
 
 static func add_sprite(parent: Node2D, asset: String, at: Vector2, scale_factor: float = 0.2, z: int = 1, tint: Color = Color.WHITE) -> Sprite2D:
 	var sprite := Sprite2D.new()
@@ -29,6 +42,10 @@ static func decorate_bedroom(root: Node, room_id: String) -> void:
 	if furniture == null:
 		return
 	hide_legacy_furniture(root)
+	# J07+ rooms render furniture into the cutaway plate; layering the old
+	# sprite props on top would double every piece of furniture.
+	if is_baked_cutaway(root):
+		return
 	if room_id == "daniel_room":
 		# Layout fitted to the room_plates/daniel_room shell.
 		add_sprite(furniture, "bed_daniel", Vector2(140, 238), 0.30, 1)

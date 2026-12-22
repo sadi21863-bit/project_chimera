@@ -25,6 +25,30 @@
 
 No flat top-down 90° views, no front-view sprites in rooms.
 
+### 1a. Cutaway room plate recipe (J07+, implemented)
+- **Standard room:** 4.8 × 4.0 m floor, two full back walls cut to **2.12 m** with a wood
+  cut-cap (the left wall carries the window, the right wall carries the real door), open
+  front edges, and a 0.20 m plinth. Two-tone sky window, open door leaf swung into the room.
+  The whole diorama floats on charcoal `#1a1816` → soft vignette (the plate border and the
+  in-engine `CutawayVoid` surround are both `#1a1816`, so no plate rectangle is ever visible).
+- **Camera:** orthographic **az 45° / el 35.264°** (true isometric), plate design space
+  **720 × 600** delivered at **1440 × 1200** (`*_day.png`, `*_night.png`) plus a north-up
+  `*_overhead.png` plan (1080 × 900) from the same model.
+- **Mapping (floor metres → plate px):**
+  `px = CX + PX_M·(x−y)/√2`, `py = CY − PX_M·(x+y)/√6 − PX_M·2z/√6` with
+  `PX_M = 104.459`, `CX = 330.455`, `CY = 582.0`; logical gameplay coords = plate / 3.75
+  (192 × 160 rect, `ArchivalBackdrop` cover-fits the plate 1:1). Floor diamond corners:
+  near (88.1, 155.2), right (182.7, 100.6), far (103.9, 55.1), left (9.3, 109.7).
+- **Scene wiring:** `Walls` = four rotated `RectangleShape2D` colliders along the floor-diamond
+  edges (back walls + cut front edges) so the body cannot walk onto walls/charcoal; furniture
+  colliders are `ConvexPolygonShape2D` footprints projected from the same metres; `ExitDoor`
+  sits at the drawn door threshold; `PlayerSpawn` and search points come from the layout JSON.
+  `ArchivalBackdrop.ROOM_PLATES[key]` carries `"cutaway": true`; `PropVisuals` adds no sprite
+  props on cutaway rooms (furniture is baked into the plate).
+- **Files:** builder `tools/blender/room_factory.py <room> [draft|final]` → raw RGBA renders +
+  `docs/room_layouts/<room>.json`; compositor `tools/finish_room_plate.py <room> [draft|final]`;
+  scene applier `tools/apply_room_layout.py <room>`. Provenance: `docs/room-assets-provenance.json`.
+
 ## 2. Scale contract (metres → world pixels)
 
 - Floor grid unit 1 m. Character height 1.72 m → **96 px apparent** in-game (`CHARACTER_APPARENT_PX`).

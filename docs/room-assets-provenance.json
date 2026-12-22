@@ -1,0 +1,89 @@
+{
+ "family": "room_cutaway_plates",
+ "generator": "tools/blender/room_factory.py (Blender 5.3.1 headless, --factory-startup, Cycles CPU)",
+ "compositor": "tools/finish_room_plate.py (PIL/numpy: charcoal #1a1816 vignette background, soft drop shadow, PNG optimisation)",
+ "layout_applier": "tools/apply_room_layout.py (writes ExitDoor/SearchPoints/PlayerSpawn, diamond Walls colliders, ConvexPolygon furniture colliders from docs/room_layouts/<room>.json)",
+ "layout_exporter": "tools/blender/room_factory.py -> docs/room_layouts/<room>.json",
+ "renderer": "Orthographic true isometric room cutaway (az 45 deg, el 35.264 deg), transparent film, warm key sun + cool fill sun + warm practical lamps; night: blue ambient/moon + stronger practicals; overhead: top-down orthographic plan from the same model",
+ "camera": {
+  "az_deg": 45.0,
+  "el_deg": 35.2644,
+  "ortho_width_m": 6.8927
+ },
+ "projection": {
+  "px_per_m": 104.459,
+  "cx": 330.4545,
+  "cy": 582.0,
+  "logical_unit_px": 3.75,
+  "formula": "px = CX + PX_M*(x-y)/sqrt(2); py = CY - PX_M*(x+y)/sqrt(6) - PX_M*2z/sqrt(6); logical = plate / 3.75"
+ },
+ "palette_source": "docs/art-style-contract.md section 4 (Alex's Room: honey planks #b58a63, cream wall #d9cdb6, teal wainscot #4e7470, amber accent #c68e4e, red/amber rug)",
+ "references": [
+  "docs/art-style-contract.md (camera, scale, color bible, cutaway recipe)",
+  "docs/room-by-room-visual-audit.md (Alex's Room row)",
+  "docs/nlt-media-reference-research.md (environment gallery notes)"
+ ],
+ "license": "Project-owned generated asset (no third-party meshes/textures; procedural primitives only)",
+ "rooms": {
+  "bedroom_1": {
+   "display_name": "Alex's Room",
+   "layout": "docs/room_layouts/bedroom_1.json",
+   "scene": "godot/scenes/dorm/bedroom_1.tscn",
+   "plate_key": "bedroom_1",
+   "samples": {
+    "day": 48,
+    "night": 40,
+    "overhead": 24
+   },
+   "furniture": [
+    "bed",
+    "bookshelf",
+    "desk + laptop/paper/mug/books/lamp",
+    "chair",
+    "wardrobe",
+    "nightstand + lamp",
+    "plant",
+    "suitcase",
+    "rug",
+    "slippers",
+    "wall poster",
+    "pinboard",
+    "curtains",
+    "open door leaf"
+   ],
+   "assets": [
+    {
+     "file": "godot/assets/2d/rooms/bedroom_1_day.png",
+     "kind": "day",
+     "size": [
+      1440,
+      1200
+     ],
+     "bytes": 1762006,
+     "sha256": "0e68d9bef392638a5bdedddabee2a5d131f885a2dd8dfeedeb85ee7cce44a8e9"
+    },
+    {
+     "file": "godot/assets/2d/rooms/bedroom_1_night.png",
+     "kind": "night",
+     "size": [
+      1440,
+      1200
+     ],
+     "bytes": 1671859,
+     "sha256": "0f4e3a0776a1c6d6fb31f6473b86ebf39ac7382a9c2cfe76d0b7d41e52431564"
+    },
+    {
+     "file": "godot/assets/2d/rooms/bedroom_1_overhead.png",
+     "kind": "overhead",
+     "size": [
+      1080,
+      900
+     ],
+     "bytes": 785881,
+     "sha256": "0bb459db22092183722d782ce830c945d885e35c2d6073e27fdb3dfa2c4a786b"
+    }
+   ]
+  }
+ },
+ "notes": "Room plates are cover-fitted by ArchivalBackdrop onto the 192x160 walled rect (plate maps 1:1 to logical 192x160 at 3.75 px/unit). Cutaway rooms carry 'cutaway': true in ROOM_PLATES so PropVisuals draws no sprite props and the backdrop fills the surround with CutawayVoid #1a1816 (matches the plate border)."
+}

@@ -19,9 +19,10 @@ class_name ArchivalBackdrop
 
 const ROOM_PLATES := {
 	"bedroom_1": {
-		"day": "res://assets/2d/room_plates/bedroom_1_day.png",
-		"night": "res://assets/2d/room_plates/bedroom_1_night.png",
+		"day": "res://assets/2d/rooms/bedroom_1_day.png",
+		"night": "res://assets/2d/rooms/bedroom_1_night.png",
 		"flip_v": false,
+		"cutaway": true,
 	},
 	"bedroom_2": {
 		"day": "res://assets/2d/room_plates/bedroom_2_day.png",
@@ -97,6 +98,18 @@ var _night := false
 func _ready() -> void:
 	z_index = -100
 	var plate := _plate()
+	# Baked cutaway dioramas (J07+) float on charcoal. Fill the whole view
+	# behind the plate with the exact charcoal the plate border fades to
+	# (#1a1816, see tools/finish_room_plate.py) so the 720x600 plate never
+	# shows a rectangular edge against the engine clear colour at any zoom.
+	if bool(plate.get("cutaway", false)):
+		var void_bg := ColorRect.new()
+		void_bg.name = "CutawayVoid"
+		void_bg.color = Color8(26, 24, 22)
+		void_bg.position = Vector2(-2400, -2400)
+		void_bg.size = Vector2(5000, 5000)
+		void_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(void_bg)
 	_day_sprite = _make_sprite(str(plate["day"]), bool(plate["flip_v"]))
 	_night_sprite = _make_sprite(str(plate["night"]), bool(plate["flip_v"]))
 	_hide_legacy_visuals()
@@ -134,17 +147,21 @@ func _make_sprite(path: String, flip_v: bool) -> Sprite2D:
 
 func _fit_to_room() -> void:
 	var rect := _room_rect()
-	if _day_sprite == null or _day_sprite.texture == null:
+	if rect.size.x < 1.0 or rect.size.y < 1.0:
 		return
-	var size := _day_sprite.texture.get_size()
-	if rect.size.x < 1.0 or rect.size.y < 1.0 or size.x < 1.0 or size.y < 1.0:
-		return
-	var cover := maxf(rect.size.x / size.x, rect.size.y / size.y)
-	var drawn := size * cover
-	var origin := rect.position + (rect.size - drawn) * 0.5
+	# Fit each plate from its own texture size so a day/night pair with
+	# different resolutions still cover-fits the room rect 1:1.
 	for sprite in [_day_sprite, _night_sprite]:
-		sprite.position = origin
-		sprite.scale = Vector2(cover, cover)
+		var sp: Sprite2D = sprite
+		if sp == null or sp.texture == null:
+			continue
+		var size: Vector2 = sp.texture.get_size()
+		if size.x < 1.0 or size.y < 1.0:
+			continue
+		var cover := maxf(rect.size.x / size.x, rect.size.y / size.y)
+		var drawn := size * cover
+		sp.position = rect.position + (rect.size - drawn) * 0.5
+		sp.scale = Vector2(cover, cover)
 
 
 func _room_rect() -> Rect2:
