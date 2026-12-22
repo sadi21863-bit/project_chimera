@@ -159,8 +159,8 @@ def door_frame(cx, y, width, along="x", h=2.05, double=False, leaf_color="wood_d
     t = 0.12
     if along == "x":
         for sx in (cx - width / 2 - 0.05, cx + width / 2 + 0.05):
-            box("door_post", sx, y, h / 2.0, 0.11, t, h, "wood_dark", bevel=0.012)
-        box("door_lintel", cx, y, h, width + 0.32, t, 0.11, "wood_dark", bevel=0.012)
+            box("door_post", sx, y, h / 2.0, 0.085, t, h, "wood_deep", bevel=0.012)
+        box("door_lintel", cx, y, h, width + 0.25, t, 0.085, "wood_deep", bevel=0.012)
         if double:
             lw = width / 2 - 0.03
             for s in (-1, 1):
@@ -173,11 +173,11 @@ def door_frame(cx, y, width, along="x", h=2.05, double=False, leaf_color="wood_d
             sphere("knob", cx + width * 0.42, y, 1.0, 0.045, "brass")
     else:
         for sy in (y - width / 2 - 0.05, y + width / 2 + 0.05):
-            box("door_post", cx, sy, h / 2.0, t, 0.11, h, "wood_dark", bevel=0.012)
+            box("door_post", cx, sy, h / 2.0, t, 0.085, h, "wood_deep", bevel=0.012)
         box("door_lintel", cx, y, h, t, width + 0.32, 0.11, "wood_dark", bevel=0.012)
 
 
-def rug(x, y, sx, sy, color, border=None, z=0.035):
+def rug(x, y, sx, sy, color, border=None, z=0.08):
     slab("rug", x - sx / 2, y - sy / 2, x + sx / 2, y + sy / 2, 0.02, z, color, rough=0.9)
     if border:
         for dx in (-sx / 2 + 0.06, sx / 2 - 0.06):
@@ -193,16 +193,21 @@ def sconce(x, y, side=0):
 
 # --------------------------------------------------------------------------- furniture
 def bed(x, y, blanket, yaw=0.0, pillow="white"):
-    # yaw 0 -> head at +y; keeps top at z=1.0
+    # Single bed: 1.0 m wide (X) x 2.1 m long (Y); yaw 0 -> head at +y.
     def b(nm, dx, dy, dz, sx, sy, sz, c):
         x2 = x + dx * math.cos(yaw) - dy * math.sin(yaw)
         y2 = y + dx * math.sin(yaw) + dy * math.cos(yaw)
         box(nm, x2, y2, dz, sx, sy, sz, c, bevel=0.03, rot_z=yaw)
-    b("bed_frame", 0, 0, 0.18, 2.05, 0.98, 0.22, "wood_dark")
-    b("bed_mattress", 0, 0, 0.4, 1.95, 0.88, 0.2, "cream")
-    b("bed_blanket", 0, -0.22, 0.48, 1.95, 1.2, 0.09, blanket)
-    b("bed_pillow", 0, 0.62, 0.5, 1.75, 0.42, 0.16, pillow)
-    b("bed_head", 0, 0.98, 0.72, 2.1, 0.1, 0.95, "wood")
+    for dx in (-0.42, 0.42):
+        for dy in (-0.92, 0.92):
+            b("bed_leg", dx, dy, 0.065, 0.08, 0.08, 0.13, "leg")
+    b("bed_frame", 0, 0, 0.17, 1.02, 2.08, 0.2, "wood_dark")
+    b("bed_mattress", 0, 0, 0.38, 0.92, 1.96, 0.2, "cream")
+    b("bed_blanket", 0, -0.24, 0.475, 0.955, 1.22, 0.09, blanket)
+    b("bed_fold", 0, 0.34, 0.50, 0.955, 0.14, 0.075, "cream")
+    b("bed_pillow", 0, 0.70, 0.49, 0.62, 0.38, 0.14, pillow)
+    b("bed_head", 0, 1.02, 0.60, 1.08, 0.1, 0.86, "wood")
+    b("bed_foot", 0, -1.03, 0.33, 1.02, 0.07, 0.26, "wood")
 
 
 def desk(x, y, yaw=0.0):
@@ -231,10 +236,10 @@ def shelf(x, y, yaw=0.0, w=1.15, h=1.85, colors=("teal", "red", "amber", "cream"
 
 
 def wardrobe(x, y, color="wood_dark"):
-    box("wardrobe", x, y, 0.9, 0.9, 0.5, 1.8, color, bevel=0.025)
-    box("wardrobe_door", x, y - 0.26, 0.95, 0.36, 0.03, 1.55, "wood", bevel=0.01)
-    box("wardrobe_door2", x, y - 0.26, 0.95, 0.36, 0.03, 1.55, "wood", bevel=0.01, rot_z=0)
-    sphere("wardrobe_knob", x - 0.07, y - 0.29, 0.95, 0.025, "brass")
+    box("wardrobe", x, y, 0.9, 0.95, 0.5, 1.8, color, bevel=0.025)
+    for s in (-1, 1):
+        box("wardrobe_door", x + s * 0.23, y - 0.255, 0.95, 0.42, 0.03, 1.55, "wood", bevel=0.01)
+        sphere("wardrobe_knob", x + s * 0.06, y - 0.28, 0.95, 0.025, "brass")
 
 
 def plant(x, y, scale=1.0):
@@ -290,14 +295,24 @@ def build_shell():
 
     # outer walls: far (north y 17.2..18, west x 0..0.8) full; near (south, east) low
     slab("wall_n", 0.0, YT1, 32.0, 18.0, 0.8, FAR_H, "cream")
-    slab("wall_w", 0.0, 0.0, 0.8, YT1, 0.8, FAR_H, "cream")
+    slab("wall_w", 0.0, 0.0, 0.8, YT1, 0.8, 1.35, "cream")
     # south wall low with entrance gap x 16.0..18.0
     slab("wall_s_a", 0.0, 0.0, 16.0, 0.8, 0.8, NEAR_H, "cream")
     slab("wall_s_b", 18.0, 0.0, 32.0, 0.8, 0.8, NEAR_H, "cream")
     slab("wall_e", 31.2, 0.8, 32.0, 17.2, 0.8, NEAR_H, "cream")
     # north wall picture rail / trim
     slab("trim_n", 0.8, YT1 - 0.06, 31.2, YT1, 0.14, 1.0, "wood_dark")
-    slab("trim_w", 0.8, 0.8, 0.86, YT1 - 0.06, 0.14, 1.0, "wood_dark")
+    slab("trim_w", 0.8, 0.8, 0.86, YT1 - 0.06, 0.14, 1.3, "wood_dark")
+    # back-wall windows (inner face) at z 1.45..2.35, 1.3 m wide with frames/curtains
+    for wx, wcurtain in [(3.8, "amber"), (10.0, "teal"), (15.6, "teal"), (21.6, "pale_blue"), (25.4, "mustard"), (29.2, "wood_dark")]:
+        box("win_frame", wx, YT1 - 0.04, 1.9, 1.42, 0.08, 1.0, "wood_deep", bevel=0.02)
+        box("win_glass", wx, YT1 - 0.085, 1.9, 1.22, 0.04, 0.8, "pale_blue", bevel=0.01, rough=0.15)
+        box("win_mull_v", wx, YT1 - 0.11, 1.9, 0.05, 0.03, 0.8, "wood_deep", bevel=0.01)
+        box("win_mull_h", wx, YT1 - 0.11, 1.9, 1.22, 0.03, 0.05, "wood_deep", bevel=0.01)
+        box("win_sill", wx, YT1 - 0.12, 1.38, 1.55, 0.16, 0.07, "wood_dark", bevel=0.015)
+        box("win_curtain_l", wx - 0.82, YT1 - 0.13, 1.88, 0.24, 0.06, 1.25, wcurtain, bevel=0.03)
+        box("win_curtain_r", wx + 0.82, YT1 - 0.13, 1.88, 0.24, 0.06, 1.25, wcurtain, bevel=0.03)
+        box("win_rod", wx, YT1 - 0.14, 2.53, 1.95, 0.05, 0.05, "brass", bevel=0.01)
 
     # corridor walls with doors
     wall_x(COR_Y0, XT0, XT1, [(cx, w) for cx, w in DOORS_SOUTH.values()], h=PART_H)
@@ -317,14 +332,16 @@ def build_shell():
                    open_deg=32 if rid in ("alex", "jordan", "sam") else 22)
     for rid, (cx, w) in DOORS_NORTH.items():
         door_frame(cx, COR_Y1, w, double=(rid in ("common", "stairs")), leaf_color="wood_dark",
-                   open_deg=18 if rid in ("kitchen", "bathroom") else 30)
+                   open_deg=-24 if rid in ("kitchen", "bathroom") else 30)
 
     # front entrance: portal + open double glass doors + EXIT sign + mat
     for sx in (15.95, 18.05):
         box("ent_post", sx, 0.4, 1.175, 0.16, 0.16, 2.35, "wood_deep", bevel=0.02)
     box("ent_lintel", 17.0, 0.4, 2.35, 2.5, 0.2, 0.16, "wood_deep", bevel=0.02)
-    box("ent_sign_plate", 17.0, 0.28, 2.55, 1.6, 0.06, 0.26, "ink", bevel=0.02)
-    box("ent_sign", 17.0, 0.24, 2.58, 1.2, 0.03, 0.1, "amber", bevel=0.01, emit=3.0)
+    box("ent_sign_plate", 17.0, 0.06, 2.52, 1.7, 0.07, 0.30, "ink", bevel=0.02)
+    box("ent_sign", 17.0, 0.01, 2.52, 1.35, 0.03, 0.14, "amber", bevel=0.01, emit=4.0)
+    for lx in (15.5, 18.5):
+        box("ent_lamp", lx, 0.36, 1.85, 0.12, 0.12, 0.24, "amber", bevel=0.03, emit=5.0)
     for s in (-1, 1):
         box("glass_door", 17.0 + s * 0.62, -0.42, 1.025, 0.86, 0.05, 2.05, "slate", bevel=0.015,
             rot_z=math.radians(s * -68))
@@ -343,23 +360,23 @@ def build_shell():
 
 def build_rooms():
     # ---- Daniel (0.8..6.8)
-    bed(2.6, 5.4, "olive")
+    bed(2.6, 5.75, "olive")
     desk(5.4, 5.6)
-    shelf(1.5, 1.0, yaw=math.radians(90), colors=("wood_dark", "red_dark", "olive", "cream"))
+    shelf(2.0, 1.3, yaw=0, colors=("wood_dark", "red_dark", "olive", "cream"))
     box("daniel_board", 4.6, 5.9, 0.86, 1.3, 0.06, 0.75, "cork", bevel=0.02)
     rug(3.6, 3.4, 2.4, 1.8, "olive", "wood_light")
     box("daniel_box", 1.5, 4.5, 0.3, 0.6, 0.45, 0.5, "wood_dark", bevel=0.03)
 
     # ---- Alex (6.8..10.8)
-    bed(8.0, 5.3, "teal")
-    shelf(7.4, 1.05, yaw=math.radians(90), colors=("teal", "red", "amber", "cream", "blue"))
+    bed(8.0, 5.75, "teal")
+    shelf(8.0, 1.3, yaw=0, colors=("teal", "red", "amber", "cream", "blue"))
     desk(9.8, 5.7); chair(9.8, 4.9, "teal")
     wardrobe(9.95, 1.6)
     rug(8.9, 3.5, 1.8, 1.4, "red", "amber")
 
     # ---- Jordan (10.8..14.8)
-    bed(12.0, 5.3, "crimson")
-    shelf(11.4, 1.05, yaw=math.radians(90), colors=("crimson", "red_dark", "cream", "wood_dark", "amber"))
+    bed(12.0, 5.75, "crimson")
+    shelf(12.0, 1.3, yaw=0, colors=("crimson", "red_dark", "cream", "wood_dark", "amber"))
     desk(13.8, 5.7); chair(13.8, 4.9, "crimson")
     wardrobe(13.95, 1.6)
     rug(12.9, 3.5, 1.8, 1.4, "teal", "cream")
@@ -369,8 +386,8 @@ def build_rooms():
     slab("lobby_rug", 15.6, 2.1, 18.4, 5.2, 0.03, 0.09, "red_dark")
     box("lobby_rug_in", 17.0, 3.65, 0.095, 2.3, 2.6, 0.012, "crimson", bevel=0.0)
     # reception desk (left) + bench (right) + noticeboard on west side wall
-    box("reception", 15.5, 6.5, 0.5, 1.1, 0.6, 1.0, "wood_dark", bevel=0.04)
-    slab("reception_top", 15.45, 6.15, 16.55, 6.85, 0.08, 1.04, "wood")
+    box("reception", 15.35, 5.6, 0.5, 1.1, 0.6, 1.0, "wood_dark", bevel=0.04)
+    slab("reception_top", 14.74, 5.26, 15.96, 5.94, 0.08, 1.04, "wood")
     box("bench_seat", 18.55, 5.6, 0.42, 0.55, 1.5, 0.12, "teal", bevel=0.04)
     box("bench_back", 18.88, 5.6, 0.85, 0.1, 1.5, 0.7, "teal", bevel=0.03)
     box("noticeboard", 14.92, 3.2, 1.2, 0.07, 1.7, 1.0, "cork", bevel=0.02)
@@ -380,30 +397,30 @@ def build_rooms():
     sconce(17.0, 7.3, side=0)
 
     # ---- Sam (19.2..23.2)
-    bed(20.4, 5.3, "navy")
-    shelf(19.65, 1.05, yaw=math.radians(90), colors=("slate", "navy", "slate_light", "teal_dark", "blue"))
+    bed(20.4, 5.75, "navy")
+    shelf(20.4, 1.3, yaw=0, colors=("slate", "navy", "slate_light", "teal_dark", "blue"))
     desk(22.2, 5.7); chair(22.2, 4.9, "navy")
     wardrobe(22.35, 1.6, "slate_dark")
     rug(21.3, 3.5, 1.8, 1.4, "navy", "slate_light")
     box("sam_laptop", 22.1, 5.6, 0.79, 0.4, 0.3, 0.06, "slate_dark", bevel=0.02)
 
     # ---- Riley (23.2..27.2)
-    bed(24.4, 5.3, "pale_blue", pillow="white")
-    shelf(23.65, 1.05, yaw=math.radians(90), colors=("pale_blue", "cream", "blue", "slate_light", "white"))
+    bed(24.4, 5.75, "pale_blue", pillow="white")
+    shelf(24.4, 1.3, yaw=0, colors=("pale_blue", "cream", "blue", "slate_light", "white"))
     desk(26.2, 5.7); chair(26.2, 4.9, "pale_blue")
     box("riley_locker", 26.3, 1.6, 0.95, 1.0, 0.55, 1.9, "cream", bevel=0.025)
     rug(25.3, 3.5, 1.8, 1.4, "pale_blue", "white")
 
     # ---- Casey (27.2..31.2)
-    bed(28.4, 5.3, "teal_light")
-    shelf(27.65, 1.05, yaw=math.radians(90), colors=("teal", "ochre", "amber", "cream", "teal_dark"))
+    bed(28.4, 5.75, "teal_light")
+    shelf(28.4, 1.3, yaw=0, colors=("teal", "ochre", "amber", "cream", "teal_dark"))
     desk(30.2, 5.7); chair(30.2, 4.9, "ochre")
     box("casey_easel", 30.1, 1.9, 0.8, 0.75, 0.08, 1.5, "paper", bevel=0.02, rot_z=math.radians(12))
     rug(29.3, 3.5, 1.8, 1.4, "teal", "ochre")
 
     # ---- Morgan north (23.5..27.3, y 10..17.2)
-    bed(24.6, 15.4, "charcoal", yaw=math.pi, pillow="cream")
-    shelf(27.0, 16.4, yaw=math.radians(180), colors=("charcoal", "mustard", "wood_dark", "amber", "cream"))
+    bed(24.6, 15.1, "charcoal", yaw=math.pi, pillow="cream")
+    shelf(25.0, 16.55, yaw=0, colors=("charcoal", "mustard", "wood_dark", "amber", "cream"))
     desk(26.0, 11.2); chair(26.0, 11.9, "mustard")
     wardrobe(23.95, 11.5, "wood_dark")
     rug(25.3, 13.2, 2.0, 1.6, "charcoal", "mustard")
@@ -418,11 +435,20 @@ def build_rooms():
     box("coffee_table", 11.05, 13.7, 0.36, 1.1, 1.9, 0.09, "wood", bevel=0.03)
     box("tv_stand", 11.05, 16.7, 0.3, 2.0, 0.5, 0.55, "wood_dark", bevel=0.03)
     box("tv", 11.05, 16.85, 1.05, 1.7, 0.08, 0.95, "ink", bevel=0.02)
-    box("pool_table", 16.6, 13.6, 0.72, 2.4, 1.2, 0.14, "teal_dark", bevel=0.03)
-    slab("pool_felt", 15.5, 13.05, 17.7, 14.15, 0.03, 0.84, "green")
+    box("pool_table", 16.6, 13.6, 0.70, 2.4, 1.2, 0.16, "wood_dark", bevel=0.03)
+    slab("pool_felt", 15.52, 13.07, 17.68, 14.13, 0.03, 0.80, "green")
+    slab("pool_rail_a", 15.44, 12.99, 17.76, 13.07, 0.06, 0.86, "wood_deep")
+    slab("pool_rail_b", 15.44, 14.13, 17.76, 14.21, 0.06, 0.86, "wood_deep")
+    slab("pool_rail_c", 15.44, 12.99, 15.52, 14.21, 0.06, 0.86, "wood_deep")
+    slab("pool_rail_d", 17.68, 12.99, 17.76, 14.21, 0.06, 0.86, "wood_deep")
+    for dx in (-1.05, 1.05):
+        for dy in (-0.45, 0.45):
+            box("pool_leg", 16.6 + dx, 13.6 + dy, 0.31, 0.14, 0.14, 0.62, "wood_dark", bevel=0.02)
     shelf(7.3, 16.9, yaw=0, w=1.5, colors=("teal", "red", "amber", "cream", "blue", "sage"))
     plant(19.2, 16.6, 1.15); plant(7.5, 10.9, 0.95)
     sconce(11.0, 17.1, side=0); sconce(16.0, 17.1, side=0)
+    lamp(8.25, 10.95, 1.6)
+    chair(10.2, 11.3, "sage", yaw=math.radians(180))
 
     # ---- Kitchen north (0.8..6.8, y 10..17.2)
     # counters along north wall (y ~16.6) + west wall (x ~1.3)
@@ -443,27 +469,86 @@ def build_rooms():
     rug(4.4, 14.9, 2.6, 1.5, "sage", "cream")
 
     # ---- Bathroom north (19.8..23.5, y 10..17.2)
+    # 3 shower stalls along the north wall
     for i in range(3):
         sx = 20.35 + i * 1.05
-        box("shower_panel", sx, 15.2, 1.0, 1.0, 0.05, 1.95, "teal_light", bevel=0.01, rough=0.35)
-        box("shower_tray", sx, 15.85, 0.08, 1.02, 1.25, 0.12, "white", bevel=0.03)
-        box("shower_head", sx, 16.2, 1.8, 0.12, 0.2, 0.08, "slate_light", bevel=0.02)
-    for i in range(3):
-        sink(20.3 + i * 1.05, 11.0)
-    box("bath_mirror", 21.35, 10.35, 1.35, 2.6, 0.05, 0.8, "slate_light", bevel=0.02, rough=0.2)
-    box("toilet_cab", 23.05, 16.3, 0.45, 0.6, 0.45, 0.9, "white", bevel=0.06)
-    rug(21.4, 13.1, 1.8, 1.0, "pale_blue", "white")
+        box("shower_tray", sx, 16.0, 0.14, 1.02, 1.35, 0.16, "white", bevel=0.03)
+        box("shower_panel", sx, 15.32, 0.95, 1.0, 0.05, 1.86, "teal_light", bevel=0.01, rough=0.35)
+        box("shower_head", sx, 16.45, 2.05, 0.14, 0.2, 0.08, "slate_light", bevel=0.02)
+        cyl("shower_pipe", sx, 16.62, 1.5, 0.025, 0.55, "slate_light", 8)
+    # vanity row along the west wall, facing camera
+    slab("vanity_top", 19.85, 11.0, 20.75, 14.6, 0.08, 0.95, "white")
+    box("vanity_body", 20.2, 12.8, 0.45, 0.6, 3.5, 0.86, "teal_dark", bevel=0.03)
+    for yy in (11.5, 12.75, 14.0):
+        box("basin", 20.25, yy, 0.98, 0.5, 0.5, 0.08, "white", bevel=0.05)
+        cyl("tap", 20.05, yy, 0.98, 0.02, 0.16, "slate_light", 8)
+    box("vanity_mirror", 20.02, 12.75, 1.75, 0.05, 2.9, 0.9, "slate_light", bevel=0.015, rough=0.15)
+    # toilet on the east side + towel rail
+    box("toilet_tank", 22.95, 12.95, 0.5, 0.5, 0.25, 0.85, "white", bevel=0.04)
+    cyl("toilet_bowl", 22.95, 12.55, 0.0, 0.26, 0.42, "white", 18, rough=0.4)
+    box("towel_rail", 23.3, 14.6, 1.35, 0.06, 1.0, 0.07, "slate_light", bevel=0.02)
+    box("towel", 23.26, 14.6, 1.05, 0.05, 0.7, 0.6, "pale_blue", bevel=0.03)
+    rug(21.55, 12.9, 1.7, 1.0, "pale_blue", "white")
 
     # ---- Stairwell north (27.3..31.2, y 10..17.2)
-    box("stair_well", 29.25, 13.2, 0.03, 3.5, 6.4, 0.04, "slate")
-    for i in range(11):
-        box("step", 29.25, 11.0 + i * 0.34, (0.14 + i * 0.11) / 2.0, 1.5, 0.34, 0.14 + i * 0.11, "wood_dark", bevel=0.012)
-    box("landing", 29.25, 15.2, 0.68, 2.6, 2.3, 1.36, "wood")
-    box("banister_a", 28.42, 12.85, 0.75, 0.07, 4.0, 0.07, "wood_dark", bevel=0.01)
-    box("banister_b", 30.08, 12.85, 0.75, 0.07, 4.0, 0.07, "wood_dark", bevel=0.01)
-    for i in range(6):
-        box("baluster", 28.42, 10.9 + i * 0.7, 0.4, 0.05, 0.05, 1.1, "brass", bevel=0.01)
-    box("stair_rail", 29.25, 15.2, 1.36, 2.7, 0.08, 0.08, "wood_dark", bevel=0.01)
+    # flight rises north: 11 steps (rise 0.16, run 0.36), thin landing at top
+    _n, _rise, _run = 11, 0.16, 0.36
+    for i in range(_n):
+        z_top = (i + 1) * _rise
+        col = "wood_light" if i % 2 == 0 else "wood"
+        box("step", 29.45, 11.0 + i * _run, z_top / 2.0, 1.75, _run + 0.02, z_top, col, bevel=0.015)
+    top_z = _n * _rise
+    box("landing", 29.85, 15.3, top_z - 0.09, 2.05, 1.9, 0.18, "wood_dark", bevel=0.02)
+    # balusters + handrail posts along the open (west) edge
+    for i in range(_n + 1):
+        h = (i + 0.7) * _rise
+        box("baluster", 28.55, 11.0 + i * _run, h / 2.0, 0.05, 0.05, h, "brass", bevel=0.008)
+    box("rail_post", 28.55, 10.82, 0.62, 0.09, 0.09, 1.24, "wood_dark", bevel=0.012)
+    box("rail_top_post", 28.55, 15.08, 1.25, 0.09, 0.09, 1.25, "wood_dark", bevel=0.012)
+    # rug at stair foot
+    rug(29.45, 10.6, 1.5, 0.8, "red_dark", "amber")
+
+
+# ---- plate mapping (final 1280x720 gameplay coordinates) -------------------
+CAM_EL = math.radians(56.0)
+CAM_SIN, CAM_COS = math.sin(CAM_EL), math.cos(CAM_EL)
+ORTHO_WIDTH = 33.6            # metres visible across the 16:9 width
+TARGET_Z = 0.485              # keeps wall-top .. front-mat centred vertically
+PLATE_W, PLATE_H = 1280, 720
+S_PX = PLATE_W / ORTHO_WIDTH  # 38.095 px per metre (horizontal)
+
+
+def to_plate(xm, ym):
+    """Floor point (metres) -> plate pixel coords (1280x720 gameplay space)."""
+    px = PLATE_W / 2.0 + (xm - 16.0) * S_PX
+    py = PLATE_H / 2.0 - ((ym - 9.0) * CAM_SIN + (0.0 - TARGET_Z) * CAM_COS) * S_PX
+    return round(px, 1), round(py, 1)
+
+
+def export_layout(path):
+    import json
+    rooms = {}
+    for rid, x0, x1 in SOUTH_ROOMS:
+        rooms[rid] = {"x0": x0, "x1": x1, "y0": YT0, "y1": COR_Y0,
+                      "center": to_plate((x0 + x1) / 2, (YT0 + COR_Y0) / 2)}
+    for rid, x0, x1 in NORTH_ROOMS:
+        rooms[rid] = {"x0": x0, "x1": x1, "y0": COR_Y1, "y1": YT1,
+                      "center": to_plate((x0 + x1) / 2, (COR_Y1 + YT1) / 2)}
+    doors = []
+    for rid, (cx, w) in DOORS_SOUTH.items():
+        doors.append({"room": rid, "pos_m": [cx, COR_Y0], "pos": to_plate(cx, COR_Y0), "width": w,
+                      "kind": "entrance" if rid == "lobby" else "room"})
+    for rid, (cx, w) in DOORS_NORTH.items():
+        doors.append({"room": rid, "pos_m": [cx, COR_Y1], "pos": to_plate(cx, COR_Y1), "width": w, "kind": "room"})
+    front = {"room": "campus", "pos_m": [17.0, 0.35], "pos": to_plate(17.0, 0.35), "width": 1.9, "kind": "entrance"}
+    markers = {"corridor": to_plate(16.0, 8.75), "lobby_spawn": to_plate(17.0, 2.6), "stairs": to_plate(29.25, 13.4)}
+    data = {"units": "plate pixels 1280x720; floor metres = building plan metres",
+            "building_m": [32.0, 18.0], "px_per_m_x": S_PX, "px_per_m_y": S_PX * CAM_SIN,
+            "camera": {"az_deg": 0, "el_deg": 56, "ortho_width_m": ORTHO_WIDTH, "target_m": [16.0, 9.0, TARGET_Z]},
+            "rooms": rooms, "doors": doors, "front_door": front, "markers": markers}
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=1)
+    print("LAYOUT", path)
 
 
 def setup_and_render(out_path, draft=True):
@@ -472,8 +557,8 @@ def setup_and_render(out_path, draft=True):
     scene.cycles.device = "CPU"
     scene.cycles.samples = 8 if draft else 32
     scene.cycles.use_denoising = True
-    scene.render.resolution_x = 960 if draft else 1600
-    scene.render.resolution_y = 540 if draft else 900
+    scene.render.resolution_x = 1280 if draft else 1600
+    scene.render.resolution_y = 720 if draft else 900
     scene.render.film_transparent = False
     scene.render.image_settings.file_format = "PNG"
     scene.view_settings.view_transform = "Standard"
@@ -482,12 +567,12 @@ def setup_and_render(out_path, draft=True):
     world = bpy.data.worlds.new("W"); scene.world = world; world.use_nodes = True
     bg = world.node_tree.nodes["Background"]
     bg.inputs[0].default_value = (0.16, 0.17, 0.20, 1.0)
-    bg.inputs[1].default_value = 0.6
+    bg.inputs[1].default_value = 0.40
 
-    sun_d = bpy.data.lights.new("Key", "SUN"); sun_d.energy = 2.6; sun_d.angle = math.radians(16); sun_d.color = (1.0, 0.95, 0.86)
+    sun_d = bpy.data.lights.new("Key", "SUN"); sun_d.energy = 3.0; sun_d.angle = math.radians(14); sun_d.color = (1.0, 0.95, 0.86)
     sun = bpy.data.objects.new("Key", sun_d); scene.collection.objects.link(sun)
     sun.rotation_euler = (math.radians(48), 0, math.radians(-35))
-    fill_d = bpy.data.lights.new("Fill", "SUN"); fill_d.energy = 0.6; fill_d.angle = math.radians(35); fill_d.color = (0.75, 0.84, 1.0)
+    fill_d = bpy.data.lights.new("Fill", "SUN"); fill_d.energy = 0.5; fill_d.angle = math.radians(35); fill_d.color = (0.75, 0.84, 1.0)
     fill = bpy.data.objects.new("Fill", fill_d); scene.collection.objects.link(fill)
     fill.rotation_euler = (math.radians(65), 0, math.radians(130))
 
@@ -499,22 +584,15 @@ def setup_and_render(out_path, draft=True):
         ld = bpy.data.lights.new("Warm", "POINT"); ld.energy = e; ld.color = (1.0, 0.82, 0.58); ld.shadow_soft_size = r * 0.4
         lo = bpy.data.objects.new("Warm", ld); lo.location = (x, y, z); scene.collection.objects.link(lo)
 
-    # camera: ortho, az 45, el 50, fit building
+    # camera: front-facing elevated top-down (az 0, el 56) so plan axes stay
+    # screen-aligned for the 2D top-down gameplay layer (style contract sec. 1).
     cam_d = bpy.data.cameras.new("Cam"); cam_d.type = "ORTHO"
+    cam_d.ortho_scale = ORTHO_WIDTH
     cam = bpy.data.objects.new("Cam", cam_d); scene.collection.objects.link(cam); scene.camera = cam
-    az, el = math.radians(45), math.radians(50)
-    V = Vector((math.cos(az) * math.cos(el), -math.sin(az) * math.cos(el), math.sin(el)))
-    R = Vector((math.cos(az), math.sin(az), 0.0))  # screen right
-    U = V.cross(R).normalized()                     # screen up (+z)
-    pts = [Vector((x, y, z)) for x in (0, 32) for y in (0, 18) for z in (0, 2.6)]
-    xs = [p.dot(R) for p in pts]; ys = [p.dot(U) for p in pts]
-    cx = (max(xs) + min(xs)) / 2; cy = (max(ys) + min(ys)) / 2
-    center = R * cx + U * cy
-    aspect = scene.render.resolution_x / scene.render.resolution_y
-    span_w = max(xs) - min(xs); span_h = max(ys) - min(ys)
-    cam_d.ortho_scale = max(span_w, span_h * aspect) * 1.035
-    cam.location = center + V * 60.0
-    cam.rotation_euler = (center - cam.location).to_track_quat("-Z", "Y").to_euler()
+    V = Vector((0.0, -CAM_COS, CAM_SIN))
+    target = Vector((16.0, 9.0, TARGET_Z))
+    cam.location = target + V * 60.0
+    cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
 
     scene.render.filepath = out_path
     bpy.ops.render.render(write_still=True)
@@ -530,6 +608,7 @@ def main():
     slab("ground", -40, -40, 72, 58, 0.1, -0.02, "void", rough=1.0)
     build_shell()
     build_rooms()
+    export_layout(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "docs", "crestwood_layout.json"))
     out = os.path.join(TMP, "crestwood_hall_draft.png" if mode == "draft" else "crestwood_hall_final.png")
     setup_and_render(out, draft=(mode == "draft"))
     print("CRESTWOOD_FACTORY_DONE")
