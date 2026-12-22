@@ -37,6 +37,8 @@ func _initialize() -> void:
 			_fail("courtyard replaced the persistent world")
 		if world.get("logical_area") != "courtyard":
 			_fail("courtyard logical area was not updated")
+		if world.get("detective").global_position.distance_to(Vector2(1800.0, 360.0)) > 1.0:
+			_fail("campus to courtyard travel did not move the detective to the courtyard spawn")
 		location_manager.travel("university")
 		await process_frame
 		await process_frame
@@ -51,8 +53,10 @@ func _initialize() -> void:
 		await process_frame
 		if outdoor_host.get_child(0).get_instance_id() != world_id:
 			_fail("outdoor world was replaced after interior return")
-		if world.get("detective").global_position.distance_to(Vector2(962.0, 590.0)) > 1.0:
-			_fail("outdoor return position was not restored")
+		# Leaving the outdoor world from the courtyard then travelling from
+		# university to campus lands at the university's campus door.
+		if world.get("detective").global_position.distance_to(Vector2(437.0, 200.0)) > 1.0:
+			_fail("outdoor return position was not restored to the university door")
 	if _failures == 0:
 		print("PASS: test_outdoor_transitions")
 	quit(_failures)

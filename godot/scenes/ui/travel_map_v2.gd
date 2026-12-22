@@ -52,9 +52,10 @@ const CONNECTIONS := [
 	["dorm", "bedroom_6", 0],
 	["dorm", "daniel_room", 0],
 	["campus", "university", 1],
-	["courtyard", "daniel_room", 0],
+	["campus", "courtyard", 0],
 	["police_station", "library", 1],
 	["university", "library", 1],
+	["university", "bar", 1],
 	["library", "hospital", 2],
 ]
 
@@ -95,8 +96,6 @@ func _build_connections() -> void:
 		var from_id: String = conn[0]
 		var to_id: String = conn[1]
 		var travel_time: int = conn[2]
-		if from_id == "courtyard" or to_id == "courtyard":
-			continue
 		if not MAP_POSITIONS.has(from_id) or not MAP_POSITIONS.has(to_id):
 			continue
 		var from_pos: Vector2 = MAP_POSITIONS[from_id] * _map_container.size
@@ -117,8 +116,6 @@ func _build_nodes() -> void:
 	if locs == null or not locs is Dictionary:
 		return
 	for loc_id in locs:
-		if loc_id == "courtyard":
-			continue
 		if not MAP_POSITIONS.has(loc_id):
 			continue
 		var pos: Vector2 = MAP_POSITIONS[loc_id] * _map_container.size
@@ -185,8 +182,8 @@ func _create_map_node(loc_id: String, pos: Vector2) -> Control:
 	btn.flat = true
 	btn.modulate.a = 0.01
 	btn.size = Vector2(80, 60)
-	if lm != null and bool(lm.call("is_outdoor", loc_id)):
-		btn.disabled = true
+	# Outdoor destinations (campus / courtyard) are clickable like any other
+	# location: the map is an alternative to walking through the dorm's doors.
 	btn.pressed.connect(_on_node_clicked.bind(loc_id))
 	btn.mouse_entered.connect(_on_node_hover.bind(loc_id))
 	btn.mouse_exited.connect(_on_node_unhover)
@@ -239,8 +236,6 @@ func _build_npc_dots() -> void:
 func _on_node_clicked(loc_id: String) -> void:
 	var lm := _get_lm()
 	if lm == null:
-		return
-	if bool(lm.call("is_outdoor", loc_id)):
 		return
 	var current_id = lm.get("current_id")
 	if current_id != null and loc_id == str(current_id):

@@ -122,11 +122,24 @@ func _activate_outdoor(id: String, previous_id: String) -> void:
 		_outdoor_world.set_active(true)
 	_outdoor_world.set_logical_area(id)
 	if was_outdoor:
+		# Moving campus <-> courtyard via travel must actually move the detective
+		# to that area's spawn; previously the early return left them on campus.
+		if previous_id != id:
+			_outdoor_world.move_detective_to_area(id)
 		return
-	if restore_position is Vector2:
+	# The saved door position / OUTDOOR_ENTRY_POSITIONS are campus-space
+	# coordinates, so only restore a saved outdoor position when it actually
+	# lies inside the destination area; otherwise land at the door that leads
+	# to the interior we just left (or the area's own spawn for the courtyard).
+	var area_bounds := Rect2(0, 0, 1400, 900) if id == "campus" else Rect2(1400, 0, 1280, 720)
+	if restore_position is Vector2 and area_bounds.has_point(restore_position):
 		_outdoor_world.set_detective_position(restore_position)
 	else:
-		_outdoor_world.move_detective_to_area(id)
+		var entry: Variant = OUTDOOR_ENTRY_POSITIONS.get(previous_id, null)
+		if id == "campus" and entry is Vector2:
+			_outdoor_world.set_detective_position(entry)
+		else:
+			_outdoor_world.move_detective_to_area(id)
 	if _location != null and _location != _outdoor_world:
 		SFXHelper.travel()
 		_location.queue_free()

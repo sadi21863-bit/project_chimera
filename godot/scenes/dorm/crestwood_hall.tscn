@@ -159,10 +159,10 @@ position = Vector2(1080, 580)
 [node name="NPCs" type="Node2D" parent="." unique_id=1553760604]
 
 [node name="DoorToUniversity" type="Area2D" parent="." unique_id=1906432666]
-position = Vector2(520, 120)
+position = Vector2(610, 150)
 script = ExtResource("2")
 dest_id = "university"
-dest_label = "the campus"
+dest_label = "the university"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToUniversity" unique_id=1217936209]
 shape = SubResource("door_shape")
@@ -307,7 +307,7 @@ mouse_filter = 2
 color = Color(0.1, 0.09, 0.08, 1)
 
 [node name="DoorToCampus" type="Area2D" parent="." unique_id=1675092611]
-position = Vector2(300, 200)
+position = Vector2(500, 86)
 script = ExtResource("2")
 dest_id = "campus"
 dest_label = "the campus"
