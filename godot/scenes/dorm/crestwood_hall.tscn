@@ -8,24 +8,24 @@
 [ext_resource type="Script" path="res://scripts/ui/archival_backdrop.gd" id="6_backdrop"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_8csuf"]
-agent_radius = 28.0
-vertices = PackedVector2Array(88, 88, 1192, 88, 1192, 632, 88, 632)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+agent_radius = 8
+vertices = PackedVector2Array(278.0781, 136.3516, 278.0781, 327.8984, 185.3203, 327.8984, 85.9375, 136.3516, 491.7969, 327.8984, 300.9375, 327.8984, 300.9375, 136.3516, 773.3203, 136.3516, 773.3203, 327.8984, 544.3672, 327.8984, 491.7969, 349.5938, 544.3672, 349.5938, 528.1797, 406.8594, 507.9766, 406.8594, 846.0781, 327.8984, 796.1797, 327.8984, 796.1797, 136.3516, 914.2734, 136.3516, 914.2734, 327.8984, 864.3672, 327.8984, 846.0781, 349.5938, 827.9766, 406.8594, 864.3672, 349.5938, 848.1797, 406.8594, 827.9766, 428.5391, 987.9766, 327.8984, 937.1328, 327.8984, 937.1328, 136.3516, 1059.0313, 136.3516, 1059.0313, 327.8984, 1008.1797, 327.8984, 987.9766, 349.5938, 980.3672, 406.8594, 1008.1797, 349.5938, 1000.5469, 406.8594, 980.3672, 428.5391, 1112.75, 327.8984, 1081.8906, 327.8984, 1081.8906, 136.3516, 1194.0313, 136.3516, 1194.0313, 327.8984, 1172.9375, 327.8984, 1112.75, 349.5938, 1172.9375, 349.5938, 1152.9375, 406.8594, 1132.75, 406.8594, 1194.0313, 349.5938, 1194.0313, 406.8594, 1152.9375, 428.5391, 1194.0313, 428.5391, 1194.0313, 604.2969, 1078.0781, 604.2969, 1078.0781, 428.5391, 1132.75, 428.5391, 1000.5469, 428.5391, 1055.2266, 428.5391, 1055.2266, 604.2969, 925.7031, 604.2969, 925.7031, 428.5391, 848.1797, 428.5391, 902.8438, 428.5391, 902.8438, 604.2969, 773.3203, 604.2969, 773.3203, 428.5391, 711.9766, 406.8594, 711.9766, 428.5391, 750.4609, 428.5391, 750.4609, 604.2969, 605.7031, 604.2969, 605.7031, 428.5391, 644.1797, 428.5391, 644.1797, 406.8594, 528.1797, 428.5391, 582.8438, 428.5391, 582.8438, 604.2969, 453.3203, 604.2969, 453.3203, 428.5391, 507.9766, 428.5391, 375.7969, 406.8594, 185.3203, 349.5938, 375.7969, 428.5391, 430.4609, 428.5391, 430.4609, 604.2969, 300.9375, 604.2969, 300.9375, 428.5391, 355.6016, 428.5391, 355.6016, 406.8594, 186.2734, 406.8594, 186.2734, 428.5391, 278.0781, 428.5391, 278.0781, 604.2969, 85.9375, 604.2969, 85.9375, 428.5391, 164.1797, 428.5391, 164.1797, 406.8594, 165.1328, 349.5938, 85.9375, 406.8594, 85.9375, 349.5938, 165.1328, 327.8984, 85.9375, 327.8984)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(7, 8, 9), PackedInt32Array(4, 7, 9, 10), PackedInt32Array(10, 9, 11, 12, 13), PackedInt32Array(14, 15, 16, 17), PackedInt32Array(17, 18, 19), PackedInt32Array(14, 17, 19, 20), PackedInt32Array(21, 20, 19, 22, 23, 24), PackedInt32Array(25, 26, 27, 28), PackedInt32Array(28, 29, 30), PackedInt32Array(25, 28, 30, 31), PackedInt32Array(32, 31, 30, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(39, 40, 41), PackedInt32Array(36, 39, 41, 42), PackedInt32Array(42, 41, 43, 44, 45), PackedInt32Array(43, 46, 47, 44), PackedInt32Array(48, 49, 50, 51), PackedInt32Array(51, 52, 53), PackedInt32Array(48, 51, 53, 44), PackedInt32Array(44, 53, 45), PackedInt32Array(42, 45, 34, 33), PackedInt32Array(54, 55, 56, 57), PackedInt32Array(57, 58, 35), PackedInt32Array(54, 57, 35, 34), PackedInt32Array(22, 31, 32, 23), PackedInt32Array(59, 60, 61, 62), PackedInt32Array(62, 63, 24), PackedInt32Array(59, 62, 24, 23), PackedInt32Array(11, 20, 21, 64), PackedInt32Array(65, 66, 67, 68), PackedInt32Array(68, 69, 70), PackedInt32Array(65, 68, 70, 64), PackedInt32Array(64, 70, 71), PackedInt32Array(11, 64, 71), PackedInt32Array(11, 71, 12), PackedInt32Array(72, 73, 74, 75), PackedInt32Array(75, 76, 77), PackedInt32Array(72, 75, 77, 12), PackedInt32Array(12, 77, 13), PackedInt32Array(10, 13, 78, 79), PackedInt32Array(80, 81, 82, 83), PackedInt32Array(83, 84, 85), PackedInt32Array(80, 83, 85, 78), PackedInt32Array(78, 85, 86), PackedInt32Array(79, 78, 86), PackedInt32Array(79, 86, 87), PackedInt32Array(88, 89, 90, 91), PackedInt32Array(91, 92, 93), PackedInt32Array(88, 91, 93, 87), PackedInt32Array(79, 87, 93, 94, 95), PackedInt32Array(94, 96, 97, 95), PackedInt32Array(2, 79, 95, 98), PackedInt32Array(3, 2, 98), PackedInt32Array(3, 98, 99)])
 
 [sub_resource type="CircleShape2D" id="door_shape"]
 radius = 20.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wx6aq"]
-size = Vector2(1280, 40)
+size = Vector2(1158.1, 30)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8csuf"]
-size = Vector2(1280, 40)
+size = Vector2(1158.1, 30)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xbijd"]
-size = Vector2(40, 640)
+size = Vector2(30, 517.95)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dkt3s"]
-size = Vector2(40, 640)
+size = Vector2(30, 517.95)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wx6aq"]
 radius = 20.0
@@ -167,7 +167,7 @@ shape = SubResource("door_shape")
 collision_mask = 0
 
 [node name="North" type="CollisionShape2D" parent="Walls" unique_id=1045686624]
-position = Vector2(640, 40)
+position = Vector2(640, 96.35)
 shape = SubResource("RectangleShape2D_wx6aq")
 
 [node name="NorthVisual" type="ColorRect" parent="Walls" unique_id=2077634769]
@@ -177,7 +177,7 @@ mouse_filter = 2
 color = Color(0.1, 0.09, 0.08, 1)
 
 [node name="South" type="CollisionShape2D" parent="Walls" unique_id=616494020]
-position = Vector2(640, 680)
+position = Vector2(640, 644.3)
 shape = SubResource("RectangleShape2D_8csuf")
 
 [node name="SouthVisual" type="ColorRect" parent="Walls" unique_id=850946254]
@@ -188,7 +188,7 @@ mouse_filter = 2
 color = Color(0.1, 0.09, 0.08, 1)
 
 [node name="West" type="CollisionShape2D" parent="Walls" unique_id=1108767943]
-position = Vector2(40, 360)
+position = Vector2(45.94, 370.33)
 shape = SubResource("RectangleShape2D_xbijd")
 
 [node name="WestVisual" type="ColorRect" parent="Walls" unique_id=1506092906]
@@ -199,7 +199,7 @@ mouse_filter = 2
 color = Color(0.1, 0.09, 0.08, 1)
 
 [node name="East" type="CollisionShape2D" parent="Walls" unique_id=997176127]
-position = Vector2(1240, 360)
+position = Vector2(1234.03, 370.33)
 shape = SubResource("RectangleShape2D_dkt3s")
 
 [node name="EastVisual" type="ColorRect" parent="Walls" unique_id=1768776067]

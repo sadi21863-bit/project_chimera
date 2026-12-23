@@ -41,7 +41,12 @@ func _run() -> void:
 			failures += 1
 			print("FAIL: door %s has empty destination prompt" % d.name)
 		var cp := NavigationServer2D.map_get_closest_point(map, p)
-		if p.distance_to(cp) > 35.0:
+		# The campus exit trigger sits on the drawn front-door landing just
+		# outside the walled floor; the wall-aware navmesh stops at the lobby
+		# floor edge (inset by outline 17 + agent radius 8), so its closest
+		# point is ~39 px away. Interior doors must stay within 35 px.
+		var max_nav_gap := 45.0 if d.dest_id == "campus" else 35.0
+		if p.distance_to(cp) > max_nav_gap:
 			failures += 1
 			print("FAIL: door %s too far from navmesh (%.1f px)" % [d.name, p.distance_to(cp)])
 		if d.dest_id == "campus":

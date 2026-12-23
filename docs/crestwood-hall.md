@@ -17,7 +17,14 @@ Crestwood Hall is a single-floor dormitory with 10 navigable zones:
 | `bedroom_5` | Morgan's room | (760, 580) |
 | `bedroom_6` | Casey's room | (920, 580) |
 
-All rooms connect via the navigation mesh covering the floor plan. NPCs pathfind using `NavigationAgent2D` to `Marker2D` nodes under `RoomMarkers`.
+All rooms connect via the wall-aware navigation mesh: the corridor band and every
+room interior, linked only through the door openings (baked from
+`docs/crestwood_layout.json` by `godot/tests/_bake_navmesh.gd`; `agent_radius 8`,
+outer outline inset 17 px). NPCs pathfind using `NavigationAgent2D` to `Marker2D`
+nodes under `RoomMarkers`, so moves between rooms walk the corridor and use doors
+instead of cutting across walls (`test_nav_reachability` pins this).
+`crestwood_hall.tscn` is the whole-floor cutaway hub; the single-room cutaway plates
+(`assets/2d/rooms/bedroom_1`, `bedroom_2`, ...) are the NLT-style room views.
 
 ## Daily Schedule Template
 
