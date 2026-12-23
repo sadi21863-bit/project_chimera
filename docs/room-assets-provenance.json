@@ -4,7 +4,7 @@
  "compositor": "tools/finish_room_plate.py (PIL/numpy: charcoal #1a1816 vignette background, soft drop shadow, PNG optimisation)",
  "layout_applier": "tools/apply_room_layout.py (writes ExitDoor/SearchPoints/PlayerSpawn, diamond Walls colliders, ConvexPolygon furniture colliders from docs/room_layouts/<room>.json)",
  "layout_exporter": "tools/blender/room_factory.py -> docs/room_layouts/<room>.json",
- "renderer": "Orthographic true isometric room cutaway (az 45 deg, el 35.264 deg), transparent film, warm key sun + cool fill sun + warm practical lamps; night: blue ambient/moon + stronger practicals; overhead: top-down orthographic plan from the same model",
+ "renderer": "Orthographic true isometric room cutaway (az 45 deg, el 35.264 deg), transparent film; day: warm key sun + cool fill sun + window area + warm practicals; night: blue ambient/moon + window area + stronger practicals; overhead: top-down orthographic plan of the same model",
  "camera": {
   "az_deg": 45.0,
   "el_deg": 35.2644,
@@ -17,39 +17,52 @@
   "logical_unit_px": 3.75,
   "formula": "px = CX + PX_M*(x-y)/sqrt(2); py = CY - PX_M*(x+y)/sqrt(6) - PX_M*2z/sqrt(6); logical = plate / 3.75"
  },
- "palette_source": "docs/art-style-contract.md section 4 (Alex's Room: honey planks #b58a63, cream wall #d9cdb6, teal wainscot #4e7470, amber accent #c68e4e, red/amber rug)",
+ "palette_sources": {
+  "shared": "docs/art-style-contract.md sections 4.1 / 4.3",
+  "bedroom_1": "Alex's Room row: honey planks #b58a63, cream wall #d9cdb6, teal wainscot #4e7470, amber accent #c68e4e, red/amber rug",
+  "bedroom_2": "Jordan's Room row: dark wood #8f6a4c, warm wall #d6c6ae, crimson wainscot #7a3b3c, crimson curtains, teal rug"
+ },
  "references": [
   "docs/art-style-contract.md (camera, scale, color bible, cutaway recipe)",
-  "docs/room-by-room-visual-audit.md (Alex's Room row)",
+  "docs/room-by-room-visual-audit.md (Alex's Room / Jordan's Room rows)",
   "docs/nlt-media-reference-research.md (environment gallery notes)"
  ],
- "license": "Project-owned generated asset (no third-party meshes/textures; procedural primitives only)",
+ "license": "Project-owned generated asset (procedural Blender primitives only; no third-party meshes/textures)",
  "rooms": {
   "bedroom_1": {
    "display_name": "Alex's Room",
    "layout": "docs/room_layouts/bedroom_1.json",
    "scene": "godot/scenes/dorm/bedroom_1.tscn",
    "plate_key": "bedroom_1",
-   "samples": {
-    "day": 48,
-    "night": 40,
-    "overhead": 24
+   "spawn_logical": [
+    117.67,
+    118.81
+   ],
+   "exit_logical": [
+    161.0,
+    90.38
+   ],
+   "search_points": {
+    "bedroom_1_desk": [
+     127.52,
+     79.69
+    ]
    },
    "furniture": [
-    "bed",
-    "bookshelf",
-    "desk + laptop/paper/mug/books/lamp",
-    "chair",
-    "wardrobe",
+    "bed (slatted headboard, teal blanket, amber throw)",
+    "bookshelf (4 bays + top plant/books)",
+    "desk + open laptop/papers/mug/scripts/lamp + pedestal + waste bin",
+    "teal chair",
+    "two-door wardrobe (hatbox + blankets on top)",
     "nightstand + lamp",
-    "plant",
-    "suitcase",
-    "rug",
+    "framed poster",
+    "cork pinboard",
+    "floor plant (round bush)",
+    "crimson suitcase",
     "slippers",
-    "wall poster",
-    "pinboard",
-    "curtains",
-    "open door leaf"
+    "red/amber medallion rug",
+    "window + teal curtains",
+    "right-wall open door leaf"
    ],
    "assets": [
     {
@@ -60,7 +73,8 @@
       1200
      ],
      "bytes": 1762006,
-     "sha256": "0e68d9bef392638a5bdedddabee2a5d131f885a2dd8dfeedeb85ee7cce44a8e9"
+     "sha256": "0e68d9bef392638a5bdedddabee2a5d131f885a2dd8dfeedeb85ee7cce44a8e9",
+     "samples": 48
     },
     {
      "file": "godot/assets/2d/rooms/bedroom_1_night.png",
@@ -70,7 +84,8 @@
       1200
      ],
      "bytes": 1671859,
-     "sha256": "0f4e3a0776a1c6d6fb31f6473b86ebf39ac7382a9c2cfe76d0b7d41e52431564"
+     "sha256": "0f4e3a0776a1c6d6fb31f6473b86ebf39ac7382a9c2cfe76d0b7d41e52431564",
+     "samples": 40
     },
     {
      "file": "godot/assets/2d/rooms/bedroom_1_overhead.png",
@@ -80,7 +95,85 @@
       900
      ],
      "bytes": 785881,
-     "sha256": "0bb459db22092183722d782ce830c945d885e35c2d6073e27fdb3dfa2c4a786b"
+     "sha256": "0bb459db22092183722d782ce830c945d885e35c2d6073e27fdb3dfa2c4a786b",
+     "samples": 24
+    }
+   ]
+  },
+  "bedroom_2": {
+   "display_name": "Jordan's Room",
+   "layout": "docs/room_layouts/bedroom_2.json",
+   "scene": "godot/scenes/dorm/bedroom_2.tscn",
+   "plate_key": "bedroom_2",
+   "spawn_logical": [
+    119.05,
+    121.88
+   ],
+   "exit_logical": [
+    34.35,
+    105.5
+   ],
+   "search_points": {
+    "jordan_dresser": [
+     57.79,
+     95.38
+    ],
+    "jordan_costume_trunk": [
+     125.94,
+     98.79
+    ],
+    "bedroom_2_mirror": [
+     69.61,
+     88.56
+    ]
+   },
+   "furniture": [
+    "walnut theatrical bed (crimson blanket, teal bolster/throw, tufted crimson headboard)",
+    "steamer trunk slid under the bed foot (white ghost-sheet costume peeking)",
+    "vanity dresser + wall mirror (taped rehearsal schedule, vanity bulbs, hat/perfumes/jewellery box)",
+    "typewriter desk + scripts/tea/lamp + pedestal, spindle chair",
+    "right-wall bookshelf (books + drama trophy + scripts)",
+    "brass costume rack (teal dress, crimson coat, cream shirt + scarf)",
+    "teal reading armchair + amber cushion, crimson floor lamp, round side table (scripts + teacup)",
+    "two framed theatre posters",
+    "snake plant in glazed teal pot",
+    "teal/crimson/amber patterned rug",
+    "window + crimson curtains",
+    "left-wall open door leaf (85\u00b0, walnut floor running fore-aft)"
+   ],
+   "assets": [
+    {
+     "file": "godot/assets/2d/rooms/bedroom_2_day.png",
+     "kind": "day",
+     "size": [
+      1440,
+      1200
+     ],
+     "bytes": 1771225,
+     "sha256": "9b5f8d218dabbdee7e34932031b0f0bf9814d3191c2522d0661a811dec0c3655",
+     "samples": 48
+    },
+    {
+     "file": "godot/assets/2d/rooms/bedroom_2_night.png",
+     "kind": "night",
+     "size": [
+      1440,
+      1200
+     ],
+     "bytes": 1697666,
+     "sha256": "f796dbc332f968c5c5b5782c187ae598e27669e77e11205c222366abb7dd1dda",
+     "samples": 40
+    },
+    {
+     "file": "godot/assets/2d/rooms/bedroom_2_overhead.png",
+     "kind": "overhead",
+     "size": [
+      1080,
+      900
+     ],
+     "bytes": 799947,
+     "sha256": "48e9c9f3067d89def90b33be5090b635b38a405dc84ba3af95aae1e3dc0644e3",
+     "samples": 24
     }
    ]
   }

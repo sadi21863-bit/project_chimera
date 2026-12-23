@@ -25,9 +25,10 @@ const ROOM_PLATES := {
 		"cutaway": true,
 	},
 	"bedroom_2": {
-		"day": "res://assets/2d/room_plates/bedroom_2_day.png",
-		"night": "res://assets/2d/room_plates/bedroom_2_night.png",
+		"day": "res://assets/2d/rooms/bedroom_2_day.png",
+		"night": "res://assets/2d/rooms/bedroom_2_night.png",
 		"flip_v": false,
+		"cutaway": true,
 	},
 	"bedroom_3": {
 		"day": "res://assets/2d/room_plates/bedroom_3_day.png",

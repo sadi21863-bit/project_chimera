@@ -1,0 +1,537 @@
+{
+ "room_id": "bedroom_2",
+ "display_name": "Jordan's Room",
+ "camera": {
+  "az_deg": 45.0,
+  "el_deg": 35.2644,
+  "ortho_width_m": 6.8927
+ },
+ "plate": {
+  "width": 720,
+  "height": 600,
+  "logical_w": 192.0,
+  "logical_h": 160.0,
+  "px_per_m": 104.459,
+  "cx": 330.4545,
+  "cy": 582.0,
+  "unit": 3.75,
+  "floor_corners_logical": [
+   [
+    88.12,
+    155.2
+   ],
+   [
+    182.67,
+    100.61
+   ],
+   [
+    103.88,
+    55.13
+   ],
+   [
+    9.33,
+    109.71
+   ]
+  ],
+  "room_center_logical": [
+   96.0,
+   105.16
+  ]
+ },
+ "metres": {
+  "w": 4.8,
+  "d": 4.0,
+  "wall_height": 2.12
+ },
+ "exit": {
+  "node": "ExitDoor",
+  "dest_id": "dorm",
+  "dest_label": "the hallway",
+  "pos_floor_m": [
+   0.82,
+   3.55
+  ],
+  "pos_logical": [
+   34.35,
+   105.5
+  ],
+  "door_wall": "left",
+  "wall_opening_m": [
+   0.55,
+   1.5
+  ]
+ },
+ "search_points": {
+  "jordan_dresser": {
+   "pos_floor_m": [
+    1.86,
+    3.4
+   ],
+   "pos_logical": [
+    57.79,
+    95.38
+   ]
+  },
+  "jordan_costume_trunk": {
+   "pos_floor_m": [
+    3.44,
+    1.52
+   ],
+   "pos_logical": [
+    125.94,
+    98.79
+   ]
+  },
+  "bedroom_2_mirror": {
+   "pos_floor_m": [
+    2.46,
+    3.4
+   ],
+   "pos_logical": [
+    69.61,
+    88.56
+   ]
+  }
+ },
+ "spawn": {
+  "pos_floor_m": [
+   2.25,
+   0.68
+  ],
+  "pos_logical": [
+   119.05,
+   121.88
+  ]
+ },
+ "objects": {
+  "bed": {
+   "center_floor_m": [
+    3.48,
+    2.9
+   ],
+   "size_m": [
+    1.06,
+    2.16
+   ]
+  },
+  "trunk": {
+   "center_floor_m": [
+    3.44,
+    1.7
+   ],
+   "size_m": [
+    0.82,
+    0.44
+   ]
+  },
+  "dresser": {
+   "center_floor_m": [
+    2.17,
+    3.76
+   ],
+   "size_m": [
+    1.02,
+    0.46
+   ]
+  },
+  "mirror": {
+   "wall": "left",
+   "center_m": [
+    2.17,
+    3.97
+   ],
+   "z_range_m": [
+    1.14,
+    2.04
+   ]
+  },
+  "rug": {
+   "center_floor_m": [
+    2.69,
+    0.83
+   ],
+   "size_m": [
+    2.22,
+    1.26
+   ]
+  },
+  "armchair": {
+   "center_floor_m": [
+    0.98,
+    1.2
+   ],
+   "yaw_rad": -1.8
+  },
+  "side_table": {
+   "center_floor_m": [
+    1.32,
+    0.48
+   ]
+  },
+  "floor_lamp": {
+   "center_floor_m": [
+    0.42,
+    1.8
+   ]
+  },
+  "desk": {
+   "center_floor_m": [
+    4.43,
+    1.04
+   ],
+   "size_m": [
+    0.74,
+    1.24
+   ]
+  },
+  "chair": {
+   "center_floor_m": [
+    3.6,
+    1.02
+   ]
+  },
+  "bookshelf": {
+   "center_floor_m": [
+    4.63,
+    2.53
+   ],
+   "size_m": [
+    0.34,
+    1.02
+   ]
+  },
+  "costume_rack": {
+   "center_floor_m": [
+    4.42,
+    3.55
+   ],
+   "size_m": [
+    0.44,
+    0.94
+   ]
+  },
+  "plant": {
+   "center_floor_m": [
+    4.36,
+    0.21
+   ]
+  },
+  "door": {
+   "wall": "left",
+   "opening_x_m": [
+    0.55,
+    1.5
+   ],
+   "height_m": 2.02,
+   "hinge_floor_m": [
+    1.485,
+    3.985
+   ]
+  },
+  "window": {
+   "wall": "left",
+   "opening_x_m": [
+    3.05,
+    4.0
+   ],
+   "sill_m": 1.25,
+   "top_m": 2.02
+  }
+ },
+ "colliders": [
+  {
+   "name": "Bed",
+   "polygon": [
+    [
+     109.79,
+     100.84
+    ],
+    [
+     131.06,
+     88.56
+    ],
+    [
+     88.71,
+     64.11
+    ],
+    [
+     67.44,
+     76.39
+    ]
+   ]
+  },
+  {
+   "name": "Trunk",
+   "polygon": [
+    [
+     118.45,
+     104.48
+    ],
+    [
+     135.79,
+     94.47
+    ],
+    [
+     127.91,
+     89.92
+    ],
+    [
+     110.58,
+     99.93
+    ]
+   ]
+  },
+  {
+   "name": "Dresser",
+   "polygon": [
+    [
+     51.48,
+     96.75
+    ],
+    [
+     72.36,
+     84.69
+    ],
+    [
+     62.52,
+     79.01
+    ],
+    [
+     41.64,
+     91.06
+    ]
+   ]
+  },
+  {
+   "name": "Armchair",
+   "polygon": [
+    [
+     67.29,
+     128.19
+    ],
+    [
+     79.94,
+     139.93
+    ],
+    [
+     99.34,
+     132.97
+    ],
+    [
+     86.69,
+     121.22
+    ]
+   ]
+  },
+  {
+   "name": "SideTable",
+   "polygon": [
+    [
+     104.67,
+     140.19
+    ],
+    [
+     114.12,
+     134.73
+    ],
+    [
+     104.67,
+     129.27
+    ],
+    [
+     95.21,
+     134.73
+    ]
+   ]
+  },
+  {
+   "name": "FloorLamp",
+   "polygon": [
+    [
+     60.94,
+     134.05
+    ],
+    [
+     68.03,
+     129.95
+    ],
+    [
+     60.94,
+     125.86
+    ],
+    [
+     53.85,
+     129.95
+    ]
+   ]
+  },
+  {
+   "name": "Desk",
+   "polygon": [
+    [
+     160.02,
+     104.59
+    ],
+    [
+     174.79,
+     96.07
+    ],
+    [
+     149.58,
+     81.51
+    ],
+    [
+     134.8,
+     90.04
+    ]
+   ]
+  },
+  {
+   "name": "Chair",
+   "polygon": [
+    [
+     139.53,
+     108.46
+    ],
+    [
+     149.38,
+     102.77
+    ],
+    [
+     138.74,
+     96.63
+    ],
+    [
+     128.89,
+     102.32
+    ]
+   ]
+  },
+  {
+   "name": "Bookshelf",
+   "polygon": [
+    [
+     136.38,
+     81.85
+    ],
+    [
+     143.27,
+     77.87
+    ],
+    [
+     122.39,
+     65.82
+    ],
+    [
+     115.5,
+     69.8
+    ]
+   ]
+  },
+  {
+   "name": "CostumeRack",
+   "polygon": [
+    [
+     110.58,
+     72.64
+    ],
+    [
+     122.39,
+     65.82
+    ],
+    [
+     103.88,
+     55.13
+    ],
+    [
+     92.06,
+     61.95
+    ]
+   ]
+  },
+  {
+   "name": "Plant",
+   "polygon": [
+    [
+     170.06,
+     107.66
+    ],
+    [
+     177.55,
+     103.34
+    ],
+    [
+     170.06,
+     99.02
+    ],
+    [
+     162.58,
+     103.34
+    ]
+   ]
+  },
+  {
+   "name": "DoorLeaf",
+   "polygon": [
+    [
+     38.95,
+     93.8
+    ],
+    [
+     54.71,
+     104.64
+    ],
+    [
+     55.99,
+     104.02
+    ],
+    [
+     40.24,
+     93.18
+    ]
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "name": "WallFrontRight",
+   "center": [
+    139.9,
+    135.7
+   ],
+   "angle_deg": -30.0007,
+   "length": 109.18,
+   "thickness": 18.0
+  },
+  {
+   "name": "WallBackRight",
+   "center": [
+    147.77,
+    70.08
+   ],
+   "angle_deg": -150.0051,
+   "length": 90.97,
+   "thickness": 18.0
+  },
+  {
+   "name": "WallBackLeft",
+   "center": [
+    52.11,
+    74.63
+   ],
+   "angle_deg": 150.0038,
+   "length": 109.17,
+   "thickness": 18.0
+  },
+  {
+   "name": "WallFrontLeft",
+   "center": [
+    44.22,
+    140.25
+   ],
+   "angle_deg": 30.0003,
+   "length": 90.98,
+   "thickness": 18.0
+  }
+ ]
+}

@@ -1,28 +1,68 @@
 extends SceneTree
 
-## J07 gate: 3D cutaway rooms are wired from docs/room_layouts/<room>.json.
-## Checks the baked plant, scene layout sync (exit door / search / spawn),
-## diamond wall colliders + convex furniture colliders (physically queried),
-## and that real floor positions are clear while furniture/walls block.
+## J07+ gate: 3D cutaway bedroom scenes are wired from docs/room_layouts/<room>.json.
+## For every cutaway room this checks the baked plates (1440x1200 day/night, cover
+## scale), CutawayVoid surround, zero sprite props, ExitDoor/SearchPoints/PlayerSpawn
+## sync, diamond wall colliders + convex furniture colliders (geometry + physics
+## clearance), and which interactable wins the prompt at key standing spots.
 
-const ROOM := "bedroom_1"
-const SCENE := "res://scenes/dorm/bedroom_1.tscn"
+const ROOMS := {
+	"bedroom_1": {
+		"scene": "res://scenes/dorm/bedroom_1.tscn",
+		"free": {
+			"desk_approach": Vector2(127.5, 102.0),
+			"door_approach": Vector2(156.5, 101.5),
+		},
+		"blocked": {
+			"bed_inside": Vector2(82.1, 93.0),
+			"desk_inside": Vector2(129.6, 78.5),
+			"outside_floor": Vector2(96.0, 30.0),
+		},
+		"nearest": [
+			["spawn", "search:bedroom_1_desk"],
+			["desk_approach", "search:bedroom_1_desk"],
+			["door_approach", "exit"],
+		],
+	},
+	"bedroom_2": {
+		"scene": "res://scenes/dorm/bedroom_2.tscn",
+		"free": {
+			"dresser_front": Vector2(68.5, 104.0),
+			"mirror_front": Vector2(77.1, 96.5),
+			"door_approach": Vector2(46.0, 114.0),
+		},
+		"blocked": {
+			"bed_inside": Vector2(99.55, 82.65),
+			"trunk_inside": Vector2(123.18, 97.21),
+			"dresser_inside": Vector2(57.0, 87.9),
+			"outside_floor": Vector2(96.0, 30.0),
+		},
+		"nearest": [
+			["spawn", "search:jordan_costume_trunk"],
+			["dresser_front", "search:jordan_dresser"],
+			["mirror_front", "search:bedroom_2_mirror"],
+			["door_approach", "exit"],
+		],
+	},
+}
 
 var _fail := 0
+var _room := ""
 
 
 func _check(ok: bool, msg: String) -> void:
 	if not ok:
 		_fail += 1
-		print("FAIL: ", msg)
+		print("FAIL [%s]: %s" % [_room, msg])
 
 
 func _initialize() -> void:
 	_run()
 
 
-func _load_layout() -> Dictionary:
-	var path := ProjectSettings.globalize_path("res://").path_join("../docs/room_layouts/%s.json" % ROOM)
+func _load_layout(room_id: String) -> Dictionary:
+	var path := ProjectSettings.globalize_path("res://").path_join(
+		"../docs/room_layouts/%s.json" % room_id)
 	var f := FileAccess.open(path, FileAccess.READ)
 	if f == null:
 		return {}
@@ -42,46 +82,54 @@ func _hits(space: PhysicsDirectSpaceState2D, pos: Vector2, radius: float = 12.0)
 
 func _run() -> void:
 	await create_timer(0.1).timeout
-	var layout := _load_layout()
-	_check(not layout.is_empty(), "missing docs/room_layouts/%s.json" % ROOM)
-	if layout.is_empty():
-		quit(1)
-		return
+	for room in ROOMS.keys():
+		await _test_room(str(room), ROOMS[room])
+	if _fail == 0:
+		print("PASS: test_room_cutaway (%d cutaway rooms: plates, layout sync, colliders and prompt selection verified)" % ROOMS.size())
+	else:
+		print("FAILED: test_room_cutaway (%d failures)" % _fail)
+	quit(_fail)
 
-	var scene: Node2D = load(SCENE).instantiate()
+
+func _test_room(room_id: String, cfg: Dictionary) -> void:
+	_room = room_id
+	var layout := _load_layout(room_id)
+	_check(not layout.is_empty(), "missing docs/room_layouts/%s.json" % room_id)
+	if layout.is_empty():
+		return
+	var scene: Node2D = load(str(cfg["scene"])).instantiate()
 	root.add_child(scene)
 	for i in 12:
 		await physics_frame
 	await process_frame
 
-	# --- backdrop: baked cutaway plate this room
+	# --- backdrop: baked cutaway plates for this room
 	var backdrop := scene.get_node_or_null("Backdrop")
 	_check(backdrop != null, "Backdrop node missing")
 	if backdrop != null:
-		_check(str(backdrop.get("plate_key")) == ROOM, "plate_key should be %s" % ROOM)
-		var entry: Dictionary = ArchivalBackdrop.ROOM_PLATES.get(ROOM, {})
-		_check(bool(entry.get("cutaway", false)), "ROOM_PLATES[%s].cutaway must be true" % ROOM)
+		_check(str(backdrop.get("plate_key")) == room_id, "plate_key should be %s" % room_id)
+		var entry: Dictionary = ArchivalBackdrop.ROOM_PLATES.get(room_id, {})
+		_check(bool(entry.get("cutaway", false)), "ROOM_PLATES[%s].cutaway must be true" % room_id)
+		_check(str(entry.get("day", "")).ends_with("rooms/%s_day.png" % room_id), "day plate path " + str(entry.get("day", "")))
+		_check(str(entry.get("night", "")).ends_with("rooms/%s_night.png" % room_id), "night plate path " + str(entry.get("night", "")))
 		var void_bg := backdrop.get_node_or_null("CutawayVoid") as ColorRect
-		_check(void_bg != null, "cutaway backdrop must fill the surround with CutawayVoid charcoal")
+		_check(void_bg != null, "CutawayVoid charcoal surround missing")
 		if void_bg != null:
-			_check(void_bg.color == Color8(26, 24, 22), "CutawayVoid colour must match the plate base #1a1816")
-			_check(void_bg.position.x <= -1000.0 and void_bg.size.x >= 4000.0, "CutawayVoid must cover the room at any zoom")
-		_check(str(entry.get("day", "")).ends_with("rooms/%s_day.png" % ROOM), "day plate path " + str(entry.get("day", "")))
-		_check(str(entry.get("night", "")).ends_with("rooms/%s_night.png" % ROOM), "night plate path " + str(entry.get("night", "")))
-		var day_tex: Texture2D = null
+			_check(void_bg.color == Color8(26, 24, 22), "CutawayVoid colour must be #1a1816")
+			_check(void_bg.position.x <= -1000.0 and void_bg.size.x >= 4000.0, "CutawayVoid must cover any zoom")
+		var plate_sprites := 0
 		for ch in backdrop.get_children():
 			if ch is Sprite2D and ch.texture != null:
+				plate_sprites += 1
 				var sz: Vector2 = ch.texture.get_size()
+				_check(sz.x >= 1440.0 and sz.y >= 1200.0, "plate %s must be final 1440x1200+ (got %s)" % [ch.name, str(sz)])
 				_check(absf(sz.x / sz.y - 1.2) < 0.01, "plate aspect must be 1.2 (got %s)" % str(sz))
-				if sz.x >= 1440.0:
-					day_tex = ch.texture
 				_check(absf(ch.scale.x - 192.0 / sz.x) < 0.0005, "plate cover scale mismatch: %s" % str(ch.scale))
-		_check(day_tex != null, "final plates should be 1440x1200")
+		_check(plate_sprites == 2, "expected day+night plate sprites, got %d" % plate_sprites)
 
-	# --- no flat legacy furniture / sprite props on a baked cutaway
+	# --- baked cutaway: no sprite props / legacy ColorRect furniture visuals
 	_check(scene.find_children("Prop_*", "Sprite2D", true, false).is_empty(), "baked cutaway must not add sprite props")
-	var legacy_visuals := scene.find_children("Visual", "ColorRect", true, false)
-	_check(legacy_visuals.is_empty(), "legacy ColorRect furniture visuals should be gone")
+	_check(scene.find_children("Visual", "ColorRect", true, false).is_empty(), "legacy ColorRect furniture visuals should be gone")
 
 	# --- exit door / search / spawn positions match the layout JSON
 	var ex: Dictionary = layout["exit"]
@@ -94,19 +142,25 @@ func _run() -> void:
 		_check(exit_door.get_prompt() == "Go to the hallway", "ExitDoor prompt: " + exit_door.get_prompt())
 
 	var spawn_pos := Vector2(layout["spawn"]["pos_logical"][0], layout["spawn"]["pos_logical"][1])
-	var spawn := scene.get_node_or_null("PlayerSpawn") as Marker2D
-	_check(spawn != null and spawn.position.distance_to(spawn_pos) < 0.1, "PlayerSpawn not at layout spawn")
+	var spawn_marker := scene.get_node_or_null("PlayerSpawn") as Marker2D
+	_check(spawn_marker != null and spawn_marker.position.distance_to(spawn_pos) < 0.1, "PlayerSpawn not at layout spawn")
 	var det := scene.get("detective") as Node2D
 	_check(det != null and det.global_position.distance_to(spawn_pos) < 1.0, "detective did not spawn at layout spawn")
 
+	var search_areas := []
+	for ch in scene.find_children("*", "Area2D", true, false):
+		if ch is SearchPoint:
+			search_areas.append(ch)
+	_check(search_areas.size() == layout["search_points"].size(),
+		"search point count %d != layout %d" % [search_areas.size(), layout["search_points"].size()])
 	for pid in layout["search_points"].keys():
 		var want: Array = layout["search_points"][pid]["pos_logical"]
 		var found := false
-		for ch in scene.find_children("*", "Area2D", true, false):
-			if ch is SearchPoint and ch.point_id == str(pid):
+		for sp in search_areas:
+			if sp.point_id == str(pid):
 				found = true
-				_check(ch.global_position.distance_to(Vector2(want[0], want[1])) < 0.2,
-					"search point %s at %s, layout says %s" % [pid, str(ch.position), str(want)])
+				_check(sp.global_position.distance_to(Vector2(want[0], want[1])) < 0.2,
+					"search point %s at %s, layout says %s" % [pid, str(sp.position), str(want)])
 		_check(found, "missing SearchPoint " + str(pid))
 
 	# --- wall colliders: four rotated rectangles along the floor diamond
@@ -125,14 +179,17 @@ func _run() -> void:
 		for ch in walls.get_children():
 			if ch is ColorRect:
 				vis += 1
-		_check(vis == 4, "expected 4 hidden ColorRect visuals on Walls (cover-fit rect), got %d" % vis)
+		_check(vis == 4, "expected 4 hidden ColorRect visuals on Walls, got %d" % vis)
 	for w in layout["walls"]:
 		var got: Dictionary = wall_shapes.get(str(w["name"]), {})
 		_check(not got.is_empty(), "wall collider missing: " + str(w["name"]))
 		if not got.is_empty():
-			_check((got["pos"] as Vector2).distance_to(Vector2(w["center"][0], w["center"][1])) < 0.05, "wall %s centre mismatch" % w["name"])
-			_check(absf(wrapf(got["rot"] - deg_to_rad(float(w["angle_deg"])), -PI, PI)) < 0.002, "wall %s angle mismatch" % w["name"])
-			_check(absf((got["size"] as Vector2).x - float(w["length"])) < 0.05, "wall %s length mismatch" % w["name"])
+			_check((got["pos"] as Vector2).distance_to(Vector2(w["center"][0], w["center"][1])) < 0.05,
+				"wall %s centre mismatch" % w["name"])
+			_check(absf(wrapf(got["rot"] - deg_to_rad(float(w["angle_deg"])), -PI, PI)) < 0.002,
+				"wall %s angle mismatch" % w["name"])
+			_check(absf((got["size"] as Vector2).x - float(w["length"])) < 0.05,
+				"wall %s length mismatch" % w["name"])
 
 	# --- furniture colliders: convex polygons matching the layout
 	var furniture := scene.get_node_or_null("Furniture")
@@ -142,7 +199,8 @@ func _run() -> void:
 		for ch in furniture.get_children():
 			if ch is StaticBody2D:
 				col_nodes[str(ch.name)] = ch
-		_check(col_nodes.size() == layout["colliders"].size(), "collider count %d != layout %d" % [col_nodes.size(), layout["colliders"].size()])
+		_check(col_nodes.size() == layout["colliders"].size(),
+			"collider count %d != layout %d" % [col_nodes.size(), layout["colliders"].size()])
 	for col in layout["colliders"]:
 		var body: StaticBody2D = col_nodes.get(str(col["name"]))
 		_check(body != null, "furniture collider missing: " + str(col["name"]))
@@ -157,48 +215,69 @@ func _run() -> void:
 				for i in pts.size():
 					var world_pt: Vector2 = body.position + pts[i]
 					var want := Vector2(float(col["polygon"][i][0]), float(col["polygon"][i][1]))
-					_check(world_pt.distance_to(want) < 0.05,
-						"%s polygon vertex %d mismatch" % [col["name"], i])
+					_check(world_pt.distance_to(want) < 0.05, "%s polygon vertex %d mismatch" % [col["name"], i])
 
-	# --- physics sanity: real floor spots clear, furniture/walls block
+	# --- physics: standing spots clear, furniture/walls block, prompt winner
 	var space := scene.get_world_2d().direct_space_state
-	_nav_checks(space, spawn_pos, layout)
+	var free_pts: Dictionary = cfg["free"]
+	for k in free_pts.keys():
+		_check(_hits(space, free_pts[k]).is_empty(),
+			"body at %s (%s) should be clear but overlaps %s" % [k, str(free_pts[k]), str(_hits(space, free_pts[k]))])
+	_check(_hits(space, spawn_pos).is_empty(),
+		"spawn %s should be clear but overlaps %s" % [str(spawn_pos), str(_hits(space, spawn_pos))])
+	var blocked_pts: Dictionary = cfg["blocked"]
+	for k in blocked_pts.keys():
+		_check(not _hits(space, blocked_pts[k]).is_empty(),
+			"body at %s (%s) should collide with a static collider" % [k, str(blocked_pts[k])])
+
+	var targets := _interaction_targets(scene, layout, exit_door)
+	for pair in cfg["nearest"]:
+		var label: String = pair[0]
+		var pos: Vector2 = spawn_pos if label == "spawn" else free_pts[label]
+		var got_key := _nearest_overlap(pos, targets)
+		_check(got_key == str(pair[1]),
+			"nearest interactable at %s (%s) should be %s, got %s" % [label, str(pos), str(pair[1]), got_key])
 
 	scene.queue_free()
 	await process_frame
-	if _fail == 0:
-		print("PASS: test_room_cutaway (%s plate 1440x1200, layout synced, colliders physically verified)" % ROOM)
-	else:
-		print("FAILED: test_room_cutaway (%d failures)" % _fail)
-	quit(_fail)
 
 
-func _nav_checks(space: PhysicsDirectSpaceState2D, spawn_pos: Vector2, layout: Dictionary) -> void:
-	# Free standing spots: spawn, a spot in front of the desk, the doorway approach.
-	var free_pts := {
-		"spawn": spawn_pos,
-		"desk_approach": Vector2(127.5, 102.0),
-		"door_approach": Vector2(156.5, 101.5),
-	}
-	for k in free_pts.keys():
-		var hits := _hits(space, free_pts[k])
-		_check(hits.is_empty(), "body at %s (%s) should be clear but overlaps %s" % [k, str(free_pts[k]), str(hits)])
+func _interaction_targets(scene: Node, layout: Dictionary, exit_door: DoorTrigger) -> Dictionary:
+	# Mirror the real Interactor: reach circle radius from the detective's
+	# ReachShape + each interactable's own Area2D collision radius.
+	var reach := 40.0
+	var det := scene.get("detective") as Node2D
+	if det != null:
+		var rs := det.get_node_or_null("Interactor/ReachShape") as CollisionShape2D
+		if rs != null and rs.shape is CircleShape2D:
+			reach = (rs.shape as CircleShape2D).radius
+	var targets := []
+	if exit_door != null:
+		var ecs := exit_door.get_node_or_null("CollisionShape2D") as CollisionShape2D
+		var er := 20.0
+		if ecs != null and ecs.shape is CircleShape2D:
+			er = (ecs.shape as CircleShape2D).radius
+		var el: Array = layout["exit"]["pos_logical"]
+		targets.append({"key": "exit", "pos": Vector2(el[0], el[1]), "radius": er})
+	for pid in layout["search_points"].keys():
+		var sp: Array = layout["search_points"][pid]["pos_logical"]
+		var sr := 16.0
+		for ch in scene.find_children("*", "Area2D", true, false):
+			if ch is SearchPoint and ch.point_id == str(pid):
+				var scs := ch.get_node_or_null("CollisionShape2D") as CollisionShape2D
+				if scs != null and scs.shape is CircleShape2D:
+					sr = (scs.shape as CircleShape2D).radius
+		targets.append({"key": "search:" + str(pid), "pos": Vector2(sp[0], sp[1]), "radius": sr})
+	return {"reach": reach, "targets": targets}
 
-	# Blocked spots: bed interior, desk interior, outside the floor diamond.
-	var blocked_pts := {
-		"bed_inside": Vector2(82.1, 93.0),
-		"desk_inside": Vector2(129.6, 78.5),
-		"outside_floor": Vector2(96.0, 30.0),
-	}
-	for k in blocked_pts.keys():
-		var hits2 := _hits(space, blocked_pts[k])
-		_check(not hits2.is_empty(), "body at %s (%s) should collide with a static collider" % [k, str(blocked_pts[k])])
 
-	# The spawn must be within interaction reach (40 + 20) of the desk search point
-	# and clear of the exit trigger, so the room opens on the desk prompt.
-	var sp: Array = layout["search_points"]["bedroom_1_desk"]["pos_logical"]
-	var ex: Array = layout["exit"]["pos_logical"]
-	var d_search := spawn_pos.distance_to(Vector2(sp[0], sp[1]))
-	var d_exit := spawn_pos.distance_to(Vector2(ex[0], ex[1]))
-	_check(d_search < 60.0, "spawn should be within reach of the desk search point (dist %.1f)" % d_search)
-	_check(d_search < d_exit, "desk search should be nearer than the exit at spawn (%.1f vs %.1f)" % [d_search, d_exit])
+func _nearest_overlap(pos: Vector2, info: Dictionary) -> String:
+	var reach: float = info["reach"]
+	var best := ""
+	var best_d := INF
+	for t in info["targets"]:
+		var d: float = pos.distance_to(t["pos"])
+		if d < reach + float(t["radius"]) and d < best_d:
+			best_d = d
+			best = str(t["key"])
+	return best

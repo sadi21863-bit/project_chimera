@@ -27,8 +27,11 @@ No flat top-down 90° views, no front-view sprites in rooms.
 
 ### 1a. Cutaway room plate recipe (J07+, implemented)
 - **Standard room:** 4.8 × 4.0 m floor, two full back walls cut to **2.12 m** with a wood
-  cut-cap (the left wall carries the window, the right wall carries the real door), open
-  front edges, and a 0.20 m plinth. Two-tone sky window, open door leaf swung into the room.
+  cut-cap, open front edges, and a 0.20 m plinth. Between them the walls carry the two-tone
+  sky window (crimson/teal curtains on a brass rod) and one real door (0.95 × 2.02 m opening,
+  frame/lintel/threshold, wood leaf swung into the room, brass room plaque); either back wall
+  may take the door (J07 Alex: right wall; J08 Jordan: left wall, hinged far jamb, 85° open).
+  Every room varies floor direction, furniture silhouettes and palette per the color bible.
   The whole diorama floats on charcoal `#1a1816` → soft vignette (the plate border and the
   in-engine `CutawayVoid` surround are both `#1a1816`, so no plate rectangle is ever visible).
 - **Camera:** orthographic **az 45° / el 35.264°** (true isometric), plate design space
