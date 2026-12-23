@@ -204,6 +204,11 @@ CHARACTERS = {
 # --------------------------------------------------------------------------- materials
 _MATS: dict = {}
 
+# Optional mesh-detail multiplier for close-up renderers (dialogue_stage_factory.py).
+# Default 1.0 keeps sprite-factory geometry identical; e.g. 1.75 rounds the
+# spheres / cylinders / tori used in 512x768 full-body and 384x384 bust renders.
+QUALITY = {"seg": 1.0, "face_detail": False}
+
 
 def _hex_lin(hexstr: str):
     h = hexstr.lstrip("#")
@@ -269,6 +274,10 @@ def box(parent, name, cx, cy, cz, sx, sy, sz, color, bevel=0.015, rot=None, roug
 
 def sphere(parent, name, cx, cy, cz, r, color, scale=(1.0, 1.0, 1.0), rot=None, rough=0.66,
            metallic=0.0, emit=0.0, segs=16, rings=8):
+    q = QUALITY.get("seg", 1.0)
+    if q != 1.0:
+        segs = max(8, int(round(segs * q)))
+        rings = max(6, int(round(rings * q)))
     bpy.ops.mesh.primitive_uv_sphere_add(segments=segs, ring_count=rings, radius=r, location=(0.0, 0.0, 0.0))
     o = bpy.context.object
     o.name = name
@@ -286,6 +295,9 @@ def sphere(parent, name, cx, cy, cz, r, color, scale=(1.0, 1.0, 1.0), rot=None, 
 def cyl(parent, name, cx, cy, cz, r, h, color, r2=None, rot=None, sx=1.0, sy=1.0, verts=14,
         rough=ROUGH_CLOTH, metallic=0.0, emit=0.0):
     """Cylinder / frustum centred on its own origin (r = bottom radius, r2 = top radius)."""
+    q = QUALITY.get("seg", 1.0)
+    if q != 1.0:
+        verts = max(8, int(round(verts * q)))
     if r2 is None:
         bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=r, depth=h, location=(0.0, 0.0, 0.0))
     else:
@@ -307,6 +319,10 @@ def cyl(parent, name, cx, cy, cz, r, h, color, r2=None, rot=None, sx=1.0, sy=1.0
 
 def torus(parent, name, cx, cy, cz, major_r, minor_r, color, scale=(1.0, 1.0, 1.0), rot=None,
           rough=0.82, metallic=0.0, emit=0.0, major_seg=16, minor_seg=8):
+    q = QUALITY.get("seg", 1.0)
+    if q != 1.0:
+        major_seg = max(8, int(round(major_seg * q)))
+        minor_seg = max(6, int(round(minor_seg * q)))
     bpy.ops.mesh.primitive_torus_add(major_radius=major_r, minor_radius=minor_r,
                                      major_segments=major_seg, minor_segments=minor_seg,
                                      location=(0.0, 0.0, 0.0))
@@ -553,8 +569,18 @@ def build_head(torso, spec, b):
         sphere(head, "ear_%d" % s, s * 0.096, 0.004, 0.103, 0.024, skin, scale=(0.5, 0.85, 1.05), rough=ROUGH_SKIN, segs=10, rings=6)
     # eyes / brows / nose / mouth
     eye = "#221c19"
+    face_detail = bool(QUALITY.get("face_detail", False))
     for s in (-1, 1):
-        sphere(head, "eye_%d" % s, s * 0.036, -0.0995, 0.118, 0.0125, eye, scale=(1.0, 0.55, 1.15), rough=0.35, segs=12, rings=6)
+        if face_detail:
+            # close-up dialogue detail: warm sclera + dark iris + tiny catch-light
+            sphere(head, "eye_white_%d" % s, s * 0.036, -0.1005, 0.118, 0.0170, "#f0e9dd",
+                   scale=(1.02, 0.50, 0.95), rough=0.35, segs=16, rings=8)
+            sphere(head, "eye_%d" % s, s * 0.0350, -0.1060, 0.1185, 0.0108, eye,
+                   scale=(1.0, 0.50, 1.12), rough=0.30, segs=14, rings=7)
+            sphere(head, "eye_glint_%d" % s, s * 0.0350 - 0.0035, -0.1115, 0.1225, 0.0028, "#ffffff",
+                   rough=0.2, segs=8, rings=5, emit=0.25)
+        else:
+            sphere(head, "eye_%d" % s, s * 0.036, -0.0995, 0.118, 0.0125, eye, scale=(1.0, 0.55, 1.15), rough=0.35, segs=12, rings=6)
         box(head, "brow_%d" % s, s * 0.038, -0.101, 0.147, 0.036, 0.016, 0.0085, hair, bevel=0.003,
             rot=(0, s * 0.08, 0), rough=ROUGH_HAIR)
     sphere(head, "nose", 0, -0.107, 0.096, 0.0155, skin, scale=(0.82, 1.0, 1.15), rough=ROUGH_SKIN, segs=12, rings=6)

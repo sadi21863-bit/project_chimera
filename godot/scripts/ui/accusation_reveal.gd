@@ -31,8 +31,9 @@ func open(suspect_id: String, result: Dictionary) -> void:
 	var strength := int(result.get("strength", 0))
 	var threshold := int(result.get("threshold", 0))
 	_evidence.text = "CASE FILE  •  EVIDENCE %02d / %02d" % [strength, threshold]
-	var portrait_path := "res://assets/ui/portraits/%s.svg" % suspect_id
-	var tex := load(portrait_path)
+	var tex := SuspectPortraitFactory.bust_texture(suspect_id, "talking")
+	if tex == null:
+		tex = SuspectPortraitFactory.bust_texture(suspect_id, "neutral")
 	if tex is Texture2D:
 		_portrait.texture = tex
 	_confirm.disabled = not bool(result.get("accepted", false))

@@ -239,6 +239,9 @@ func _test_room(room_id: String, cfg: Dictionary) -> void:
 	for ch in scene.find_children("*", "Area2D", true, false):
 		if ch is SearchPoint:
 			search_areas.append(ch)
+	for sp in search_areas:
+		_check(sp.get_node_or_null("SearchGlint") != null,
+			"search point %s should carry a SearchGlint sparkle marker" % sp.point_id)
 	_check(search_areas.size() == layout["search_points"].size(),
 		"search point count %d != layout %d" % [search_areas.size(), layout["search_points"].size()])
 	for pid in layout["search_points"].keys():

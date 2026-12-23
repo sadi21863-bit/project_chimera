@@ -90,8 +90,16 @@ true-iso 3D sprites (idle/walk/talk, 4 cardinals banked; 8-direction source
 available), packed by `tools/character_frames_to_godot.py` into
 `godot/resources/sprite_frames/*.tres` and now used in-game by the detective
 and all NPCs (scale/feet anchor updated in `main.gd`, `detective.tscn`,
-`npc.tscn`, `room_npc_presence.gd`). Talk frames are banked for a later
-dialogue-gesture hookup.
+`npc.tscn`, `room_npc_presence.gd`). **J20 dialogue stage landed:**
+`tools/blender/dialogue_stage_factory.py` renders 512×768 full-body stage PNGs
+(neutral + talking) and 384×384 busts for all 8 cast into
+`godot/assets/2d/portraits/`; `dialogue_panel` is now an NLT-style stage
+(dimmed live room, full-body render on the left, name/role header, typewriter
+line, Continue), `SuspectPortraitFactory`, `PortraitGenerator` and
+`accusation_reveal` prefer the rendered busts (SVG fallback kept). Searchable
+hotspots in baked cutaway rooms show a pulsing `SearchGlint` sparkle
+(`scripts/world/search_glint.gd`). Talk frames/pose remain banked for in-world
+gesture hookup.
 
 1. **J21 character_factory (P0)** — procedural Blender cast: 8 characters (detective +
    6 residents + dean) in the palette accent outfits, true-iso camera, 8 directions,

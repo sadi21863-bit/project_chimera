@@ -12,7 +12,15 @@ static var _portrait_cache: Dictionary = {}
 static func get_portrait(npc_id: String) -> Texture2D:
 	if _portrait_cache.has(npc_id):
 		return _portrait_cache[npc_id]
-	
+
+	# J20: prefer the rendered dialogue bust (384x384) from character_factory.
+	var bust_path := "res://assets/2d/portraits/%s_bust_neutral.png" % npc_id
+	if ResourceLoader.exists(bust_path):
+		var bust := load(bust_path) as Texture2D
+		if bust != null:
+			_portrait_cache[npc_id] = bust
+			return bust
+
 	var sprite_path := "res://assets/characters/%s/sheet.png" % npc_id
 	if not ResourceLoader.exists(sprite_path):
 		return _generate_placeholder(npc_id)
