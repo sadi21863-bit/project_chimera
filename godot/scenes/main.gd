@@ -32,10 +32,12 @@ const ZOOM_MIN := 0.5
 const ZOOM_MAX := 6.0
 const ZOOM_FIT_PADDING := 0.85
 ## Target on-screen character height from the research notes ("characters display
-## around 96 px high"). The detective sprite is baked 32 px and scaled per location
-## against the fitted zoom so every room reads at this apparent size.
+## around 96 px high"). Cast sprites are Blender-rendered 96 px true-iso cells
+## (J21 character_factory) with the feet ~40 px below cell centre, scaled per
+## location against the fitted zoom so every room reads at this apparent size.
 const CHARACTER_APPARENT_PX := 96.0
-const CHARACTER_SOURCE_PX := 32.0
+const CHARACTER_SOURCE_PX := 96.0
+const CHARACTER_FEET_OFFSET_PX := 40.0
 const OUTDOOR_WORLD_SCENE := preload("res://scenes/locations/outdoor_world.tscn")
 const FreeTextRouter = preload("res://scripts/interrogation/free_text_router.gd")
 const OUTDOOR_ENTRY_POSITIONS := {
@@ -224,9 +226,9 @@ func _scale_detective_to_view(loc: Node2D, zoom: float) -> void:
 		apparent = 64.0
 	var s := apparent / (CHARACTER_SOURCE_PX * maxf(zoom, 0.01))
 	sprite.scale = Vector2(s, s)
-	# Centered sprite: keep the frame's bottom edge (the feet) on the body origin
-	# whatever the scale.
-	sprite.position = Vector2(0.0, -0.5 * CHARACTER_SOURCE_PX * s)
+	# Centered sprite: keep the frame's feet (40 px below cell centre) on the body
+	# origin whatever the scale.
+	sprite.position = Vector2(0.0, -CHARACTER_FEET_OFFSET_PX * s)
 
 
 func _location_floor_rect(loc: Node2D) -> Rect2:

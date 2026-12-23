@@ -20,6 +20,7 @@ const CATCH_MODEL := preload("res://scripts/access/catch_model.gd")
 const DETECTIVE_SCENE := preload("res://scenes/player/detective.tscn")
 const PROP_VISUALS := preload("res://scripts/ui/prop_visuals.gd")
 const PRESENCE := preload("res://scripts/world/room_npc_presence.gd")
+const WATCHER := preload("res://scripts/world/room_scene_watcher.gd")
 const SPOT_OFFSETS := [Vector2(300, 220), Vector2(220, 300), Vector2(380, 300), Vector2(300, 350)]
 
 @export var room_id := ""
@@ -41,6 +42,7 @@ func _ready() -> void:
 	else:
 		PROP_VISUALS.decorate_bedroom(self, room_id)
 	_attach_room_presence()
+	_attach_watcher()
 
 
 ## NLT-style single-room presence: show whoever's schedule currently puts them
@@ -63,6 +65,15 @@ func _attach_room_presence() -> void:
 	var p = PRESENCE.new()
 	p.setup(self, [room_id], spots)
 	add_child(p)
+
+
+## Single-room suspicion/eavesdrop watcher. Attached even when presence is skipped
+## (landing / daniel_room): npcs stays empty there, so it never triggers.
+func _attach_watcher() -> void:
+	var watcher: Node = WATCHER.new()
+	watcher.name = "RoomSceneWatcher"
+	watcher.setup(self)
+	add_child(watcher)
 
 
 func _spawn_detective() -> void:

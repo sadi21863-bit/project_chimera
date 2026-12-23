@@ -21,7 +21,7 @@
 | Rooms / props / characters / map dioramas | Orthographic | 45° (front-right) | 35.264° | Blender `prop_factory.py` convention; `screen_x=(x+y)/√2`, `screen_y=(x−y)/√6−2z/√6`, depth `(x−y+z)/√3` |
 | Building overview (Crestwood Hall, campus) | Orthographic | 45° | 50° | Wider plan view; same axes, floors readable behind low cutaway walls |
 | Room plates | Render at the room's own wall-rect aspect ratio | — | — | `ArchivalBackdrop` cover-fits 1:1; no pillarbox |
-| Character sprites | Same orthographic camera as rooms | 45° | 35.264° | 8 directions, 96 px apparent height in-game |
+| Character sprites | Same orthographic camera as rooms | 45° | 35.264° | J21 `character_factory.py`: 96×96 true-iso rendered cells, 4 cardinal directions banked (8-direction source supported), idle/walk/talk animations, 96 px apparent height in-game |
 
 No flat top-down 90° views, no front-view sprites in rooms.
 

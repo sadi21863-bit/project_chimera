@@ -178,9 +178,9 @@ func _style_sprite(npc: Node) -> void:
 		var cam := (det as Node).get_node_or_null("Camera2D") as Camera2D
 		if cam != null:
 			z = maxf(cam.zoom.x, 0.01)
-	var s := 96.0 / (32.0 * z)
+	var s := 1.0 / z
 	spr.scale = Vector2(s, s)
-	spr.position = Vector2(0.0, -16.0 * s)
+	spr.position = Vector2(0.0, -40.0 * s)
 
 
 func _process(_delta: float) -> void:

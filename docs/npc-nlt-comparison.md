@@ -83,10 +83,15 @@ is measured from the current repo code/assets. No NLT assets are used.
 undiscovered states, resident dots from the active location and an off-plan
 sidebar for campus/town/future ids; `test_travel_map_v2` 188 checks), the J06b
 Corridor + J06c Upper Landing walkable room graph (all rooms reachable via
-doors one room at a time), and the J21 character-factory prototype
-(`tools/blender/character_factory.py` + `tools/character_frames_to_godot.py`,
-draft detective sheet with 8 directions × idle/walk/talk; Godot `SpriteFrames`
-swap and scale/talk hookup still pending).
+doors one room at a time), per-room suspicion/eavesdrop watchers, and the J21
+character factory: `tools/blender/character_factory.py` renders all 8 cast
+members (detective + Alex/Jordan/Sam/Riley/Morgan/Casey/dean) as 96×96
+true-iso 3D sprites (idle/walk/talk, 4 cardinals banked; 8-direction source
+available), packed by `tools/character_frames_to_godot.py` into
+`godot/resources/sprite_frames/*.tres` and now used in-game by the detective
+and all NPCs (scale/feet anchor updated in `main.gd`, `detective.tscn`,
+`npc.tscn`, `room_npc_presence.gd`). Talk frames are banked for a later
+dialogue-gesture hookup.
 
 1. **J21 character_factory (P0)** — procedural Blender cast: 8 characters (detective +
    6 residents + dean) in the palette accent outfits, true-iso camera, 8 directions,

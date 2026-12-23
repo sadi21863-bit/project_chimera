@@ -10,6 +10,7 @@ extends Node2D
 
 const DETECTIVE_SCENE := preload("res://scenes/player/detective.tscn")
 const PRESENCE := preload("res://scripts/world/room_npc_presence.gd")
+const WATCHER := preload("res://scripts/world/room_scene_watcher.gd")
 
 @export var room_id := "lobby"
 @export var display_name := "Crestwood Hall Lobby"
@@ -23,6 +24,7 @@ var _presence: Node = null
 func _ready() -> void:
 	_spawn_detective()
 	_attach_presence()
+	_attach_watcher()
 
 
 func _spawn_detective() -> void:
@@ -45,3 +47,10 @@ func _attach_presence() -> void:
 		Vector2(144.2, 105.7),  # by the noticeboard / bench
 	])
 	add_child(_presence)
+
+
+func _attach_watcher() -> void:
+	var watcher: Node = WATCHER.new()
+	watcher.name = "RoomSceneWatcher"
+	watcher.setup(self)
+	add_child(watcher)
