@@ -1,0 +1,450 @@
+{
+  "version": 1,
+  "updated": "2026-12-23",
+  "title": "Project Chimera — World Map Master Plan",
+  "summary": "Inside-out master plan: Crestwood Hall room cutaways -> building floor graph -> campus district -> courtyard -> Old Town street. One continuous outdoor canvas with real walkable gates; every interior front door maps to exactly one exterior doorstep. The travel-map dashboard stays an optional shortcut.",
+  "diagram": {
+    "file": "docs/world-map-plan.png",
+    "width": 2200,
+    "height": 1340
+  },
+  "world": {
+    "canvas_px": [3800, 900],
+    "current_canvas_px": [2600, 900],
+    "viewport_px": [1280, 720],
+    "camera_zoom": 1.0,
+    "character_px": 96,
+    "coordinate_note": "Outdoor world pixels, origin top-left, y down. District rects are [x0, y0, x1, y1]; building footprints are [x, y, w, h]; doors/paths are [x, y]. Built canvas is 2600x900 (campus + courtyard). The target master canvas extends it east to 3800x900 with the Old Town street strip (x 2600..3800).",
+    "districts": {
+      "campus": {
+        "name": "Crestwood Campus",
+        "rect": [0, 0, 1400, 900],
+        "spawn": [700, 750],
+        "status": "built",
+        "scene": "res://scenes/locations/campus.tscn",
+        "ground_asset": "res://assets/2d/outdoor/campus_ground.png",
+        "job": "J18"
+      },
+      "courtyard": {
+        "name": "Walled Courtyard",
+        "rect": [1400, 0, 2600, 900],
+        "world_offset": [1400, 0],
+        "local_size": [1200, 900],
+        "spawn": [1800, 360],
+        "status": "built",
+        "scene": "res://scenes/locations/courtyard.tscn",
+        "ground_asset": "res://assets/2d/outdoor/courtyard_ground.png",
+        "job": "J18"
+      },
+      "town": {
+        "name": "Old Town — Wharf Street",
+        "rect": [2600, 0, 3800, 900],
+        "world_offset": [2600, 0],
+        "local_size": [1200, 900],
+        "spawn": [2680, 500],
+        "status": "planned",
+        "scene": "res://scenes/locations/town.tscn",
+        "ground_asset": "res://assets/2d/outdoor/town_ground.png",
+        "job": "J34"
+      }
+    },
+    "seam_gates": [
+      {
+        "id": "campus_to_courtyard",
+        "between": ["campus", "courtyard"],
+        "x": 1400,
+        "opening_y": [368, 532],
+        "status": "built",
+        "note": "Open lawn/hedge gap between campus east hedge and courtyard west hedge; navigation bridge spans x 1280..1520, y 260..640."
+      },
+      {
+        "id": "courtyard_to_town",
+        "between": ["courtyard", "town"],
+        "x": 2600,
+        "opening_y": [430, 590],
+        "status": "planned",
+        "note": "Iron gate in the courtyard east wall (local x 1200, y 430..590) opening onto the Wharf Street cobbles (world y 400..600)."
+      }
+    ],
+    "plan_paths": {
+      "campus": [
+        {"id": "spawn_to_dorm", "points": [[700, 750], [700, 620], [962, 620], [962, 590]]},
+        {"id": "spawn_to_fountain", "points": [[700, 750], [700, 620], [700, 520]]},
+        {"id": "quad_to_university", "points": [[700, 520], [520, 430], [437, 300], [437, 200]]},
+        {"id": "quad_to_police", "points": [[520, 430], [437, 450], [437, 590]]},
+        {"id": "quad_to_library", "points": [[520, 430], [342, 366], [168, 366]]},
+        {"id": "library_bench_spur", "points": [[342, 366], [342, 320]]},
+        {"id": "quad_to_annex", "points": [[700, 520], [800, 440], [770, 290], [701, 240]]},
+        {"id": "dorm_to_east_gate", "points": [[962, 620], [1220, 620], [1340, 450], [1400, 450]]}
+      ],
+      "courtyard": [
+        {"id": "west_gate_to_spawn", "points": [[1400, 450], [1650, 430], [1800, 360]]},
+        {"id": "bench_spur", "points": [[1800, 360], [1746, 288]]},
+        {"id": "garden_walk_to_east_gate", "points": [[1800, 360], [1900, 430], [2060, 450], [2300, 480], [2600, 510]]}
+      ],
+      "town": [
+        {"id": "entry_to_wharf_street", "points": [[2600, 510], [2640, 500], [2855, 450], [3250, 450], [3590, 450], [3720, 500]]},
+        {"id": "promenade_east", "points": [[2660, 620], [3100, 660], [3660, 630]]}
+      ]
+    },
+    "street_rects": {
+      "town": [[2620, 400, 1160, 200]]
+    },
+    "gate_positions": [
+      {"id": "campus_east_gate", "pos": [1400, 450], "district": "campus"},
+      {"id": "courtyard_west_gate", "pos": [1400, 450], "district": "courtyard"},
+      {"id": "courtyard_east_gate", "pos": [2600, 510], "district": "courtyard"},
+      {"id": "town_west_gate", "pos": [2600, 510], "district": "town"}
+    ]
+  },
+  "buildings": [
+    {
+      "id": "lobby",
+      "name": "Crestwood Hall",
+      "sign": "CRESTWOOD HALL",
+      "district": "campus",
+      "footprint": [800, 444, 324, 134],
+      "door": [962, 590],
+      "door_side": "south",
+      "portal_node": "DoorToDorm",
+      "dest_id": "lobby",
+      "aliases": ["dorm"],
+      "return_area": "campus",
+      "return_pos": [962, 590],
+      "exterior_status": "built",
+      "interior_kind": "room_graph",
+      "interior_status": "in_progress",
+      "interior_entry": "lobby",
+      "search_points": ["dorm_entrance"],
+      "job": "J06–J16",
+      "note": "Single-room ground-floor entry. Lobby front double doors open onto campus; ROOMS door leads to the Corridor."
+    },
+    {
+      "id": "university",
+      "name": "Crestwood University",
+      "sign": "UNIVERSITY",
+      "district": "campus",
+      "footprint": [270, 66, 334, 130],
+      "door": [437, 200],
+      "door_side": "south",
+      "portal_node": "DoorToUniversity",
+      "dest_id": "university",
+      "aliases": [],
+      "return_area": "campus",
+      "return_pos": [437, 200],
+      "exterior_status": "built",
+      "interior_kind": "single_room",
+      "interior_status": "legacy",
+      "interior_entry": "university",
+      "search_points": ["university_noticeboard", "university_filing_cabinet"],
+      "job": "J22",
+      "planned_theme": "Department office + noticeboard wall; records filing cabinet; tall gothic windows, dark oak panels."
+    },
+    {
+      "id": "library",
+      "name": "University Library",
+      "sign": "LIBRARY",
+      "district": "campus",
+      "footprint": [40, 224, 256, 142],
+      "door": [168, 366],
+      "door_side": "south",
+      "portal_node": "DoorToLibrary",
+      "dest_id": "library",
+      "aliases": [],
+      "return_area": "campus",
+      "return_pos": [168, 366],
+      "exterior_status": "reserved",
+      "interior_kind": "single_room",
+      "interior_status": "legacy",
+      "interior_entry": "library",
+      "search_points": ["library_research"],
+      "job": "J23",
+      "planned_theme": "Reading room + research terminal between tall bookcases, brass reading lamps, card catalogue; bench outside (campus_bench)."
+    },
+    {
+      "id": "server_room",
+      "name": "Computing Annex",
+      "sign": "SERVER ROOM",
+      "district": "campus",
+      "footprint": [626, 118, 150, 122],
+      "door": [701, 240],
+      "door_side": "south",
+      "portal_node": "DoorToServerRoom",
+      "dest_id": "server_room",
+      "aliases": [],
+      "return_area": "campus",
+      "return_pos": [701, 240],
+      "exterior_status": "reserved",
+      "interior_kind": "single_room",
+      "interior_status": "legacy",
+      "interior_entry": "server_room",
+      "search_points": ["server_workstation"],
+      "job": "J27",
+      "planned_theme": "Basement-style rack room: CCTV monitor bank, Sam's workstation, blinking drives, cool teal/cyan light."
+    },
+    {
+      "id": "police_station",
+      "name": "Police Station",
+      "sign": "POLICE STATION",
+      "district": "campus",
+      "footprint": [286, 450, 302, 128],
+      "door": [437, 590],
+      "door_side": "south",
+      "portal_node": "DoorToPoliceStation",
+      "dest_id": "police_station",
+      "aliases": [],
+      "return_area": "campus",
+      "return_pos": [437, 590],
+      "exterior_status": "built",
+      "interior_kind": "single_room",
+      "interior_status": "legacy",
+      "interior_entry": "police_station",
+      "search_points": ["case_board", "evidence_log", "detective_memo"],
+      "job": "J24",
+      "planned_theme": "Detective bullpen: case board, evidence log front desk, corkboard memo wall, filing shelves, blinds."
+    },
+    {
+      "id": "hospital",
+      "name": "St. Mercy Hospital",
+      "sign": "ST. MERCY HOSPITAL",
+      "district": "town",
+      "footprint": [2660, 220, 390, 180],
+      "door": [2855, 400],
+      "door_side": "south",
+      "portal_node": "DoorToHospital",
+      "dest_id": "hospital",
+      "aliases": [],
+      "return_area": "town",
+      "return_pos": [2855, 400],
+      "exterior_status": "planned",
+      "interior_kind": "single_room",
+      "interior_status": "legacy",
+      "interior_entry": "hospital",
+      "search_points": ["hospital_lockers"],
+      "job": "J25",
+      "planned_theme": "Night-shift corridor: Riley's staff locker, hospital bed/curtain, medicine cabinet, IV stand, pale clinical teal."
+    },
+    {
+      "id": "bar",
+      "name": "The Rusty Anchor",
+      "sign": "THE RUSTY ANCHOR",
+      "district": "town",
+      "footprint": [3090, 250, 320, 150],
+      "door": [3250, 400],
+      "door_side": "south",
+      "portal_node": "DoorToBar",
+      "dest_id": "bar",
+      "aliases": [],
+      "return_area": "town",
+      "return_pos": [3250, 400],
+      "exterior_status": "planned",
+      "interior_kind": "single_room",
+      "interior_status": "legacy",
+      "interior_entry": "bar",
+      "search_points": ["bar_booth"],
+      "job": "J26",
+      "planned_theme": "Harbour pub: bar counter with brass rail, corner booth with the cocktail napkin, chalkboard, warm amber lamps."
+    },
+    {
+      "id": "detective_room",
+      "name": "Ivy Court Apartments — Your Room",
+      "sign": "IVY COURT",
+      "district": "town",
+      "footprint": [3460, 230, 260, 170],
+      "door": [3590, 400],
+      "door_side": "south",
+      "portal_node": "DoorToYourRoom",
+      "dest_id": "detective_room",
+      "aliases": [],
+      "return_area": "town",
+      "return_pos": [3590, 400],
+      "exterior_status": "planned",
+      "interior_kind": "single_room",
+      "interior_status": "legacy",
+      "interior_entry": "detective_room",
+      "search_points": ["desk_case_notes", "closet_case_file"],
+      "job": "J28",
+      "planned_theme": "Small upstairs flat: desk with case notes, open closet with the case file, rain-streaked window, single bed."
+    }
+  ],
+  "exterior_search_points": [
+    {
+      "id": "campus_fountain",
+      "district": "campus",
+      "pos": [700, 430],
+      "prop": "Props/Prop_Fountain",
+      "glint": true,
+      "status": "built"
+    },
+    {
+      "id": "campus_bench",
+      "district": "campus",
+      "pos": [342, 320],
+      "prop": "Props/Prop_Bench",
+      "glint": true,
+      "status": "built"
+    },
+    {
+      "id": "courtyard_bench",
+      "district": "courtyard",
+      "pos": [1746, 288],
+      "local_pos": [346, 288],
+      "prop": "Props/Prop_Bench",
+      "glint": true,
+      "status": "built"
+    }
+  ],
+  "crestwood_hall": {
+    "entry": "lobby",
+    "building_id": "lobby",
+    "front_door": {
+      "district": "campus",
+      "pos": [962, 590],
+      "dest_id": "lobby"
+    },
+    "plan_plate": "res://assets/2d/ui/crestwood_floor_plan.png",
+    "floor_plan_metres": [32.0, 18.0],
+    "floors": [
+      {
+        "id": "ground",
+        "name": "Ground floor",
+        "rooms": ["lobby", "hallway", "common_room", "kitchen", "bathroom", "bedroom_1"]
+      },
+      {
+        "id": "upper",
+        "name": "Upper floor",
+        "rooms": ["landing", "bedroom_2", "bedroom_3", "bedroom_4", "bedroom_5", "bedroom_6", "daniel_room"]
+      }
+    ],
+    "rooms": {
+      "lobby": {
+        "name": "Lobby",
+        "floor": "ground",
+        "metres": [4.8, 4.0],
+        "cutaway_status": "cutaway",
+        "layout": "../docs/room_layouts/lobby.json",
+        "exit_to": ["campus"],
+        "doors": [["hallway", "DoorToCorridor"]],
+        "job": "J06"
+      },
+      "hallway": {
+        "name": "Corridor",
+        "floor": "ground",
+        "metres": [10.6, 4.0],
+        "cutaway_status": "cutaway",
+        "layout": "../docs/room_layouts/hallway.json",
+        "exit_to": ["lobby"],
+        "doors": [["common_room", "DoorToCommon"], ["kitchen", "DoorToKitchen"], ["bathroom", "DoorToBathroom"], ["bedroom_1", "DoorToBedroom1"], ["landing", "DoorToLanding"]],
+        "job": "J06b"
+      },
+      "common_room": {
+        "name": "Common Room",
+        "floor": "ground",
+        "cutaway_status": "legacy",
+        "exit_to": ["hallway"],
+        "doors": [],
+        "job": "J16"
+      },
+      "kitchen": {
+        "name": "Kitchen",
+        "floor": "ground",
+        "cutaway_status": "legacy",
+        "exit_to": ["hallway"],
+        "doors": [],
+        "job": "J15"
+      },
+      "bathroom": {
+        "name": "Bathroom",
+        "floor": "ground",
+        "cutaway_status": "legacy",
+        "exit_to": ["hallway"],
+        "doors": [],
+        "job": "J14"
+      },
+      "bedroom_1": {
+        "name": "Alex's Room",
+        "floor": "ground",
+        "metres": [4.8, 4.0],
+        "cutaway_status": "cutaway",
+        "layout": "../docs/room_layouts/bedroom_1.json",
+        "exit_to": ["hallway"],
+        "doors": [],
+        "job": "J07"
+      },
+      "landing": {
+        "name": "Upper Landing",
+        "floor": "upper",
+        "metres": [12.8, 4.2],
+        "cutaway_status": "cutaway",
+        "layout": "../docs/room_layouts/landing.json",
+        "exit_to": ["hallway"],
+        "doors": [["bedroom_2", "DoorToBedroom2"], ["bedroom_3", "DoorToBedroom3"], ["bedroom_4", "DoorToBedroom4"], ["bedroom_5", "DoorToBedroom5"], ["bedroom_6", "DoorToBedroom6"], ["daniel_room", "DoorToDaniel"]],
+        "job": "J06c"
+      },
+      "bedroom_2": {
+        "name": "Jordan's Room",
+        "floor": "upper",
+        "metres": [4.8, 4.0],
+        "cutaway_status": "cutaway",
+        "layout": "../docs/room_layouts/bedroom_2.json",
+        "exit_to": ["landing"],
+        "doors": [],
+        "job": "J08"
+      },
+      "bedroom_3": {
+        "name": "Sam's Room",
+        "floor": "upper",
+        "metres": [4.8, 4.0],
+        "cutaway_status": "cutaway",
+        "layout": "../docs/room_layouts/bedroom_3.json",
+        "exit_to": ["landing"],
+        "doors": [],
+        "job": "J09"
+      },
+      "bedroom_4": {
+        "name": "Riley's Room",
+        "floor": "upper",
+        "metres": [4.8, 4.0],
+        "cutaway_status": "legacy",
+        "exit_to": ["landing"],
+        "doors": [],
+        "job": "J10"
+      },
+      "bedroom_5": {
+        "name": "Morgan's Room",
+        "floor": "upper",
+        "metres": [4.8, 4.0],
+        "cutaway_status": "legacy",
+        "exit_to": ["landing"],
+        "doors": [],
+        "job": "J11"
+      },
+      "bedroom_6": {
+        "name": "Casey's Room",
+        "floor": "upper",
+        "metres": [4.8, 4.0],
+        "cutaway_status": "legacy",
+        "exit_to": ["landing"],
+        "doors": [],
+        "job": "J12"
+      },
+      "daniel_room": {
+        "name": "Daniel's Room",
+        "floor": "upper",
+        "metres": [4.8, 4.0],
+        "cutaway_status": "legacy",
+        "exit_to": ["landing"],
+        "doors": [],
+        "job": "J13"
+      }
+    }
+  },
+  "phasing": [
+    {"id": "J18", "title": "Campus + courtyard illustrated plates", "status": "in_progress", "scope": "Unified 1400x900 campus plate (University, Police Station, Crestwood Hall, quad, fountain, bench) + 1200x900 walled courtyard plate; gates, portals, search props + glints, labels clear of HUD."},
+    {"id": "J33", "title": "Campus infill exteriors (Library + Computing Annex)", "status": "planned", "scope": "Paint library plot [40,224,256,142] and annex plot [626,118,150,122] into the campus plate, add DoorToLibrary/DoorToServerRoom portals, street furniture, collision solids, navmesh holes, return anchors; update outdoor_polish + tests."},
+    {"id": "J19+", "title": "Map dashboard districts", "status": "planned", "scope": "Extend travel map with a Grounds/Campus inset produced from this plan JSON (crestwood floor plan stays primary tab); click-travel to every location."},
+    {"id": "J22–J28", "title": "Remaining interior cutaways", "status": "planned", "scope": "University (J22), Library (J23), Police Station (J24), Hospital (J25), Rusty Anchor (J26), Server Room (J27), Your Room (J28): each a 3D cutaway plate + layout JSON + scene with real ExitDoor to its district doorstep."},
+    {"id": "J34", "title": "Old Town — Wharf Street district", "status": "planned", "scope": "Extend outdoor world to 3800x900 with a 1200x900 town strip: cobbled street (walkable y 400..600), south promenade, St. Mercy Hospital, The Rusty Anchor, Ivy Court Apartments; DoorToHospital/DoorToBar/DoorToYourRoom portals; courtyard east gate; add 'town' to outdoor ids + return anchors + night lighting."},
+    {"id": "J10–J16", "title": "Remaining Crestwood Hall cutaways", "status": "in_progress", "scope": "Riley (J10), Morgan (J11), Casey (J12), Daniel (J13), Bathroom (J14), Kitchen (J15), Common Room (J16)."}
+  ]
+}

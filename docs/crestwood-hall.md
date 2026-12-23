@@ -1,5 +1,8 @@
 # Crestwood Hall — Dorm Layout & NPC Bible
 
+> World-level plan (campus, courtyard, Old Town, where Crestwood Hall sits, plot
+> coordinates and phasing): `docs/world-map-plan.md` + `docs/world-map-plan.png`.
+
 ## Floor Plan
 
 Crestwood Hall is a single-floor dormitory with 10 navigable zones:
