@@ -85,7 +85,7 @@ const LOCATION_AMBIENCE := {
 	"bedroom_3": "ambience_dorm", "bedroom_4": "ambience_dorm",
 	"bedroom_5": "ambience_dorm", "bedroom_6": "ambience_dorm",
 	"daniel_room": "ambience_dorm",
-	"hallway": "ambience_dorm", "kitchen": "ambience_dorm",
+	"hallway": "ambience_dorm", "landing": "ambience_dorm", "kitchen": "ambience_dorm",
 	"common_room": "ambience_dorm", "bathroom": "ambience_dorm",
 	"detective_room": "ambience_room",
 	"police_station": "ambience_room",

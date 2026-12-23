@@ -113,6 +113,19 @@
     147.05,
     65.82
    ]
+  },
+  {
+   "node": "DoorToLanding",
+   "dest_id": "landing",
+   "dest_label": "the upper landing",
+   "pos_floor_m": [
+    9.62,
+    1.6
+   ],
+   "pos_logical": [
+    152.04,
+    68.43
+   ]
   }
  ],
  "search_points": {
@@ -134,16 +147,6 @@
    "pos_logical": [
     96.71,
     78.16
-   ]
-  },
-  "hallway_stairs": {
-   "pos_floor_m": [
-    9.4,
-    1.3
-   ],
-   "pos_logical": [
-    152.99,
-    71.99
    ]
   }
  },

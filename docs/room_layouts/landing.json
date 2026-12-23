@@ -1,0 +1,329 @@
+{
+ "room_id": "landing",
+ "display_name": "landing",
+ "camera": {
+  "az_deg": 45.0,
+  "el_deg": 35.2644,
+  "ortho_width_m": 13.3154
+ },
+ "plate": {
+  "width": 720,
+  "height": 600,
+  "logical_w": 192.0,
+  "logical_h": 160.0,
+  "px_per_m": 54.0729,
+  "cx": 195.5882,
+  "cy": 538.0,
+  "unit": 3.75,
+  "floor_corners_logical": [
+   [
+    52.16,
+    143.47
+   ],
+   [
+    182.67,
+    68.12
+   ],
+   [
+    139.84,
+    43.39
+   ],
+   [
+    9.33,
+    118.74
+   ]
+  ],
+  "room_center_logical": [
+   96.0,
+   93.43
+  ]
+ },
+ "metres": {
+  "w": 12.8,
+  "d": 4.2,
+  "wall_height": 2.42
+ },
+ "exit": {
+  "node": "ExitDoor",
+  "dest_id": "hallway",
+  "dest_label": "the hallway",
+  "pos_floor_m": [
+   11.05,
+   1.25
+  ],
+  "pos_logical": [
+   152.08,
+   71.06
+  ],
+  "door_wall": "right",
+  "wall_opening_m": [
+   0.75,
+   1.75
+  ]
+ },
+ "extra_doors": [
+  {
+   "node": "DoorToBedroom2",
+   "dest_id": "bedroom_2",
+   "dest_label": "Jordan's room",
+   "pos_floor_m": [
+    1.3,
+    3.25
+   ],
+   "pos_logical": [
+    32.27,
+    116.68
+   ]
+  },
+  {
+   "node": "DoorToBedroom3",
+   "dest_id": "bedroom_3",
+   "dest_label": "Sam's room",
+   "pos_floor_m": [
+    3.3,
+    3.25
+   ],
+   "pos_logical": [
+    52.67,
+    104.91
+   ]
+  },
+  {
+   "node": "DoorToBedroom4",
+   "dest_id": "bedroom_4",
+   "dest_label": "Riley's room",
+   "pos_floor_m": [
+    5.3,
+    3.25
+   ],
+   "pos_logical": [
+    73.06,
+    93.14
+   ]
+  },
+  {
+   "node": "DoorToBedroom5",
+   "dest_id": "bedroom_5",
+   "dest_label": "Morgan's room",
+   "pos_floor_m": [
+    7.3,
+    3.25
+   ],
+   "pos_logical": [
+    93.45,
+    81.36
+   ]
+  },
+  {
+   "node": "DoorToBedroom6",
+   "dest_id": "bedroom_6",
+   "dest_label": "Casey's room",
+   "pos_floor_m": [
+    9.3,
+    3.25
+   ],
+   "pos_logical": [
+    113.84,
+    69.59
+   ]
+  },
+  {
+   "node": "DoorToDaniel",
+   "dest_id": "daniel_room",
+   "dest_label": "Daniel's room",
+   "pos_floor_m": [
+    11.3,
+    3.25
+   ],
+   "pos_logical": [
+    134.24,
+    57.82
+   ]
+  }
+ ],
+ "search_points": {
+  "hallway_stairs": {
+   "pos_floor_m": [
+    11.4,
+    2.2
+   ],
+   "pos_logical": [
+    145.96,
+    63.41
+   ]
+  }
+ },
+ "spawn": {
+  "pos_floor_m": [
+   10.2,
+   1.7
+  ],
+  "pos_logical": [
+   138.82,
+   73.41
+  ]
+ },
+ "objects": {
+  "back_wall_doors": {
+   "wall": "left",
+   "x_m": [
+    1.3,
+    3.3,
+    5.3,
+    7.3,
+    9.3,
+    11.3
+   ],
+   "labels": [
+    "JORDAN",
+    "SAM",
+    "RILEY",
+    "MORGAN",
+    "CASEY",
+    "DANIEL"
+   ]
+  },
+  "end_wall_doors": {
+   "wall": "right",
+   "y_m": [
+    1.25
+   ],
+   "labels": [
+    "STAIRS"
+   ]
+  },
+  "window": {
+   "wall": "right",
+   "center_m": [
+    12.77,
+    2.75
+   ],
+   "z_range_m": [
+    1.1,
+    2.06
+   ]
+  },
+  "bench": {
+   "center_floor_m": [
+    12.53,
+    2.75
+   ],
+   "size_m": [
+    0.34,
+    0.84
+   ]
+  },
+  "paintings": {
+   "wall": "left",
+   "center_x_m": [
+    2.3,
+    4.3,
+    6.3,
+    8.3,
+    10.3
+   ],
+   "z_center_m": [
+    1.6,
+    1.62,
+    1.6,
+    1.62,
+    1.6
+   ]
+  },
+  "plants": {
+   "floor_m": [
+    [
+     0.46,
+     3.74
+    ],
+    [
+     12.34,
+     3.74
+    ]
+   ]
+  },
+  "runner": {
+   "center_floor_m": [
+    6.05,
+    2.1
+   ],
+   "size_m": [
+    11.78,
+    0.72
+   ]
+  },
+  "pendants": {
+   "x_m": [
+    2.5,
+    6.3,
+    10.1
+   ],
+   "y_m": 2.1
+  }
+ },
+ "colliders": [
+  {
+   "name": "WindowSeat",
+   "polygon": [
+    [
+     154.42,
+     57.23
+    ],
+    [
+     158.71,
+     54.75
+    ],
+    [
+     149.73,
+     49.57
+    ],
+    [
+     145.45,
+     52.05
+    ]
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "name": "WallFrontRight",
+   "center": [
+    121.92,
+    113.59
+   ],
+   "angle_deg": -30.0,
+   "length": 150.7,
+   "thickness": 18.0
+  },
+  {
+   "name": "WallBackRight",
+   "center": [
+    165.76,
+    47.96
+   ],
+   "angle_deg": -149.9979,
+   "length": 49.46,
+   "thickness": 18.0
+  },
+  {
+   "name": "WallBackLeft",
+   "center": [
+    70.08,
+    73.27
+   ],
+   "angle_deg": 150.0,
+   "length": 150.7,
+   "thickness": 18.0
+  },
+  {
+   "name": "WallFrontLeft",
+   "center": [
+    26.24,
+    138.9
+   ],
+   "angle_deg": 30.0021,
+   "length": 49.46,
+   "thickness": 18.0
+  }
+ ]
+}

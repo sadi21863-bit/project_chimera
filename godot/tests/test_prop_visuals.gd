@@ -17,6 +17,7 @@ const DECORATED_SCENES := [
 	"res://scenes/dorm/bedroom_6.tscn",
 	"res://scenes/dorm/daniel_room.tscn",
 	"res://scenes/dorm/hallway.tscn",
+	"res://scenes/dorm/landing.tscn",
 	"res://scenes/dorm/kitchen.tscn",
 	"res://scenes/dorm/common_room.tscn",
 	"res://scenes/dorm/bathroom.tscn",

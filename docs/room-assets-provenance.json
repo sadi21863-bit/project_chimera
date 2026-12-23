@@ -8,12 +8,12 @@
  "camera": {
   "az_deg": 45.0,
   "el_deg": 35.2644,
-  "ortho_width_m": 11.4355
+  "ortho_width_m": 13.3154
  },
  "projection": {
-  "px_per_m": 62.9616,
-  "cx": 213.0822,
-  "cy": 545.0,
+  "px_per_m": 54.0729,
+  "cx": 195.5882,
+  "cy": 538.0,
   "logical_unit_px": 3.75,
   "formula": "px = CX + PX_M*(x-y)/sqrt(2); py = CY - PX_M*(x+y)/sqrt(6) - PX_M*2z/sqrt(6); logical = plate / 3.75; PX_M/CX/CY vary per room frame (see rooms.<id>.projection)"
  },
@@ -22,7 +22,8 @@
   "bedroom_1": "Alex's Room row: honey planks #b58a63, cream wall #d9cdb6, teal wainscot #4e7470, amber accent #c68e4e, red/amber rug",
   "bedroom_2": "Jordan's Room row: dark wood #8f6a4c, warm wall #d6c6ae, crimson wainscot #7a3b3c, crimson curtains, teal rug",
   "lobby": "Lobby / Corridor row: runner on wood, cream walls, dark wood wainscot #584032, amber sconces, red runner + marble checker entry",
-  "hallway": "Lobby / Corridor row: runner on wood, cream walls, dark wood wainscot #584032, amber pendant globes, red/amber runner, teal vending/bench accents"
+  "hallway": "Lobby / Corridor row: runner on wood, cream walls, dark wood wainscot #584032, amber pendant globes, red/amber runner, teal vending/bench accents",
+  "landing": "Lobby / Corridor row: runner on wood, cream walls, dark wood wainscot #584032, teal window seat/curtains, amber pendant globes, framed gallery wall"
  },
  "references": [
   "docs/art-style-contract.md (camera, scale, color bible, cutaway recipe)",
@@ -361,16 +362,12 @@
     "hallway_vending": [
      96.71,
      78.16
-    ],
-    "hallway_stairs": [
-     152.99,
-     71.99
     ]
    },
    "furniture": [
     "10.6 x 4.0 m corridor: oak plank floor, deep-wood wainscot + rail, runner with diamond motif",
     "four widely spaced back-wall doors (LOBBY, COMMON, KITCHEN, BATH) with brass plaques",
-    "right-wall ALEX door (brass plaque)",
+    "right-wall ALEX door (brass plaque) and staircase up to the landing (DoorToLanding)",
     "teal SNACKS vending machine (lit snack display rows, keypad, coin slot, delivery flap)",
     "cork noticeboard (pinned flyers) + sage/cream radiator",
     "two framed wall pictures (landscape + abstract triptych)",
@@ -409,6 +406,93 @@
      ],
      "bytes": 416269,
      "sha256": "76e206e0c24d0d71b2a52b11be440f0cbd8295bdf2ed6cc2e3986d0d7e27ed40",
+     "samples": 24
+    }
+   ]
+  },
+  "landing": {
+   "display_name": "Upper Landing",
+   "layout": "docs/room_layouts/landing.json",
+   "scene": "godot/scenes/dorm/landing.tscn",
+   "plate_key": "landing",
+   "projection": {
+    "px_per_m": 54.0729,
+    "cx": 195.5882,
+    "cy": 538.0,
+    "ortho_width_m": 13.3154,
+    "floor_corners_logical": [
+     [
+      52.16,
+      143.47
+     ],
+     [
+      182.67,
+      68.12
+     ],
+     [
+      139.84,
+      43.39
+     ],
+     [
+      9.33,
+      118.74
+     ]
+    ]
+   },
+   "spawn_logical": [
+    138.82,
+    73.41
+   ],
+   "exit_logical": [
+    152.08,
+    71.06
+   ],
+   "search_points": {
+    "hallway_stairs": [
+     145.96,
+     63.41
+    ]
+   },
+   "furniture": [
+    "12.8 x 4.2 m upper landing: oak plank floor, deep-wood wainscot + rail, runner with diamond motif",
+    "six back-wall doors spaced 2.0 m apart (JORDAN, SAM, RILEY, MORGAN, CASEY, DANIEL) with brass plaques",
+    "five framed gallery pictures (landscape + abstract alternates) between the doors",
+    "right-wall STAIRS door down to the corridor (brass plaque)",
+    "right-wall curtained window (day sky/clouds, night moon/stars) over a teal window seat with cushions",
+    "two potted plants, three brass pendant globes"
+   ],
+   "assets": [
+    {
+     "file": "godot/assets/2d/rooms/landing_day.png",
+     "kind": "day",
+     "size": [
+      1440,
+      1200
+     ],
+     "bytes": 1792598,
+     "sha256": "29008e09b10a8c815eb5c412c0c9a5b158044ac08ab6a6a17df11683842f5d84",
+     "samples": 48
+    },
+    {
+     "file": "godot/assets/2d/rooms/landing_night.png",
+     "kind": "night",
+     "size": [
+      1440,
+      1200
+     ],
+     "bytes": 1723882,
+     "sha256": "9b20de9caf7894c4593bd2031da7cd223f266021a4418151f5ed846a545a01f4",
+     "samples": 40
+    },
+    {
+     "file": "godot/assets/2d/rooms/landing_overhead.png",
+     "kind": "overhead",
+     "size": [
+      1360,
+      460
+     ],
+     "bytes": 468029,
+     "sha256": "5f4db09fef394455dddfbbc3a59c367a368f91ee6e439b00e94f2efc51116105",
      "samples": 24
     }
    ]

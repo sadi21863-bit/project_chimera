@@ -142,6 +142,15 @@ position = Vector2(147.05, 65.82)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToBedroom1"]
 shape = SubResource("sub_door_trigger")
 
+[node name="DoorToLanding" type="Area2D" parent="."]
+script = ExtResource("ext_door")
+dest_label = "the upper landing"
+dest_id = "landing"
+position = Vector2(152.04, 68.43)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToLanding"]
+shape = SubResource("sub_door_trigger")
+
 [node name="Furniture" type="Node2D" parent="."]
 
 [node name="VendingMachine" type="StaticBody2D" parent="Furniture"]
@@ -174,15 +183,6 @@ point_id = "hallway_vending"
 label = "the vending machine"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SearchPoints/VendingMachine"]
-shape = SubResource("sub_sp")
-
-[node name="Stairs" type="Area2D" parent="SearchPoints"]
-script = ExtResource("ext_sp")
-position = Vector2(152.99, 71.99)
-point_id = "hallway_stairs"
-label = "the staircase"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SearchPoints/Stairs"]
 shape = SubResource("sub_sp")
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]

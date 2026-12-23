@@ -404,7 +404,9 @@ func _update_day_night(hour: float, _m: int, _d: int) -> void:
 
 func _is_indoor(loc_id: String) -> bool:
 	match loc_id:
-		"lobby", "dorm", "bedroom_1", "bedroom_2", "bedroom_3", "bedroom_4", "bedroom_5", "bedroom_6":
+		"lobby", "dorm", "hallway", "landing", "kitchen", "common_room", "bathroom":
+			return true
+		"bedroom_1", "bedroom_2", "bedroom_3", "bedroom_4", "bedroom_5", "bedroom_6":
 			return true
 		"daniel_room", "detective_room", "police_station", "university":
 			return true

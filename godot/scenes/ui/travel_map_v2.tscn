@@ -1,6 +1,130 @@
-[gd_scene load_steps=2 format=3 uid="uid://travel_map_v2"]
+[gd_scene load_steps=11 format=3 uid="uid://travel_map_v2"]
 
 [ext_resource type="Script" path="res://scenes/ui/travel_map_v2.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/2d/ui/crestwood_floor_plan.png" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="PanelMain"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+bg_color = Color(0.062, 0.054, 0.045, 0.985)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.77, 0.64, 0.376, 0.68)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="PanelMapFrame"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.086, 0.077, 0.064, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.77, 0.64, 0.376, 0.38)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="PanelSidebar"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 10.0
+content_margin_bottom = 12.0
+bg_color = Color(0.1, 0.088, 0.073, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.77, 0.64, 0.376, 0.26)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="HereBadge"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.31, 0.84, 0.48, 0.1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.31, 0.84, 0.48, 0.45)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+
+[sub_resource type="StyleBoxFlat" id="HereDot"]
+bg_color = Color(0.31, 0.84, 0.48, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.31, 0.84, 0.48, 0.5)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="CloseNormal"]
+content_margin_left = 16.0
+content_margin_top = 9.0
+content_margin_right = 16.0
+content_margin_bottom = 9.0
+bg_color = Color(0.17, 0.14, 0.105, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.77, 0.64, 0.376, 0.65)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="CloseHover"]
+content_margin_left = 16.0
+content_margin_top = 9.0
+content_margin_right = 16.0
+content_margin_bottom = 9.0
+bg_color = Color(0.25, 0.2, 0.14, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.89, 0.78, 0.53, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="ClosePressed"]
+content_margin_left = 16.0
+content_margin_top = 9.0
+content_margin_right = 16.0
+content_margin_bottom = 9.0
+bg_color = Color(0.1, 0.085, 0.07, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.89, 0.78, 0.53, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="TravelMap" type="CanvasLayer"]
 layer = 2
@@ -10,64 +134,275 @@ script = ExtResource("1")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0, 0, 0, 0.85)
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.024, 0.02, 0.016, 0.87)
 
 [node name="Panel" type="PanelContainer" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 40.0
-offset_top = 40.0
-offset_right = -40.0
-offset_bottom = -40.0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = -20.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("PanelMain")
 
-[node name="VBox" type="VBoxContainer" parent="Panel"]
+[node name="Root" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Panel/Root"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Heading" type="VBoxContainer" parent="Panel/Root/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Title" type="Label" parent="Panel/Root/Header/Heading"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.871, 0.831, 0.737, 1)
+theme_override_font_sizes/font_size = 30
+text = "Crestwood Hall"
+
+[node name="Subtitle" type="Label" parent="Panel/Root/Header/Heading"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.64, 0.376, 0.92)
+theme_override_font_sizes/font_size = 11
+text = "GROUND FLOOR PLAN  ·  OPEN-WORLD TRAVEL MAP  ·  CLICK A ROOM TO TRAVEL"
+
+[node name="HereBadge" type="PanelContainer" parent="Panel/Root/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("HereBadge")
+
+[node name="HereRow" type="HBoxContainer" parent="Panel/Root/Header/HereBadge"]
+layout_mode = 2
+theme_override_constants/separation = 7
+alignment = 1
+
+[node name="HereDot" type="Panel" parent="Panel/Root/Header/HereBadge/HereRow"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("HereDot")
+
+[node name="HereLabel" type="Label" parent="Panel/Root/Header/HereBadge/HereRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.93, 0.66, 1)
+theme_override_font_sizes/font_size = 13
+text = "HERE"
+
+[node name="CloseButton" type="Button" parent="Panel/Root/Header"]
+custom_minimum_size = Vector2(124, 42)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.871, 0.831, 0.737, 1)
+theme_override_colors/font_focus_color = Color(0.941, 0.902, 0.8, 1)
+theme_override_colors/font_hover_color = Color(0.89, 0.78, 0.53, 1)
+theme_override_colors/font_pressed_color = Color(0.89, 0.78, 0.53, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/focus = SubResource("CloseHover")
+theme_override_styles/hover = SubResource("CloseHover")
+theme_override_styles/normal = SubResource("CloseNormal")
+theme_override_styles/pressed = SubResource("ClosePressed")
+text = "Close Map"
+
+[node name="Divider" type="ColorRect" parent="Panel/Root"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.77, 0.64, 0.376, 0.24)
+
+[node name="Body" type="HBoxContainer" parent="Panel/Root"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="MapColumn" type="VBoxContainer" parent="Panel/Root/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="MapFrame" type="PanelContainer" parent="Panel/Root/Body/MapColumn"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("PanelMapFrame")
+
+[node name="MapStage" type="Control" parent="Panel/Root/Body/MapColumn/MapFrame"]
+custom_minimum_size = Vector2(480, 300)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PlanTexture" type="TextureRect" parent="Panel/Root/Body/MapColumn/MapFrame/MapStage"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Title" type="Label" parent="Panel/VBox"]
-text = "Crestwood Hall — Map"
-horizontal_alignment = 1
-theme_type_variation = &"Header"
+[node name="HotspotLayer" type="Control" parent="Panel/Root/Body/MapColumn/MapFrame/MapStage"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="MapContainer" type="Control" parent="Panel/VBox"]
-custom_minimum_size = Vector2(700, 400)
+[node name="NpcLayer" type="Control" parent="Panel/Root/Body/MapColumn/MapFrame/MapStage"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Footer" type="HBoxContainer" parent="Panel/Root/Body/MapColumn"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Tooltip" type="Label" parent="Panel/Root/Body/MapColumn/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.671, 0.62, 0.522, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "Hover a room or destination for details  ·  Click to travel"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Legend" type="HBoxContainer" parent="Panel/Root/Body/MapColumn/Footer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="Here" type="HBoxContainer" parent="Panel/Root/Body/MapColumn/Footer/Legend"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Dot" type="ColorRect" parent="Panel/Root/Body/MapColumn/Footer/Legend/Here"]
+custom_minimum_size = Vector2(9, 9)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.31, 0.84, 0.48, 1)
+
+[node name="Label" type="Label" parent="Panel/Root/Body/MapColumn/Footer/Legend/Here"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.72, 0.63, 1)
+theme_override_font_sizes/font_size = 12
+text = "Here"
+
+[node name="Visited" type="HBoxContainer" parent="Panel/Root/Body/MapColumn/Footer/Legend"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Dot" type="ColorRect" parent="Panel/Root/Body/MapColumn/Footer/Legend/Visited"]
+custom_minimum_size = Vector2(9, 9)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.357, 0.608, 0.835, 1)
+
+[node name="Label" type="Label" parent="Panel/Root/Body/MapColumn/Footer/Legend/Visited"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.72, 0.63, 1)
+theme_override_font_sizes/font_size = 12
+text = "Visited"
+
+[node name="Unvisited" type="HBoxContainer" parent="Panel/Root/Body/MapColumn/Footer/Legend"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Dot" type="ColorRect" parent="Panel/Root/Body/MapColumn/Footer/Legend/Unvisited"]
+custom_minimum_size = Vector2(9, 9)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.545, 0.518, 0.47, 1)
+
+[node name="Label" type="Label" parent="Panel/Root/Body/MapColumn/Footer/Legend/Unvisited"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.72, 0.63, 1)
+theme_override_font_sizes/font_size = 12
+text = "Undiscovered"
+
+[node name="Residents" type="HBoxContainer" parent="Panel/Root/Body/MapColumn/Footer/Legend"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Dot" type="ColorRect" parent="Panel/Root/Body/MapColumn/Footer/Legend/Residents"]
+custom_minimum_size = Vector2(9, 9)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.77, 0.64, 0.376, 1)
+
+[node name="Label" type="Label" parent="Panel/Root/Body/MapColumn/Footer/Legend/Residents"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.72, 0.63, 1)
+theme_override_font_sizes/font_size = 12
+text = "Residents"
+
+[node name="Sidebar" type="PanelContainer" parent="Panel/Root/Body"]
+custom_minimum_size = Vector2(264, 0)
+layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("PanelSidebar")
 
-[node name="Tooltip" type="Label" parent="Panel/VBox"]
-text = ""
-horizontal_alignment = 1
+[node name="SideVBox" type="VBoxContainer" parent="Panel/Root/Body/Sidebar"]
+layout_mode = 2
+theme_override_constants/separation = 6
 
-[node name="Legend" type="HBoxContainer" parent="Panel/VBox"]
-alignment = 1
+[node name="SideTitle" type="Label" parent="Panel/Root/Body/Sidebar/SideVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.64, 0.376, 1)
+theme_override_font_sizes/font_size = 14
+text = "OFF THE PLAN"
 
-[node name="Current" type="HBoxContainer" parent="Panel/VBox/Legend"]
+[node name="SideHint" type="Label" parent="Panel/Root/Body/Sidebar/SideVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.61, 0.565, 0.475, 1)
+theme_override_font_sizes/font_size = 11
+text = "GROUNDS & TOWN"
 
-[node name="Dot" type="ColorRect" parent="Panel/VBox/Legend/Current"]
-custom_minimum_size = Vector2(12, 12)
-color = Color(0.2, 0.9, 0.3, 1)
+[node name="SideDivider" type="ColorRect" parent="Panel/Root/Body/Sidebar/SideVBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.77, 0.64, 0.376, 0.22)
 
-[node name="Label" type="Label" parent="Panel/VBox/Legend/Current"]
-text = " Current"
+[node name="SideScroll" type="ScrollContainer" parent="Panel/Root/Body/Sidebar/SideVBox"]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
 
-[node name="Visited" type="HBoxContainer" parent="Panel/VBox/Legend"]
+[node name="SideList" type="VBoxContainer" parent="Panel/Root/Body/Sidebar/SideVBox/SideScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
 
-[node name="Dot2" type="ColorRect" parent="Panel/VBox/Legend/Visited"]
-custom_minimum_size = Vector2(12, 12)
-color = Color(0.3, 0.6, 0.9, 1)
-
-[node name="Label2" type="Label" parent="Panel/VBox/Legend/Visited"]
-text = " Visited"
-
-[node name="Unvisited" type="HBoxContainer" parent="Panel/VBox/Legend"]
-
-[node name="Dot3" type="ColorRect" parent="Panel/VBox/Legend/Unvisited"]
-custom_minimum_size = Vector2(12, 12)
-color = Color(0.5, 0.5, 0.5, 1)
-
-[node name="Label3" type="Label" parent="Panel/VBox/Legend/Unvisited"]
-text = " Undiscovered"
-
-[node name="CloseButton" type="Button" parent="Panel/VBox"]
-text = "Close Map"
+[node name="SideNote" type="Label" parent="Panel/Root/Body/Sidebar/SideVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.58, 0.53, 0.44, 0.95)
+theme_override_font_sizes/font_size = 11
+text = "Every place in Crestwood is reachable from the plan or this list."
+autowrap_mode = 3

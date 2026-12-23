@@ -45,8 +45,8 @@
  },
  "exit": {
   "node": "ExitDoor",
-  "dest_id": "hallway",
-  "dest_label": "the hallway",
+  "dest_id": "landing",
+  "dest_label": "the upper landing",
   "pos_floor_m": [
    0.82,
    3.55

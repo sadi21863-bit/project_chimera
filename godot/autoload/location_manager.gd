@@ -25,6 +25,7 @@ const LOCATIONS := {
 	"hospital": {"name": "Hospital", "scene": "res://scenes/locations/hospital.tscn", "travel_hours": 2.0},
 	"bar": {"name": "The Rusty Anchor", "scene": "res://scenes/locations/bar.tscn", "travel_hours": 1.0},
 	"hallway": {"name": "Hallway", "scene": "res://scenes/dorm/hallway.tscn", "travel_hours": 0.0},
+	"landing": {"name": "Upper Landing", "scene": "res://scenes/dorm/landing.tscn", "travel_hours": 0.0},
 	"kitchen": {"name": "Kitchen", "scene": "res://scenes/dorm/kitchen.tscn", "travel_hours": 0.0},
 	"common_room": {"name": "Common Room", "scene": "res://scenes/dorm/common_room.tscn", "travel_hours": 0.0},
 	"bathroom": {"name": "Bathroom", "scene": "res://scenes/dorm/bathroom.tscn", "travel_hours": 0.0},

@@ -67,6 +67,12 @@ const ROOM_PLATES := {
 		"flip_v": false,
 		"cutaway": true,
 	},
+	"landing": {
+		"day": "res://assets/2d/rooms/landing_day.png",
+		"night": "res://assets/2d/rooms/landing_night.png",
+		"flip_v": false,
+		"cutaway": true,
+	},
 	"crestwood_hall": {
 		"day": "res://assets/2d/world/crestwood_hall_day.png",
 		"night": "res://assets/2d/world/crestwood_hall_night.png",

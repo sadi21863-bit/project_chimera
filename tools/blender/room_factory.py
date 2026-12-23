@@ -51,6 +51,7 @@ ORTHO_W_M = PLATE_W / PX_M
 # 650 px wide; longer/shallower rooms just scale PX_M down (true iso).
 ROOM_FRAMES = {
     "hallway": {"w": 10.6, "d": 4.0, "cy": 545.0},
+    "landing": {"w": 12.8, "d": 4.2, "cy": 538.0},
 }
 
 
@@ -1576,6 +1577,7 @@ HALL_NB_Z = (1.10, 1.94)
 HALL_TRIGGER_DEPTH = 0.95
 HALL_SIDE_TRIGGER_DEPTH = 1.00
 HALL_STAIR_SPOT = (9.40, 1.30)
+HALL_LANDING_SPOT = (9.62, 1.60)
 HALL_BENCH_CY = 3.27
 HALL_PENDANT_XS = (2.40, 6.10, 9.30)
 HALL_H = 2.42
@@ -1801,7 +1803,7 @@ def hall_runner():
     slab("hrn_a_t", fx0 + a, fy0 + a, fx1 - a, fy0 + a + aw, 0.037, 0.0405, "amber", rough=0.92)
     slab("hrn_a_b", fx0 + a, fy1 - a - aw, fx1 - a, fy1 - a, 0.037, 0.0405, "amber", rough=0.92)
     cy = (y0 + y1) * 0.5
-    for k in range(16):
+    for k in range(24):
         cx = 0.48 + k * 0.60
         if cx > x1 - 0.34:
             break
@@ -1872,6 +1874,147 @@ def build_hallway(night: bool):
         _hall_pendant(x, night)
 
 
+# --------------------------------------------------------------------------- Upper Landing (J06c)
+# 12.8 x4.2 m upper-floor landing reached by walking up the corridor staircase.
+# Six back-wall doors (JORDAN, SAM, RILEY, MORGAN, CASEY, DANIEL) spaced 2.0 m
+# apart with a gallery of framed pictures in each 0.91 m wall gap; end wall
+# carries the STAIRS door back down to the corridor, a curtained sunset window,
+# a teal window seat and a potted plant. Calm, light-filled counterpart to the
+# wainscoted ground-floor corridor.
+LANDING_H = 2.42
+LANDING_DOOR_XS = [1.30, 3.30, 5.30, 7.30, 9.30, 11.30]
+LANDING_TRIGGER_DEPTH = 0.95
+LANDING_STAIR_DOOR_Y = 1.25
+LANDING_WINDOW_Y = 2.75
+LANDING_BENCH_CY = 2.75
+LANDING_PENDANT_XS = (2.50, 6.30, 10.10)
+LANDING_STAIR_SEARCH = (11.40, 2.20)
+LANDING_EXIT_SPOT = (11.05, 1.25)
+LANDING_DOORS = [
+    ("DoorToBedroom2", "bedroom_2", "Jordan's room", "JORDAN"),
+    ("DoorToBedroom3", "bedroom_3", "Sam's room", "SAM"),
+    ("DoorToBedroom4", "bedroom_4", "Riley's room", "RILEY"),
+    ("DoorToBedroom5", "bedroom_5", "Morgan's room", "MORGAN"),
+    ("DoorToBedroom6", "bedroom_6", "Casey's room", "CASEY"),
+    ("DoorToDaniel", "daniel_room", "Daniel's room", "DANIEL"),
+]
+
+
+def _landing_window(night: bool):
+    W = ROOM_W
+    yc = LANDING_WINDOW_Y
+    hw = 0.46
+    z0, z1 = 1.10, 2.06
+    slab("lwin_sky", W - 0.045, yc - hw + 0.03, W - 0.025, yc + hw - 0.03, z0 + 0.03, z1 - 0.03,
+         "#1b2a4a" if night else "pale_blue", bevel=0.003, rough=0.25, emit=(0.55 if night else 0.28))
+    if night:
+        sphere("lwin_moon", W - 0.056, yc + 0.19, z1 - 0.27, 0.085, "amber", scale=(1.0, 0.12, 1.0), rough=0.3, emit=1.2)
+        for i, (dy, dz, r) in enumerate(((-0.24, -0.18, 0.016), (0.06, -0.42, 0.012), (-0.12, -0.34, 0.010), (0.32, -0.14, 0.013))):
+            sphere("lwin_star%d" % i, W - 0.058, yc + dy, z1 - 0.16 + dz - 0.30, r, "#e9e4d9", scale=(1.0, 0.12, 1.0), emit=1.4)
+    else:
+        sphere("lwin_cloud", W - 0.058, yc - 0.14, z1 - 0.24, 0.10, "white", scale=(1.5, 0.12, 0.55), rough=0.9)
+        sphere("lwin_cloud2", W - 0.058, yc + 0.20, z1 - 0.38, 0.075, "white", scale=(1.3, 0.12, 0.55), rough=0.9)
+        slab("lwin_hill", W - 0.058, yc - hw + 0.05, W - 0.049, yc + hw - 0.05, z0 + 0.03, z0 + 0.22, "sage", bevel=0.003, rough=0.9)
+    slab("lwin_frame_l", W - 0.075, yc - hw - 0.05, W - 0.02, yc - hw + 0.02, z0 - 0.05, z1 + 0.05, "wood_dark", bevel=0.012)
+    slab("lwin_frame_r", W - 0.075, yc + hw - 0.02, W - 0.02, yc + hw + 0.05, z0 - 0.05, z1 + 0.05, "wood_dark", bevel=0.012)
+    slab("lwin_frame_t", W - 0.075, yc - hw - 0.05, W - 0.02, yc + hw + 0.05, z1 - 0.02, z1 + 0.05, "wood_dark", bevel=0.012)
+    slab("lwin_frame_b", W - 0.10, yc - hw - 0.07, W - 0.02, yc + hw + 0.07, z0 - 0.07, z0 + 0.01, "wood_dark", bevel=0.012)
+    slab("lwin_muntin_v", W - 0.063, yc - 0.02, W - 0.030, yc + 0.02, z0 + 0.02, z1 - 0.02, "wood_dark", bevel=0.004)
+    slab("lwin_muntin_h", W - 0.063, yc - hw + 0.02, W - 0.030, yc + hw - 0.02, (z0 + z1) * 0.5 - 0.02, (z0 + z1) * 0.5 + 0.02, "wood_dark", bevel=0.004)
+    # brass rod + teal curtains pulled to the sides
+    cyl("lwin_rod", W - 0.07, yc, 0.0, 0.022, 2 * hw + 0.34, "brass", verts=12, rot=(math.pi / 2.0, 0.0, 0.0), zc=z1 + 0.08, rough=0.35, metallic=0.4)
+    for side in (-1, 1):
+        y_a = yc + side * (hw + 0.13)
+        y_b = yc + side * (hw - 0.05)
+        ya, yb = min(y_a, y_b), max(y_a, y_b)
+        slab("lwin_curtain", W - 0.086, ya, W - 0.046, yb, z0 - 0.05, z1 + 0.07, "teal", bevel=0.01, rough=0.9)
+        slab("lwin_fold", W - 0.092, (ya + yb) * 0.5 - 0.012, W - 0.082, (ya + yb) * 0.5 + 0.012, z0 - 0.04, z1 + 0.06, "teal_dark", bevel=0.004)
+    sphere("lwin_finial_l", W - 0.07, yc - hw - 0.18, z1 + 0.08, 0.035, "brass", rough=0.35)
+    sphere("lwin_finial_r", W - 0.07, yc + hw + 0.18, z1 + 0.08, 0.035, "brass", rough=0.35)
+
+
+def _landing_bench():
+    W = ROOM_W
+    yc = LANDING_BENCH_CY
+    hw = 0.42
+    x0, x1 = W - 0.44, W - 0.10
+    slab("lb_seat", x0, yc - hw, x1, yc + hw, 0.38, 0.46, "wood_dark", bevel=0.02)
+    slab("lb_cushion", x0 + 0.025, yc - hw + 0.035, x1 - 0.025, yc + hw - 0.035, 0.46, 0.54, "teal", bevel=0.035, rough=0.9)
+    for dy in (-hw + 0.07, hw - 0.07):
+        slab("lb_leg", x0 + 0.03, yc + dy - 0.045, x1 - 0.03, yc + dy + 0.045, 0.0, 0.38, "wood_deep", bevel=0.014)
+    slab("lb_stretcher", x0 + 0.09, yc - hw + 0.07, x0 + 0.15, yc + hw - 0.07, 0.13, 0.19, "wood_deep", bevel=0.012)
+    sphere("lb_button", (x0 + x1) * 0.5, yc - 0.19, 0.54, 0.02, "teal_dark", rough=0.7)
+    sphere("lb_button", (x0 + x1) * 0.5, yc + 0.19, 0.54, 0.02, "teal_dark", rough=0.7)
+    # cream + amber scatter cushions
+    slab("lb_cushion_a", W - 0.38, yc - 0.30, W - 0.16, yc - 0.06, 0.54, 0.66, "cream", bevel=0.03, rough=0.9)
+    slab("lb_cushion_b", W - 0.36, yc + 0.10, W - 0.18, yc + 0.30, 0.54, 0.64, "amber", bevel=0.03, rough=0.9)
+
+
+def build_landing_shell():
+    W, D, H = ROOM_W, ROOM_D, LANDING_H
+    T = 0.16
+    slab("plinth", -0.24, -0.24, W + 0.24, D + 0.24, -0.20, 0.0, "wood_deep", bevel=0.025, rough=0.72)
+    slab("subfloor", 0.0, 0.0, W, D, 0.0, 0.011, "leg", rough=0.9)
+    rng = random.Random(41)
+    rows = 13
+    rh = D / rows
+    for i in range(13):
+        y0 = i * rh + 0.0025
+        y1 = (i + 1) * rh - 0.0025
+        shift = 0.0 if i % 2 == 0 else rng.uniform(-0.5, 0.5)
+        cuts = sorted(min(max(rng.uniform(a, b) + shift, 0.9), W - 0.9) for a, b in ((2.0, 2.9), (4.2, 5.2), (7.2, 8.2), (9.8, 10.8)))
+        xs = [0.0] + cuts + [W]
+        for j in range(len(xs) - 1):
+            x0 = xs[j] + (0.0025 if j > 0 else 0.0)
+            x1 = xs[j + 1] - (0.0025 if j < len(xs) - 2 else 0.0)
+            col = ("honey", "honey2", "honey3")[rng.randrange(3)]
+            slab("plank", x0, y0, x1, y1, 0.011, 0.02, col, bevel=0.004, rough=0.7)
+
+    slab("wall_l", -T, D, W, D + T, 0.0, H, "wall", bevel=0.015)
+    slab("wall_r", W, -T, W + T, D + T, 0.0, H, "wall", bevel=0.015)
+    slab("cap_l", -T - 0.02, D - 0.03, W + T + 0.02, D + T + 0.03, H, H + 0.05, "wood_dark", bevel=0.012)
+    slab("cap_r", W - 0.03, -T - 0.02, W + T + 0.03, D - 0.03, H, H + 0.05, "wood_dark", bevel=0.012)
+
+    slab("wains_l", 0.0, D - 0.016, W, D, 0.13, 1.03, "lobby_wains", rough=0.8)
+    gx = 0.24
+    while gx < W - 0.05:
+        slab("bead_l", gx - 0.006, D - 0.022, gx + 0.006, D - 0.016, 0.13, 1.03, "lobby_wains_dark", rough=0.8)
+        gx += 0.24
+    slab("rail_l", 0.0, D - 0.05, W, D, 1.03, 1.105, "wood_dark", bevel=0.014)
+    slab("base_l", 0.0, D - 0.05, W, D, 0.02, 0.13, "wood_deep", bevel=0.012)
+    slab("wains_r", W - 0.016, 0.0, W, D - 0.016, 0.13, 1.03, "lobby_wains", rough=0.8)
+    gy = 0.24
+    while gy < D - 0.05:
+        slab("bead_r", W - 0.022, gy - 0.006, W - 0.016, gy + 0.006, 0.13, 1.03, "lobby_wains_dark", rough=0.8)
+        gy += 0.24
+    slab("rail_r", W - 0.05, 0.0, W, D - 0.05, 1.03, 1.105, "wood_dark", bevel=0.014)
+    slab("base_r", W - 0.05, 0.0, W, D - 0.05, 0.02, 0.13, "wood_deep", bevel=0.012)
+
+
+def build_landing(night: bool):
+    build_landing_shell()
+    hall_runner()
+    _landing_window(night)
+    _landing_bench()
+    _hall_plant(0.46, 3.74, 0.95)
+    _hall_plant(ROOM_W - 0.46, ROOM_D - 0.46, 0.88)
+    for i, xc in enumerate(LANDING_DOOR_XS):
+        _name, _dest, _label, text = LANDING_DOORS[i]
+        _hall_door_back(xc, HALL_DOOR_TONES[i % len(HALL_DOOR_TONES)], text)
+    _hall_door_right(LANDING_STAIR_DOOR_Y, HALL_DOOR_TONES[1], "STAIRS")
+    paintings = [
+        (2.30, 1.60, 0.55, 0.72, 0),
+        (4.30, 1.62, 0.58, 0.76, 1),
+        (6.30, 1.60, 0.55, 0.72, 0),
+        (8.30, 1.62, 0.58, 0.76, 1),
+        (10.30, 1.60, 0.55, 0.72, 0),
+    ]
+    for xc, zc, w, h, kind in paintings:
+        _hall_painting(xc, zc, w, h, kind)
+    for x in LANDING_PENDANT_XS:
+        _hall_pendant(x, night)
+
+
 # --------------------------------------------------------------------------- lighting / camera
 def _sun(name, v_from, energy, color, angle_deg):
     d = bpy.data.lights.new(name, "SUN")
@@ -1933,6 +2076,24 @@ def setup_lights(night: bool, room_id: str = "bedroom_1"):
             for i, x in enumerate(HALL_PENDANT_XS):
                 _point("HallLampDay%d" % i, (x, ROOM_D * 0.5, 1.95), 10, (1.0, 0.80, 0.55), 0.13)
             _point("VendGlowDay", (VENDING_CX, ROOM_D - 1.15, 1.35), 6, (0.82, 0.92, 1.0), 0.2)
+        return
+    if room_id == "landing":
+        if night:
+            bg.inputs[0].default_value = (0.34, 0.42, 0.68, 1.0)
+            bg.inputs[1].default_value = 0.26
+            _sun("Moon", (-0.48, -0.32, 0.82), 0.62, (0.60, 0.72, 1.0), 24)
+            _sun("RimFill", (0.58, -0.52, 0.42), 0.18, (0.52, 0.64, 1.0), 40)
+            for i, x in enumerate(LANDING_PENDANT_XS):
+                _point("LandLampNight%d" % i, (x, ROOM_D * 0.5, 1.95), 34, (1.0, 0.80, 0.55), 0.13)
+            _point("LandWindowNight", (ROOM_W - 0.8, LANDING_WINDOW_Y, 1.6), 22, (0.62, 0.74, 1.0), 0.26)
+        else:
+            bg.inputs[0].default_value = (0.70, 0.77, 0.86, 1.0)
+            bg.inputs[1].default_value = 0.50
+            _sun("Key", (-0.66, -0.16, 0.74), 2.4, (1.0, 0.94, 0.85), 16)
+            _sun("Fill", (0.60, -0.62, 0.50), 0.56, (0.76, 0.85, 1.0), 38)
+            for i, x in enumerate(LANDING_PENDANT_XS):
+                _point("LandLampDay%d" % i, (x, ROOM_D * 0.5, 1.95), 10, (1.0, 0.80, 0.55), 0.13)
+            _point("LandWindowDay", (ROOM_W - 0.8, LANDING_WINDOW_Y, 1.6), 8, (0.82, 0.90, 1.0), 0.22)
         return
     if room_id == "lobby":
         if night:
@@ -2147,8 +2308,8 @@ def compute_layout(room_id: str) -> dict:
         door_wall = "right"
         door_open = [0.55, 1.50]
     elif room_id == "bedroom_2":
-        exit_dest_id = "hallway"
-        exit_dest_label = "the hallway"
+        exit_dest_id = "landing"
+        exit_dest_label = "the upper landing"
         search_logical = {}
         extra_doors = []
         exit_floor = (0.82, 3.55)
@@ -2245,10 +2406,12 @@ def compute_layout(room_id: str) -> dict:
             f = (ROOM_W - HALL_SIDE_TRIGGER_DEPTH, yc)
             extra_doors.append({"node": node, "dest_id": dest, "dest_label": label,
                                 "pos_floor_m": [round(f[0], 3), round(f[1], 3)], "pos_logical": fl(*f)})
+        f = HALL_LANDING_SPOT
+        extra_doors.append({"node": "DoorToLanding", "dest_id": "landing", "dest_label": "the upper landing",
+                            "pos_floor_m": [round(f[0], 3), round(f[1], 3)], "pos_logical": fl(*f)})
         search_floor = {
             "hall_board": (HALL_NB_CX, ROOM_D - 0.78),
             "hallway_vending": (VENDING_CX, ROOM_D - 0.78),
-            "hallway_stairs": HALL_STAIR_SPOT,
         }
         search_logical = {}
         spawn_floor = (VENDING_CX, mid_y - 0.05)
@@ -2280,6 +2443,42 @@ def compute_layout(room_id: str) -> dict:
             "pendants": {"x_m": list(HALL_PENDANT_XS), "y_m": mid_y},
             "presence_spots_logical": [fl(2.4, mid_y - 0.05), fl(4.6, mid_y - 0.05), fl(8.2, mid_y - 0.05)],
         }
+    elif room_id == "landing":
+        mid_y = ROOM_D * 0.5
+        trig_y = ROOM_D - LANDING_TRIGGER_DEPTH
+        exit_dest_id = "hallway"
+        exit_dest_label = "the hallway"
+        exit_floor = LANDING_EXIT_SPOT
+        extra_doors = []
+        for k, (node, dest, label, _txt) in enumerate(LANDING_DOORS):
+            f = (LANDING_DOOR_XS[k], trig_y)
+            extra_doors.append({"node": node, "dest_id": dest, "dest_label": label,
+                                "pos_floor_m": [round(f[0], 3), round(f[1], 3)], "pos_logical": fl(*f)})
+        search_floor = {
+            "hallway_stairs": LANDING_STAIR_SEARCH,
+        }
+        search_logical = {}
+        spawn_floor = (10.20, mid_y - 0.40)
+        door_wall = "right"
+        door_open = [round(LANDING_STAIR_DOOR_Y - 0.50, 3), round(LANDING_STAIR_DOOR_Y + 0.50, 3)]
+        colliders = [
+            {"name": "WindowSeat", "polygon": _rect_pts(ROOM_W - 0.46, LANDING_BENCH_CY - 0.44,
+                                                         ROOM_W - 0.04, LANDING_BENCH_CY + 0.44)},
+        ]
+        objects = {
+            "back_wall_doors": {"wall": "left", "x_m": [round(x, 3) for x in LANDING_DOOR_XS],
+                                "labels": [d[3] for d in LANDING_DOORS]},
+            "end_wall_doors": {"wall": "right", "y_m": [LANDING_STAIR_DOOR_Y], "labels": ["STAIRS"]},
+            "window": {"wall": "right", "center_m": [round(ROOM_W - 0.03, 3), LANDING_WINDOW_Y],
+                       "z_range_m": [1.10, 2.06]},
+            "bench": {"center_floor_m": [round(ROOM_W - 0.27, 3), LANDING_BENCH_CY], "size_m": [0.34, 0.84]},
+            "paintings": {"wall": "left", "center_x_m": [2.30, 4.30, 6.30, 8.30, 10.30],
+                          "z_center_m": [1.60, 1.62, 1.60, 1.62, 1.60]},
+            "plants": {"floor_m": [[0.46, 3.74], [round(ROOM_W - 0.46, 3), round(ROOM_D - 0.46, 3)]]},
+            "runner": {"center_floor_m": [round((0.16 + ROOM_W - 0.86) * 0.5, 3), mid_y],
+                       "size_m": [round(ROOM_W - 1.02, 3), 0.72]},
+            "pendants": {"x_m": list(LANDING_PENDANT_XS), "y_m": mid_y},
+        }
     else:
         raise SystemExit(f"no layout for room {room_id}")
     wall_centre = fl(ROOM_W * 0.5, ROOM_D * 0.5)
@@ -2295,7 +2494,7 @@ def compute_layout(room_id: str) -> dict:
             "floor_corners_logical": [fl(0, 0), fl(ROOM_W, 0), fl(ROOM_W, ROOM_D), fl(0, ROOM_D)],
             "room_center_logical": wall_centre,
         },
-        "metres": {"w": ROOM_W, "d": ROOM_D, "wall_height": HALL_H if room_id == "hallway" else WALL_H},
+        "metres": {"w": ROOM_W, "d": ROOM_D, "wall_height": HALL_H if room_id in ("hallway", "landing") else WALL_H},
         "exit": {
             "node": "ExitDoor", "dest_id": exit_dest_id, "dest_label": exit_dest_label,
             "pos_floor_m": [round(float(v), 3) for v in exit_floor],
@@ -2330,7 +2529,8 @@ def write_layout(room_id: str) -> None:
 
 
 # --------------------------------------------------------------------------- main
-BUILDERS = {"bedroom_1": build_bedroom_1, "bedroom_2": build_bedroom_2, "lobby": build_lobby, "hallway": build_hallway}
+BUILDERS = {"bedroom_1": build_bedroom_1, "bedroom_2": build_bedroom_2, "lobby": build_lobby,
+            "hallway": build_hallway, "landing": build_landing}
 
 
 def build_scene(room_id: str, night: bool):
@@ -2362,6 +2562,8 @@ def main():
         samples_day, samples_night, samples_over = 48, 40, 24
     if room == "hallway":
         over_res = (1020, 340) if mode == "draft" else (1360, 400)
+    if room == "landing":
+        over_res = (1020, 380) if mode == "draft" else (1360, 460)
 
     only_arg = args[2] if len(args) > 2 and args[2] else "day,night,overhead"
     only = {v.strip() for v in only_arg.split(",") if v.strip()}

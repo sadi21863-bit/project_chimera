@@ -48,14 +48,19 @@ is measured from the current repo code/assets. No NLT assets are used.
 - **Doors**: Lobby ExitDoor -> `campus`; DoorToCorridor -> `hallway`. The corridor
   cutaway is deliberately roomy instead of a packed row: five doors (ExitDoor -> `lobby`,
   DoorToCommon -> `common_room`, DoorToKitchen -> `kitchen`, DoorToBathroom -> `bathroom`,
-  DoorToBedroom1 (Alex) on the end wall -> `bedroom_1`) spaced ~2.1 m apart with the
-  vending machine, noticeboard + radiator, framed pictures, staircase and bench between
-  them. All single-room exits (bedrooms 1–6, Daniel, bathroom) return to `hallway`;
-  common/kitchen exits already lead to `hallway`. Bedrooms 2–6 / Daniel are reached from
-  the travel map (click the room node), matching NLT's one-room-at-a-time flow. Bookings
-  in `docs/room_layouts/<room>.json`; door triggers are placed at the corridor's walkable
-  threshold (0.95 m off the wall) so every door prompt wins in front of its own door.
-  Lobby front-door / corridor trigger prompts are mapped in the layout JSON too.
+  DoorToBedroom1 (Alex) on the end wall -> `bedroom_1`) spaced ~2.1–3.3 m apart with the
+  vending machine, noticeboard + radiator, framed pictures and bench between them, plus a
+  sixth doorway at the front-right staircase: DoorToLanding -> `landing` ("the upper
+  landing"). The J06c **Upper Landing** (12.8 × 4.2 m) carries six back-wall doors spaced
+  2.0 m apart (JORDAN, SAM, RILEY, MORGAN, CASEY, DANIEL) with gallery pictures between,
+  a right-wall STAIRS ExitDoor -> `hallway`, a window + window seat and the
+  `hallway_stairs` staircase search point. So the whole dorm is walkable: Campus <->
+  Lobby <-> Corridor <-> Common/Kitchen/Bath/Alex and Corridor <-> Upper Landing <->
+  Jordan/Sam/Riley/Morgan/Casey/Daniel, one room at a time (the travel map remains an
+  optional shortcut). Every room exit matches the walkable graph (bedroom_2..6 and
+  daniel_room exit to `landing`; bedroom_1 and bathroom exit to `hallway`; lobby and
+  corridor link both ways). Bookings in `docs/room_layouts/<room>.json`; door triggers
+  sit near the walkable threshold so every door prompt wins in front of its own door.
 - **Per-room presence** (`scripts/world/room_npc_presence.gd`): reads
   `NpcProfileFactory` schedules each hour; spawns matching NPCs at spots in the room,
   hides labels, matches sprite apparent height to the room camera, adds an
@@ -71,6 +76,17 @@ is measured from the current repo code/assets. No NLT assets are used.
   eavesdrop watchers and the door-aware navmesh regression tests.
 
 ## 4. Priority fixes (proposed jobs)
+
+**Landed since this comparison:** J19 floor-plan travel-map dashboard
+(`travel_map_v2` now renders the 1400×800 Crestwood Hall survey plate from
+`tools/make_floor_plan.py`, with interactive room hotspots, here/visited/
+undiscovered states, resident dots from the active location and an off-plan
+sidebar for campus/town/future ids; `test_travel_map_v2` 188 checks), the J06b
+Corridor + J06c Upper Landing walkable room graph (all rooms reachable via
+doors one room at a time), and the J21 character-factory prototype
+(`tools/blender/character_factory.py` + `tools/character_frames_to_godot.py`,
+draft detective sheet with 8 directions × idle/walk/talk; Godot `SpriteFrames`
+swap and scale/talk hookup still pending).
 
 1. **J21 character_factory (P0)** — procedural Blender cast: 8 characters (detective +
    6 residents + dean) in the palette accent outfits, true-iso camera, 8 directions,
@@ -91,9 +107,9 @@ is measured from the current repo code/assets. No NLT assets are used.
 5. **Map dashboard (J19, P1)** — replace node map with the Crestwood Hall floor plan
    (`crestwood_hall_plan.png`), Lobby/room markers, door links and per-room NPC dots
    driven by the same schedule lookup as presence.
-6. **Corridor/room graph (P2)** — J06b replaced legacy `hallway` with a real single-room
-   corridor cutaway (five spaced doors + vending/noticeboard/staircase/bench). Next:
-   expand it into a connected room graph (e.g. an upper landing off the staircase for
-   the remaining resident doors) so fewer rooms rely on map clicks and the open-world
-   walk between rooms feels continuous like NLT. Keep the whole-floor plate as the
-   map/overview.
+6. **Corridor/room graph (P2)** — J06b Corridor + J06c Upper Landing now connect every
+   room by walking (Lobby <-> Corridor <-> Common/Kitchen/Bath/Alex and Corridor <->
+   Landing <-> Jordan/Sam/Riley/Morgan/Casey/Daniel), one room at a time; the travel map
+   is an optional shortcut. Next open-world step: replace the placeholder node map with
+   the floor-plan dashboard (J19) and expand outdoor/campus walkability while keeping
+   the whole-floor plate as overview/simulation only.

@@ -1,0 +1,180 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scenes/dorm/bedroom.gd" id="ext_room"]
+
+[ext_resource type="Script" path="res://scripts/player/door_trigger.gd" id="ext_door"]
+
+[ext_resource type="Script" path="res://scripts/player/search_point.gd" id="ext_sp"]
+
+[ext_resource type="Script" path="res://scripts/ui/archival_backdrop.gd" id="ext_bd"]
+
+[sub_resource type="RectangleShape2D" id="layout_wall_0"]
+size = Vector2(150.7, 18)
+
+[sub_resource type="RectangleShape2D" id="layout_wall_1"]
+size = Vector2(49.46, 18)
+
+[sub_resource type="RectangleShape2D" id="layout_wall_2"]
+size = Vector2(150.7, 18)
+
+[sub_resource type="RectangleShape2D" id="layout_wall_3"]
+size = Vector2(49.46, 18)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_windowseat"]
+points = PackedVector2Array(2.343, 3.83, 6.633, 1.35, -2.347, -3.83, -6.627, -1.35)
+
+[sub_resource type="CircleShape2D" id="sub_door_trigger"]
+radius = 10.0
+
+[sub_resource type="CircleShape2D" id="sub_sp"]
+radius = 16.0
+
+[node name="Landing" type="Node2D"]
+script = ExtResource("ext_room")
+room_id = "landing"
+display_name = "Upper Landing"
+
+[node name="Backdrop" type="Node2D" parent="."]
+script = ExtResource("ext_bd")
+plate_set = "room"
+plate_key = "landing"
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="WallFrontRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(121.92, 113.59)
+rotation = -0.524
+shape = SubResource("layout_wall_0")
+
+[node name="WallBackRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(165.76, 47.96)
+rotation = -2.618
+shape = SubResource("layout_wall_1")
+
+[node name="WallBackLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(70.08, 73.27)
+rotation = 2.618
+shape = SubResource("layout_wall_2")
+
+[node name="WallFrontLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(26.24, 138.9)
+rotation = 0.524
+shape = SubResource("layout_wall_3")
+
+[node name="NorthVisual" type="ColorRect" parent="Walls"]
+offset_left = 0
+offset_top = 0
+offset_right = 192
+offset_bottom = 10
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="SouthVisual" type="ColorRect" parent="Walls"]
+offset_left = 0
+offset_top = 150
+offset_right = 192
+offset_bottom = 160
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="WestVisual" type="ColorRect" parent="Walls"]
+offset_left = 0
+offset_top = 10
+offset_right = 10
+offset_bottom = 150
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="EastVisual" type="ColorRect" parent="Walls"]
+offset_left = 182
+offset_top = 10
+offset_right = 192
+offset_bottom = 150
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="ExitDoor" type="Area2D" parent="."]
+script = ExtResource("ext_door")
+dest_label = "the hallway"
+dest_id = "hallway"
+position = Vector2(152.08, 71.06)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor"]
+shape = SubResource("sub_door_trigger")
+
+[node name="DoorToBedroom2" type="Area2D" parent="."]
+script = ExtResource("ext_door")
+dest_label = "Jordan's room"
+dest_id = "bedroom_2"
+position = Vector2(32.27, 116.68)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToBedroom2"]
+shape = SubResource("sub_door_trigger")
+
+[node name="DoorToBedroom3" type="Area2D" parent="."]
+script = ExtResource("ext_door")
+dest_label = "Sam's room"
+dest_id = "bedroom_3"
+position = Vector2(52.67, 104.91)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToBedroom3"]
+shape = SubResource("sub_door_trigger")
+
+[node name="DoorToBedroom4" type="Area2D" parent="."]
+script = ExtResource("ext_door")
+dest_label = "Riley's room"
+dest_id = "bedroom_4"
+position = Vector2(73.06, 93.14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToBedroom4"]
+shape = SubResource("sub_door_trigger")
+
+[node name="DoorToBedroom5" type="Area2D" parent="."]
+script = ExtResource("ext_door")
+dest_label = "Morgan's room"
+dest_id = "bedroom_5"
+position = Vector2(93.45, 81.36)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToBedroom5"]
+shape = SubResource("sub_door_trigger")
+
+[node name="DoorToBedroom6" type="Area2D" parent="."]
+script = ExtResource("ext_door")
+dest_label = "Casey's room"
+dest_id = "bedroom_6"
+position = Vector2(113.84, 69.59)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToBedroom6"]
+shape = SubResource("sub_door_trigger")
+
+[node name="DoorToDaniel" type="Area2D" parent="."]
+script = ExtResource("ext_door")
+dest_label = "Daniel's room"
+dest_id = "daniel_room"
+position = Vector2(134.24, 57.82)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToDaniel"]
+shape = SubResource("sub_door_trigger")
+
+[node name="Furniture" type="Node2D" parent="."]
+
+[node name="WindowSeat" type="StaticBody2D" parent="Furniture"]
+position = Vector2(152.077, 53.4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/WindowSeat"]
+shape = SubResource("layout_col_windowseat")
+
+[node name="SearchPoints" type="Node2D" parent="."]
+
+[node name="Stairs" type="Area2D" parent="SearchPoints"]
+script = ExtResource("ext_sp")
+position = Vector2(145.96, 63.41)
+point_id = "hallway_stairs"
+label = "the staircase"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SearchPoints/Stairs"]
+shape = SubResource("sub_sp")
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(138.82, 73.41)

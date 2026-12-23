@@ -152,7 +152,7 @@ const POINTS := {
 			{"id": "check_fridge", "label": "Check the fridge", "reveal_clue": "clue_pills", "risk": "safe",
 				"flavor": "Inside the fridge: leftover pizza, energy drinks, and a small bottle with no label. Riley's handwriting on a sticky note: 'Take 1 before bed.'"},
 		]},
-	"hallway_stairs": {"room": "hallway", "label": "the staircase",
+	"hallway_stairs": {"room": "landing", "label": "the staircase",
 		"actions": [
 			{"id": "check_railing", "label": "Check the railing", "reveal_clue": "", "risk": "safe",
 				"flavor": "Scuff marks on the railing. Something — or someone — hit this hard on the way down. The marks are fresh, gouged into the wood."},

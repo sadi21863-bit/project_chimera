@@ -36,11 +36,17 @@ No flat top-down 90° views, no front-view sprites in rooms.
   J06b Corridor: 10.6 × 4.0 m with four widely spaced back-wall doors — LOBBY,
   COMMON, KITCHEN, BATH — plus ALEX on the end wall, the lit SNACKS vending
   machine, cork noticeboard + radiator, two framed pictures, deep-wood wainscot,
-  runner, ascending staircase in the front-right corner and a teal bench + plants;
+  ascending staircase in the front-right corner — now a real DoorToLanding up to the
+  J06c Upper Landing — and a teal bench + plants) — J06c Upper Landing: 12.8 × 4.2 m,
+  six back-wall doors spaced 2.0 m apart (JORDAN, SAM, RILEY, MORGAN, CASEY, DANIEL)
+  with five framed gallery pictures in the 0.91 m wall gaps, a right-wall STAIRS door
+  back down to the corridor, a curtained window above a teal window seat, two plants
+  and three amber pendant globes.
   J07 Alex: right-wall wood door; J08 Jordan: left wall, hinged far jamb, 85° open).
   Every room varies floor direction, furniture silhouettes and palette per the color bible;
   long rooms use their own `ROOM_FRAMES` entry (same 192 × 160 logical plate, different
-  `PX_M`/`CX`/`CY` — corridor: 62.96 px/m, CX 213.08, CY 545.0, 2.42 m walls).
+  `PX_M`/`CX`/`CY` — corridor: 62.96 px/m, CX 213.08, CY 545.0; upper landing: 54.07 px/m,
+  CX 195.59, CY 538.0; both 2.42 m walls).
   Single-room interiors show only their own room plus the residents whose schedule puts
   them there (`scripts/world/room_npc_presence.gd`); the whole-floor Crestwood plate is the
   map/overview, not the playable entry. Rooms not directly on the corridor are picked from

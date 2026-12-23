@@ -47,7 +47,7 @@ func _ready() -> void:
 ## in this room (owner home in their bedroom, residents in shared rooms/corridor)
 ## as idle characters inside the room instead of on a shared whole-floor mesh.
 func _attach_room_presence() -> void:
-	if room_id == "" or room_id == "daniel_room":
+	if room_id == "" or room_id == "daniel_room" or room_id == "landing":
 		return
 	var spots := []
 	if room_id == "hallway":
