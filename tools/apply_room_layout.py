@@ -29,6 +29,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LAYOUT_DIR = ROOT / "docs" / "room_layouts"
 SCENE_DIR = ROOT / "godot" / "scenes" / "dorm"
+## Off-campus interiors (J22-J28) keep their scenes under scenes/locations/.
+LOCATION_SCENE_DIR = ROOT / "godot" / "scenes" / "locations"
+LOCATION_SCENE_IDS = {"university", "library", "police_station", "hospital", "bar", "server_room", "detective_room"}
+
+
+def scene_dir_for(room_id: str) -> Path:
+    return LOCATION_SCENE_DIR if room_id in LOCATION_SCENE_IDS else SCENE_DIR
 
 
 def num(v: float) -> str:
@@ -112,7 +119,7 @@ def make_visual_rect(name: str, x0, y0, x1, y1) -> dict:
 
 def apply_room(room_id: str) -> int:
     layout = json.loads((LAYOUT_DIR / f"{room_id}.json").read_text(encoding="utf-8"))
-    scene_path = SCENE_DIR / f"{room_id}.tscn"
+    scene_path = scene_dir_for(room_id) / f"{room_id}.tscn"
     original = scene_path.read_text(encoding="utf-8")
     gd_line, exts, old_subs, nodes = parse_scene(original)
     plate = layout["plate"]

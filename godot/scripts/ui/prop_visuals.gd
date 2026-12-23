@@ -13,7 +13,7 @@ static func is_baked_cutaway(root: Node) -> bool:
 	var key := str(backdrop.get("plate_key"))
 	if key == "":
 		return false
-	var plate: Dictionary = BACKDROP.ROOM_PLATES.get(key, {})
+	var plate: Dictionary = BACKDROP.room_plate(key)
 	return bool(plate.get("cutaway", false))
 
 static func add_sprite(parent: Node2D, asset: String, at: Vector2, scale_factor: float = 0.2, z: int = 1, tint: Color = Color.WHITE) -> Sprite2D:

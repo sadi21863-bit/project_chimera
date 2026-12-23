@@ -94,6 +94,23 @@ const PLATE_SETS := {
 	},
 }
 
+## Extra per-location cutaway plates (J22-J28) live in their own registry file so
+## location interiors can be wired without touching the dorm ROOM_PLATES table.
+const EXTRA_PLATES := preload("res://scripts/ui/room_plates_locations.gd")
+
+
+## Merged lookup across ROOM_PLATES and the location-interior registry. Returns {}
+## when the key is not a known baked plate.
+static func room_plate(key: String) -> Dictionary:
+	if key == "":
+		return {}
+	if ROOM_PLATES.has(key):
+		return ROOM_PLATES[key]
+	if EXTRA_PLATES.ROOM_PLATES.has(key):
+		return EXTRA_PLATES.ROOM_PLATES[key]
+	return {}
+
+
 const DAY_START := 6.0
 const DAY_END := 19.0
 
@@ -142,8 +159,10 @@ func _ready() -> void:
 
 
 func _plate() -> Dictionary:
-	if plate_key != "" and ROOM_PLATES.has(plate_key):
-		return ROOM_PLATES[plate_key]
+	if plate_key != "":
+		var known := room_plate(plate_key)
+		if not known.is_empty():
+			return known
 	var plate: Dictionary = PLATE_SETS.get(plate_set, {})
 	if plate.is_empty():
 		push_warning("ArchivalBackdrop unknown plate_set '%s'; using dorm plates" % plate_set)

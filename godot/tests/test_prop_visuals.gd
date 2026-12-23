@@ -92,14 +92,16 @@ func _check_current() -> int:
 	var backdrop := _loc.get_node_or_null("Backdrop")
 	var plate_key := str(backdrop.get("plate_key")) if backdrop != null else ""
 	var cutaway := false
-	if plate_key != "" and ArchivalBackdrop.ROOM_PLATES.has(plate_key):
-		cutaway = bool(ArchivalBackdrop.ROOM_PLATES[plate_key].get("cutaway", false))
+	if plate_key != "":
+		var plate_entry: Dictionary = ArchivalBackdrop.room_plate(plate_key)
+		cutaway = bool(plate_entry.get("cutaway", false))
 	if cutaway:
+		var plate_data: Dictionary = ArchivalBackdrop.room_plate(plate_key)
 		if not props.is_empty():
 			failures += 1
 			print("FAIL: %s is a baked cutaway room but still spawns %d sprite props" % [path.get_file(), props.size()])
 		for view in ["day", "night"]:
-			var res := str(ArchivalBackdrop.ROOM_PLATES[plate_key].get(view, ""))
+			var res := str(plate_data.get(view, ""))
 			if res == "" or not ResourceLoader.exists(res):
 				failures += 1
 				print("FAIL: %s cutaway plate missing %s (%s)" % [path.get_file(), view, res])

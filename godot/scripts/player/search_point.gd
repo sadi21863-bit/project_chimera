@@ -24,8 +24,8 @@ func maybe_add_cutaway_glint() -> void:
 		var backdrop := node.get_node_or_null("Backdrop")
 		if backdrop != null:
 			var key := str(backdrop.get("plate_key"))
-			var plates = ArchivalBackdrop.ROOM_PLATES
-			if key != "" and plates.has(key) and bool(plates[key].get("cutaway", false)):
+			var plate: Dictionary = ArchivalBackdrop.room_plate(key)
+			if bool(plate.get("cutaway", false)):
 				var glint := SearchGlint.new()
 				glint.name = "SearchGlint"
 				glint.position = Vector2(0.0, -5.0)
