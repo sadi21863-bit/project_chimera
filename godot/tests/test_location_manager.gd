@@ -13,8 +13,8 @@ func _initialize() -> void:
 	lm.set("_scheduler", sched)
 	var failures := 0
 
-	if lm.current_id != "dorm":
-		failures += 1; print("FAIL: should start at the dorm")
+	if lm.current_id != "lobby":
+		failures += 1; print("FAIL: should start in the lobby single-room entry")
 	if not lm.LOCATIONS.has("detective_room"):
 		failures += 1; print("FAIL: detective_room should be a known location")
 	if not lm.LOCATIONS.has("police_station"):
@@ -27,13 +27,13 @@ func _initialize() -> void:
 
 	if lm.travel("nowhere") != false:
 		failures += 1; print("FAIL: unknown destination should return false")
-	if lm.travel("dorm") != false:
+	if lm.travel("lobby") != false:
 		failures += 1; print("FAIL: travelling to the current location should return false")
 
 	if not lm.is_unvisited("detective_room"):
 		failures += 1; print("FAIL: detective_room should start unvisited")
-	if lm.is_unvisited("dorm"):
-		failures += 1; print("FAIL: dorm should start visited (you begin there)")
+	if lm.is_unvisited("lobby"):
+		failures += 1; print("FAIL: lobby should start visited (you begin there)")
 
 	if lm.travel("detective_room") != true:
 		failures += 1; print("FAIL: valid travel should return true")

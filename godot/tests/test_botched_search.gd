@@ -33,6 +33,7 @@ func _process(_delta: float) -> bool:
 		# --- integration: real SearchPanel -> main.gd -> Consequences wiring ---
 		consequences.reset()
 		game_flow.phase = game_flow.Phase.CHOICE
+		root.get_node("LocationManager").current_id = "dorm"  # these suites exercise the whole-floor hub
 		_main = load("res://scenes/main.tscn").instantiate()
 		root.add_child(_main)
 		game_flow.choose_murder()  # -> INVESTIGATION

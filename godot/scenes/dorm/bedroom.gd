@@ -19,6 +19,7 @@ const ACCESS_DATA := preload("res://scripts/access/access_data.gd")
 const CATCH_MODEL := preload("res://scripts/access/catch_model.gd")
 const DETECTIVE_SCENE := preload("res://scenes/player/detective.tscn")
 const PROP_VISUALS := preload("res://scripts/ui/prop_visuals.gd")
+const PRESENCE := preload("res://scripts/world/room_npc_presence.gd")
 const SPOT_OFFSETS := [Vector2(300, 220), Vector2(220, 300), Vector2(380, 300), Vector2(300, 350)]
 
 @export var room_id := ""
@@ -39,6 +40,22 @@ func _ready() -> void:
 		PROP_VISUALS.decorate_generic(self, room_id)
 	else:
 		PROP_VISUALS.decorate_bedroom(self, room_id)
+	_attach_room_presence()
+
+
+## NLT-style single-room presence: show whoever's schedule currently puts them
+## in this room (owner home in their bedroom, residents in shared rooms/corridor)
+## as idle characters inside the room instead of on a shared whole-floor mesh.
+func _attach_room_presence() -> void:
+	if room_id == "" or room_id == "daniel_room":
+		return
+	var spawn := Vector2(96, 110)
+	var marker := get_node_or_null("PlayerSpawn") as Marker2D
+	if marker != null:
+		spawn = marker.position
+	var p = PRESENCE.new()
+	p.setup(self, [room_id], [spawn + Vector2(42, 2)])
+	add_child(p)
 
 
 func _spawn_detective() -> void:

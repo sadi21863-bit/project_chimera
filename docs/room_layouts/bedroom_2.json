@@ -45,8 +45,8 @@
  },
  "exit": {
   "node": "ExitDoor",
-  "dest_id": "dorm",
-  "dest_label": "the hallway",
+  "dest_id": "lobby",
+  "dest_label": "the lobby",
   "pos_floor_m": [
    0.82,
    3.55
@@ -61,6 +61,7 @@
    1.5
   ]
  },
+ "extra_doors": [],
  "search_points": {
   "jordan_dresser": {
    "pos_floor_m": [

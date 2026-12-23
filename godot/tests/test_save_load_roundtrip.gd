@@ -12,6 +12,7 @@ var _wait := 0
 
 func _process(_delta: float) -> bool:
 	if _phase == 0:
+		root.get_node("LocationManager").current_id = "dorm"  # whole-floor hub path under test
 		_main = load("res://scenes/main.tscn").instantiate()
 		root.add_child(_main)
 		_phase = 1

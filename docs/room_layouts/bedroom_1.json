@@ -45,8 +45,8 @@
  },
  "exit": {
   "node": "ExitDoor",
-  "dest_id": "dorm",
-  "dest_label": "the hallway",
+  "dest_id": "lobby",
+  "dest_label": "the lobby",
   "pos_floor_m": [
    4.7,
    1.0
@@ -56,11 +56,12 @@
    90.38
   ],
   "door_wall": "right",
-  "opening_y_m": [
+  "wall_opening_m": [
    0.55,
    1.5
   ]
  },
+ "extra_doors": [],
  "search_points": {
   "bedroom_1_desk": {
    "pos_floor_m": [

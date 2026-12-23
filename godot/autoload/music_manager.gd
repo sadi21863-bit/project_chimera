@@ -79,6 +79,7 @@ const HOUR_MOOD := {
 
 # Per-location ambience overrides
 const LOCATION_AMBIENCE := {
+	"lobby": "ambience_dorm",
 	"dorm": "ambience_dorm",
 	"bedroom_1": "ambience_dorm", "bedroom_2": "ambience_dorm",
 	"bedroom_3": "ambience_dorm", "bedroom_4": "ambience_dorm",

@@ -30,8 +30,14 @@ No flat top-down 90° views, no front-view sprites in rooms.
   cut-cap, open front edges, and a 0.20 m plinth. Between them the walls carry the two-tone
   sky window (crimson/teal curtains on a brass rod) and one real door (0.95 × 2.02 m opening,
   frame/lintel/threshold, wood leaf swung into the room, brass room plaque); either back wall
-  may take the door (J07 Alex: right wall; J08 Jordan: left wall, hinged far jamb, 85° open).
+  may take the door (J06 Crestwood Hall Lobby: right-wall front double glass EXIT
+  doors to campus + left-wall closed ROOMS door to the corridor, reception counter,
+  pigeonhole key rack, grandfather clock, bench, noticeboard, runner/checker floor;
+  J07 Alex: right-wall wood door; J08 Jordan: left wall, hinged far jamb, 85° open).
   Every room varies floor direction, furniture silhouettes and palette per the color bible.
+  Single-room interiores show only their own room plus the residents whose schedule puts
+  them there (`scripts/world/room_npc_presence.gd`); the whole-floor Crestwood plate is the
+  map/overview, not the playable entry.
   The whole diorama floats on charcoal `#1a1816` → soft vignette (the plate border and the
   in-engine `CutawayVoid` surround are both `#1a1816`, so no plate rectangle is ever visible).
 - **Camera:** orthographic **az 45° / el 35.264°** (true isometric), plate design space

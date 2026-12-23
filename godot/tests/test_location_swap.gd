@@ -11,8 +11,8 @@ func _process(_delta: float) -> bool:
 		root.add_child(_main)
 		# starts in the dorm
 		var loc = _main.get_node("LocationHost").get_child(0)
-		if loc.name != "CrestwoodHall":
-			print("FAIL: should start in the dorm (got %s)" % loc.name); quit(1); return true
+		if loc.name != "CrestwoodHallLobby":
+			print("FAIL: should start in the lobby (got %s)" % loc.name); quit(1); return true
 		# travel to the detective's room
 		root.get_node("LocationManager").travel("detective_room")
 		return false

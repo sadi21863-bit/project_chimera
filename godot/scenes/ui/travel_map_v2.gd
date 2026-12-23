@@ -151,7 +151,7 @@ func _create_map_node(loc_id: String, pos: Vector2) -> Control:
 		if v != null and v is Dictionary:
 			visited = v
 
-	var is_current: bool = (loc_id == current_id)
+	var is_current: bool = (loc_id == current_id) or (current_id == "lobby" and loc_id == "dorm")
 	var is_visited: bool = visited.has(loc_id)
 
 	if is_current:
@@ -238,8 +238,10 @@ func _on_node_clicked(loc_id: String) -> void:
 	if lm == null:
 		return
 	var current_id = lm.get("current_id")
-	if current_id != null and loc_id == str(current_id):
-		return
+	if current_id != null:
+		var cur := str(current_id)
+		if loc_id == cur or (cur == "lobby" and loc_id == "dorm"):
+			return
 	travel_requested.emit(loc_id)
 	close()
 

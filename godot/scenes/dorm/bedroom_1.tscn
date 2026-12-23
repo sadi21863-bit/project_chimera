@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4]
+[gd_scene load_steps=34 format=4]
 
 [ext_resource type="TileSet" path="res://resources/tilesets/floor.tres" id="ext_1"]
 
@@ -9,6 +9,45 @@
 [ext_resource type="Script" path="res://scripts/player/search_point.gd" id="ext_4"]
 
 [ext_resource type="Script" path="res://scripts/ui/archival_backdrop.gd" id="ext_bd"]
+
+[sub_resource type="RectangleShape2D" id="layout_wall_0"]
+size = Vector2(109.18, 18)
+
+[sub_resource type="RectangleShape2D" id="layout_wall_1"]
+size = Vector2(90.97, 18)
+
+[sub_resource type="RectangleShape2D" id="layout_wall_2"]
+size = Vector2(109.17, 18)
+
+[sub_resource type="RectangleShape2D" id="layout_wall_3"]
+size = Vector2(90.98, 18)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_bed"]
+points = PackedVector2Array(10.935, 18.82, 32.595, 6.31, -10.935, -18.82, -32.595, -6.31)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_desk"]
+points = PackedVector2Array(7.778, 13.025, 22.557, 4.495, -7.783, -13.025, -22.553, -4.495)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_chair"]
+points = PackedVector2Array(0.002, 5.91, 10.242, 0, 0.002, -5.91, -10.248, 0)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_bookcase"]
+points = PackedVector2Array(-7.68, 8.985, 15.56, -4.435, 7.68, -8.985, -15.56, 4.435)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_wardrobe"]
+points = PackedVector2Array(3.545, 8.075, 13.985, 2.045, -3.545, -8.075, -13.985, -2.045)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_nightstand"]
+points = PackedVector2Array(-0.395, 5.915, 10.245, -0.225, 0.395, -5.915, -10.245, 0.225)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_plant"]
+points = PackedVector2Array(0, 4.098, 7.09, -0.002, 0, -4.092, -7.09, -0.002)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_suitcase"]
+points = PackedVector2Array(2.502, 6.575, 9.462, -3.935, -2.498, -6.575, -9.468, 3.935)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_doorleaf"]
+points = PackedVector2Array(4.425, -6.612, -5.935, 6.208, -4.425, 6.618, 5.935, -6.212)
 
 [sub_resource type="RectangleShape2D" id="layout_wall_0"]
 size = Vector2(109.18, 18)
@@ -135,8 +174,8 @@ color = Color(0.1, 0.09, 0.08, 1)
 [node name="ExitDoor" type="Area2D" parent="."]
 position = Vector2(161, 90.38)
 script = ExtResource("ext_3")
-dest_id = "dorm"
-dest_label = "the hallway"
+dest_id = "lobby"
+dest_label = "the lobby"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor"]
 shape = SubResource("sub_5")

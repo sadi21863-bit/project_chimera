@@ -55,9 +55,9 @@ position = Vector2(560, 400)
 [node name="DoorToDorm" type="Area2D" parent="." unique_id=927582568]
 position = Vector2(200, 200)
 script = ExtResource("2")
-dest_id = "dorm"
+dest_id = "lobby"
 dest_label = "Crestwood Hall"
-building_id = "dorm"
+building_id = "lobby"
 interior_entry_id = "main"
 return_area_id = "university"
 

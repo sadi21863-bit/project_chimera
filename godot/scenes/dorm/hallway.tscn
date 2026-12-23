@@ -123,6 +123,15 @@ dest_label = "the kitchen"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToKitchen"]
 shape = SubResource("sub_5")
 
+[node name="ExitDoor" type="Area2D" parent="."]
+position = Vector2(192, 82)
+script = ExtResource("ext_3")
+dest_id = "lobby"
+dest_label = "the lobby"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor"]
+shape = SubResource("sub_5")
+
 [node name="Furniture" type="Node2D" parent="."]
 
 [node name="Locker1" type="StaticBody2D" parent="Furniture"]

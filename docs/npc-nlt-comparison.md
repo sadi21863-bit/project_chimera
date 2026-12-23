@@ -1,0 +1,89 @@
+# NPC models & interaction design — comparison with NLT Media
+
+**Date:** 2026-12-23
+**Scope:** how our characters/models compare with NLT Media's games (Lust Epidemic,
+Treasure of Nadia, The Genesis Order, Symphony of the Serpent) and how they interact with
+the map, rooms, props and items. NLT observations come from
+`docs/nlt-media-reference-research.md` (sections 1–2, 8, title-by-title notes); our side
+is measured from the current repo code/assets. No NLT assets are used.
+
+## 1. Side-by-side
+
+| Aspect | NLT Media | Project Chimera today | Verdict |
+|---|---|---|---|
+| **Cast source** | 3D characters (Daz Genesis 2 -> 8/9, sculpted morphs, layered outfits, custom skin shaders), kitbashed scenes rendered in Daz/Iray (~90–200 s/frame) | Hand-authored procedural 32x32 RGBA pixel sprites embedded as `Image` resources in `godot/resources/sprite_frames/{alex,jordan,sam,riley,morgan,casey,dean,detective}.tres`; 4 directions x 3 walk frames + idle | **Major gap** — ours are low-res 2D sprites, not rendered 3D cast |
+| **Exploration sprite look** | Character models rendered from the **same elevated scene camera** with walk cycles, downscaled into sprite sheets that **share the background's lighting/shading** (explicitly *not* pixel art); in large night-city shots they become tiny figures | Pixel-art sprites scaled up 2.4x in Crestwood Hall (apparent ~64 px) or fit to 96 px apparent in rooms. Line art/solid fills, no scene lighting, visibly softer than the 1440x1200 rendered room plates | **Major gap** — style mismatch next to the new 3D cutaway rooms |
+| **Scale in room** | Full-height character sprites sized to the rendered room (~1/3 to 1/2 room height), grounded at feet, occluded by foreground parallax layers | Detective fixed at 96 px apparent at the fitted room zoom (matches 2.0 m door at ~60%, 2.1 m bed at ~59%). Per-room NPCs are set to the same 96 px apparent and hidden labels | Scale is now reasonable in room cutaways; silhouettes still read as chunky pixel dolls |
+| **Idle / animation** | Walk-cycle frames, idle states; dialogue is often a large full-body render | NPCs in the whole-floor hub play 4-dir `walk_*` + `idle_*` (3-frame loops). Per-room presence NPCs stand on `idle_down` only; the detective has walk cycles | Hub matches baseline; room NPCs need idle variety and facing/turn-to-player |
+| **Dialogue / portraits** | Full-body high-resolution renders composited over the room or cinematic, lit to match, name tag + Hide/Skip; portraits/busts with expression swaps in dossiers/roster | `dialogue_panel.gd` shows an SVG portrait (`assets/ui/portraits/<id>.svg`) + name/role/opening line, then opens the interrogation panel. No rendered expressions, no full-body stage over the live room | **Gap** — planned in J20/J21 (character_factory renders, dossiers) |
+| **Item icons / clue reveals** | 3D item icons rendered from the same assets; clue toast over the dimmed scene; artifact showcases | Search points use SVG/vector icons and text panels; clue discovery toast is styled UI; cutaways bake furniture/search items into the plate | Partial — functional, not rendered-object consistent |
+| **Map** | Building floor-plan screen + region map: rooms colour-coded, door/transition icons, roster and inventory on one screen; click to travel | `travel_map_v2` node diagram of locations ("dorm" node covers the building; `lobby` aliases to it), click any node to `LocationManager.travel()` (0–2 h travel time), small NPC colour dots | Functional; J19 dashboard will replace it |
+| **Room-to-room movement** | Real drawn doors; exiting loads the next framed room; same 3D model guarantees continuity (windows/rugs line up) | J06 pivot: entering Crestwood Hall from campus loads the single-room **Lobby** cutaway (front double glass doors -> campus; ROOMS door -> corridor); bedrooms exit back to Lobby; corridor <-> common/kitchen; other rooms via map click. Whole-floor `crestwood_hall.tscn` stays as overview/simulation, no longer the entry | **Now NLT-style one room at a time** (room graph still being expanded) |
+| **NPC placement / schedules** | Characters stand as authored actors in the current room; story/time-gated; they don't all exist in every view | New `room_npc_presence.gd`: for the room you are in, spawns only residents whose schedule currently targets that room (lobby/corridor uses the "hallway" routine block), idle at room spots, remove them when the schedule moves on. Whole-floor hub still simulates all 6 via navmesh + BehaviorTree | **Baseline implemented** this turn (Lobby + all `bedroom.gd` rooms, incl. owner-home in bedrooms) |
+| **NPC vs map collision/path** | 2D tile blockers / invisible collision in the pre-rendered room; sprites never cross drawn walls | Whole-floor hub: baked door-aware navmesh (4099791) routes NPCs through corridor/doors. Single-room scenes: no cross-room pathing at all; presence NPCs are stationary inside the room | Wall-crossing defect fixed in both modes |
+| **NPC AI & world items** | Schedules + story triggers; characters react to player progress, give quests/items, shops use rendered item cards | Whole-floor `DormNpc` BehaviorTree: schedule -> navmesh move -> idle -> AI branch (`AIClient` local/server/rule-based) that can `move`, `speak`, `interact` with `WorldObjects` catalogue (reserved so two NPCs can't use one object). Per-room presence NPCs currently idle + talk only (no AI actions in room scenes) | Ahead on autonomous AI simulation, behind on visible authoring/animation |
+| **Item interaction** | Separate transparent interactive sprites over the plate (can sparkle, disappear, open); same object art as the 3D scene | Search points (`SearchData` actions, labels, risk/flavor) are invisible Area2Ds; `bedroom.gd` derives them; new Lobby noticeboard reuses `dorm_entrance`. Risky-search witness/owner checks already read `_location.npcs`, so room presence NPCs now feed the witness/owner logic in rooms. Baked cutaway props cannot yet highlight/change state | **Gap** — add highlight/state prop sprites from layout JSON (J17/J29) |
+| **Sneak / witness systems** | Story-scripted; no generic catch meter documented in our references | Bedrooms keep `CatchModel` sneaking driven by schedule owner presence (now with the owner visible in the room). Suspicion moments and eavesdrop conversations still run only inside whole-floor `crestwood_hall.gd` — they do not fire in single-room scenes yet | Known post-pivot gap |
+
+## 2. How NLT characters touch the map, assets and items (from research)
+
+- **Map = floor plan**, rooms colour-coded with door/transition markers, plus roster and
+  inventory; the map is also how players jump between rooms (The Genesis Order).
+- **Scenes are single 3D sets**: large buildings are modelled once and each screen is a
+  camera inside that model, so doors, windows and rugs stay continuous. Exiting a room
+  goes through a drawn door to the next framed view.
+- **Characters are stage actors**: exploration sprites (rendered cast) walk inside the
+  framed room; dialogue overlays a full-body render directly on the live scene; story
+  beats/gates move or replace actors.
+- **Items are scene actors too**: interactive objects are separate transparent sprites
+  above the background plate so they can sparkle, be picked up, open, or be swapped
+  (renovation states use the same camera coordinates).
+- **NPC interaction is conversation-first**: talking opens dialogue/renders; shops,
+  dossiers and quests hang off characters rather than generic use-prompts.
+
+## 3. How our NPCs interact with the map/assets/items right now
+
+- **Entry / map**: campus Crestwood Hall door -> `lobby` location (single-room cutaway);
+  `travel_map_v2` still lists `dorm` as the building node and treats `lobby` as that node.
+- **Doors**: Lobby ExitDoor -> `campus`; DoorToCorridor -> `hallway`; hallway adds
+  ExitDoor -> `lobby`; bedrooms 1–8 and bathroom ExitDoor -> `lobby`; kitchen/common <->
+  hallway. Bookings in `docs/room_layouts/<room>.json`; door triggers use 10 px radius
+  in Lobby so prompts only appear near the doors.
+- **Per-room presence** (`scripts/world/room_npc_presence.gd`): reads
+  `NpcProfileFactory` schedules each hour; spawns matching NPCs at spots in the room,
+  hides labels, matches sprite apparent height to the room camera, adds an
+  `NpcInteractable` (F Talk to X) and removes them on schedule change. Attached by
+  `lobby.gd` (room key "hallway") and `bedroom.gd` (own `room_id`, covers bedrooms,
+  kitchen, common room, bathroom, old hallway scene).
+- **Talk flow**: `Interactor` picks the nearest `NpcInteractable` (F) -> `dialogue_panel`
+  (SVG portrait) -> interrogation panel; free-text AI is available there.
+- **Search / clues**: Lobby has the searchable `dorm_entrance` noticeboard; bedroom
+  search points untouched; risky-search consequences read the room's `npcs` array so the
+  owner/witness logic works with presence NPCs.
+- **Whole-floor scene** (`dorm`): still used for the simulation tests, suspicion /
+  eavesdrop watchers and the door-aware navmesh regression tests.
+
+## 4. Priority fixes (proposed jobs)
+
+1. **J21 character_factory (P0)** — procedural Blender cast: 8 characters (detective +
+   6 residents + dean) in the palette accent outfits, true-iso camera, 8 directions,
+   idle + walk cycle + talk pose, rendered at 4x and downscaled (not pixel art), same rim
+   light as rooms; 160 px source frames shown at 96 px apparent. Drop-in replacement for
+   `sprite_frames/*.tres` + `main._scale_detective_to_view` and presence styling.
+2. **J20 dialogue stage (P0)** — full-body rendered renders per suspect/expression over
+   the live room (dimmed) with name tag + Hide/Skip; replace SVG portraits in
+   `dialogue_panel` and dossiers. Use the same character models for item/clue icons.
+3. **Room-state props (P1)** — emit interactive prop sprites/markers from
+   `docs/room_layouts/<room>.json` (searchable item positions, glints, open/close
+   variants) so cutaway plates stop being static for search points.
+4. **Per-room systems migration (P1)** — move suspicion moments / eavesdrop
+   conversations (and their clue reveals) into single-room scenes (or a shared watcher
+   driven by room presence) so those clues remain reachable now that normal play no
+   longer loads the whole-floor hub; give presence NPCs a small in-room idle/wander and
+   face-the-player turn.
+5. **Map dashboard (J19, P1)** — replace node map with the Crestwood Hall floor plan
+   (`crestwood_hall_plan.png`), Lobby/room markers, door links and per-room NPC dots
+   driven by the same schedule lookup as presence.
+6. **Corridor/room graph (P2)** — replace legacy `hallway` vector plate and map-only
+   links with real single-room corridor scenes (visible doors to each room) so every
+   room is reachable by walking like NLT; keep whole-floor plate as the map/overview.

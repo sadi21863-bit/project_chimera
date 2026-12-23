@@ -3,6 +3,10 @@ extends Node
 ## Which places exist and where the detective currently is. Travelling advances time.
 
 const LOCATIONS := {
+	# Single-room building entry (J06 NLT-style pivot): entering Crestwood Hall
+	# from campus shows only the Lobby scene. The whole-floor cutaway stays
+	# available as "dorm" (map/overview + simulation tests).
+	"lobby": {"name": "Crestwood Hall", "scene": "res://scenes/dorm/lobby.tscn", "travel_hours": 0.0},
 	"dorm": {"name": "Crestwood Hall", "scene": "res://scenes/dorm/crestwood_hall.tscn", "travel_hours": 0.0},
 	"detective_room": {"name": "Your Room", "scene": "res://scenes/locations/detective_room.tscn", "travel_hours": 1.0},
 	"police_station": {"name": "Police Station", "scene": "res://scenes/locations/police_station.tscn", "travel_hours": 1.0},
@@ -30,8 +34,8 @@ const OUTDOOR_IDS := ["campus", "courtyard"]
 
 signal location_changing(dest_id: String)
 
-var current_id := "dorm"
-var visited: Dictionary = {"dorm": true}
+var current_id := "lobby"
+var visited: Dictionary = {"lobby": true}
 var _scheduler: Node = null
 
 
@@ -72,13 +76,13 @@ func get_save_data() -> Dictionary:
 
 
 func load_save_data(data: Dictionary) -> void:
-	current_id = str(data.get("current_id", "dorm"))
-	var raw_visited: Variant = data.get("visited", {"dorm": true})
-	visited = raw_visited if raw_visited is Dictionary else {"dorm": true}
+	current_id = str(data.get("current_id", "lobby"))
+	var raw_visited: Variant = data.get("visited", {"lobby": true})
+	visited = raw_visited if raw_visited is Dictionary else {"lobby": true}
 	location_changing.emit(current_id)
 
 
 func reset() -> void:
-	current_id = "dorm"
-	visited = {"dorm": true}
+	current_id = "lobby"
+	visited = {"lobby": true}
 	location_changing.emit(current_id)

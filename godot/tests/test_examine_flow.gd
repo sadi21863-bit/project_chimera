@@ -12,6 +12,7 @@ var _wait := 0
 
 func _process(_delta: float) -> bool:
 	if _phase == 0:
+		root.get_node("LocationManager").current_id = "dorm"  # these suites exercise the whole-floor hub
 		_main = load("res://scenes/main.tscn").instantiate()
 		root.add_child(_main)
 		var inv0 = root.get_node_or_null("Investigation")

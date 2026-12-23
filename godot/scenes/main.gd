@@ -40,6 +40,7 @@ const OUTDOOR_WORLD_SCENE := preload("res://scenes/locations/outdoor_world.tscn"
 const FreeTextRouter = preload("res://scripts/interrogation/free_text_router.gd")
 const OUTDOOR_ENTRY_POSITIONS := {
 	"dorm": Vector2(962.0, 590.0),
+	"lobby": Vector2(962.0, 590.0),
 	"university": Vector2(437.0, 200.0),
 	"police_station": Vector2(437.0, 590.0),
 }
@@ -403,7 +404,7 @@ func _update_day_night(hour: float, _m: int, _d: int) -> void:
 
 func _is_indoor(loc_id: String) -> bool:
 	match loc_id:
-		"dorm", "bedroom_1", "bedroom_2", "bedroom_3", "bedroom_4", "bedroom_5", "bedroom_6":
+		"lobby", "dorm", "bedroom_1", "bedroom_2", "bedroom_3", "bedroom_4", "bedroom_5", "bedroom_6":
 			return true
 		"daniel_room", "detective_room", "police_station", "university":
 			return true

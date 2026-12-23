@@ -105,7 +105,7 @@ color = Color(0.1, 0.09, 0.08, 1)
 [node name="ExitDoor" type="Area2D" parent="."]
 position = Vector2(112, 152)
 script = ExtResource("ext_3")
-dest_id = "dorm"
+dest_id = "lobby"
 dest_label = "the dorm"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor"]

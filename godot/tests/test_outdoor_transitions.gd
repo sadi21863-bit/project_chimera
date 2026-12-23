@@ -11,8 +11,8 @@ func _initialize() -> void:
 	var location_manager := root.get_node("LocationManager")
 	var location_host: Node2D = main.get_node("LocationHost")
 	var outdoor_host: Node2D = main.get_node("OutdoorWorldHost")
-	if location_host.get_child_count() != 1 or location_host.get_child(0).name != "CrestwoodHall":
-		_fail("initial dorm missing")
+	if location_host.get_child_count() != 1 or location_host.get_child(0).name != "CrestwoodHallLobby":
+		_fail("initial lobby missing")
 	location_manager.travel("campus")
 	await process_frame
 	await process_frame

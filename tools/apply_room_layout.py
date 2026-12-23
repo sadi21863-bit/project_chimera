@@ -158,6 +158,7 @@ def apply_room(room_id: str) -> int:
     exit_l = layout["exit"]
     spawn_l = layout["spawn"]
     search_l = layout["search_points"]
+    extra_doors = {str(d["node"]): d for d in layout.get("extra_doors", [])}
     walls_rects = [
         make_visual_rect("NorthVisual", 0, 0, log_w, 10),
         make_visual_rect("SouthVisual", 0, log_h - 10, log_w, log_h),
@@ -188,6 +189,11 @@ def apply_room(room_id: str) -> int:
                 set_prop(n["body"], "dest_id", f'"{exit_l["dest_id"]}"')
             if exit_l.get("dest_label"):
                 set_prop(n["body"], "dest_label", f'"{exit_l["dest_label"]}"')
+        elif n["name"] in extra_doors and n["type"] == "Area2D" and parent == ".":
+            ed = extra_doors[n["name"]]
+            set_prop(n["body"], "position", vec2(ed["pos_logical"]))
+            set_prop(n["body"], "dest_id", f'"{ed["dest_id"]}"')
+            set_prop(n["body"], "dest_label", f'"{ed["dest_label"]}"')
         elif n["name"] == "PlayerSpawn" and parent == ".":
             set_prop(n["body"], "position", vec2(spawn_l["pos_logical"]))
         elif parent == "SearchPoints" and n["type"] == "Area2D":

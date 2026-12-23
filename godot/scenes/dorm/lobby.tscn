@@ -1,0 +1,162 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scenes/dorm/lobby.gd" id="ext_room"]
+
+[ext_resource type="Script" path="res://scripts/player/door_trigger.gd" id="ext_door"]
+
+[ext_resource type="Script" path="res://scripts/player/search_point.gd" id="ext_sp"]
+
+[ext_resource type="Script" path="res://scripts/ui/archival_backdrop.gd" id="ext_bd"]
+
+[sub_resource type="RectangleShape2D" id="layout_wall_0"]
+size = Vector2(109.18, 18)
+
+[sub_resource type="RectangleShape2D" id="layout_wall_1"]
+size = Vector2(90.97, 18)
+
+[sub_resource type="RectangleShape2D" id="layout_wall_2"]
+size = Vector2(109.17, 18)
+
+[sub_resource type="RectangleShape2D" id="layout_wall_3"]
+size = Vector2(90.98, 18)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_receptiondesk"]
+points = PackedVector2Array(-9.85, 13.195, 22.85, -5.685, 9.85, -13.195, -22.85, 5.685)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_bench"]
+points = PackedVector2Array(5.315, 8.3, 14.375, 3.07, -5.315, -8.3, -14.375, -3.07)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_clock"]
+points = PackedVector2Array(1.18, 5.91, 10.24, 0.68, -1.18, -5.91, -10.24, -0.68)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_plant"]
+points = PackedVector2Array(0, 5.69, 9.85, 0, 0, -5.69, -9.85, 0)
+
+[sub_resource type="CircleShape2D" id="sub_door_trigger"]
+radius = 10.0
+
+[sub_resource type="CircleShape2D" id="sub_sp"]
+radius = 16.0
+
+[node name="CrestwoodHallLobby" type="Node2D"]
+script = ExtResource("ext_room")
+room_id = "lobby"
+display_name = "Crestwood Hall Lobby"
+
+[node name="Backdrop" type="Node2D" parent="."]
+script = ExtResource("ext_bd")
+plate_set = "room"
+plate_key = "lobby"
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="WallFrontRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(139.9, 135.7)
+rotation = -0.524
+shape = SubResource("layout_wall_0")
+
+[node name="WallBackRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(147.77, 70.08)
+rotation = -2.618
+shape = SubResource("layout_wall_1")
+
+[node name="WallBackLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(52.11, 74.63)
+rotation = 2.618
+shape = SubResource("layout_wall_2")
+
+[node name="WallFrontLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(44.22, 140.25)
+rotation = 0.524
+shape = SubResource("layout_wall_3")
+
+[node name="NorthVisual" type="ColorRect" parent="Walls"]
+offset_left = 0
+offset_top = 0
+offset_right = 192
+offset_bottom = 10
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="SouthVisual" type="ColorRect" parent="Walls"]
+offset_left = 0
+offset_top = 150
+offset_right = 192
+offset_bottom = 160
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="WestVisual" type="ColorRect" parent="Walls"]
+offset_left = 0
+offset_top = 10
+offset_right = 10
+offset_bottom = 150
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="EastVisual" type="ColorRect" parent="Walls"]
+offset_left = 182
+offset_top = 10
+offset_right = 192
+offset_bottom = 150
+mouse_filter = 2
+color = Color(0.1, 0.09, 0.08, 1)
+
+[node name="ExitDoor" type="Area2D" parent="."]
+position = Vector2(140.52, 79.46)
+script = ExtResource("ext_door")
+dest_id = "campus"
+dest_label = "the campus"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor"]
+shape = SubResource("sub_door_trigger")
+
+[node name="DoorToCorridor" type="Area2D" parent="."]
+position = Vector2(39.77, 102.38)
+script = ExtResource("ext_door")
+dest_id = "hallway"
+dest_label = "the corridor"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToCorridor"]
+shape = SubResource("sub_door_trigger")
+
+[node name="Furniture" type="Node2D" parent="."]
+
+[node name="ReceptionDesk" type="StaticBody2D" parent="Furniture"]
+position = Vector2(71.97, 81.055)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/ReceptionDesk"]
+shape = SubResource("layout_col_receptiondesk")
+
+[node name="Bench" type="StaticBody2D" parent="Furniture"]
+position = Vector2(167.105, 96.86)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Bench"]
+shape = SubResource("layout_col_bench")
+
+[node name="Clock" type="StaticBody2D" parent="Furniture"]
+position = Vector2(107.82, 62.63)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Clock"]
+shape = SubResource("layout_col_clock")
+
+[node name="Plant" type="StaticBody2D" parent="Furniture"]
+position = Vector2(88.12, 141.78)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Plant"]
+shape = SubResource("layout_col_plant")
+
+[node name="SearchPoints" type="Node2D" parent="."]
+
+[node name="NoticeBoard" type="Area2D" parent="SearchPoints"]
+position = Vector2(158, 84)
+script = ExtResource("ext_sp")
+point_id = "dorm_entrance"
+label = "the entrance noticeboard"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SearchPoints/NoticeBoard"]
+shape = SubResource("sub_sp")
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(101.91, 117.67)

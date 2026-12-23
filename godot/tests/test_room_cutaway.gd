@@ -44,6 +44,25 @@ const ROOMS := {
 			["door_approach", "exit"],
 		],
 	},
+	"lobby": {
+		"scene": "res://scenes/dorm/lobby.tscn",
+		"free": {
+			"door_approach": Vector2(127.5, 86.95),
+			"corridor_approach": Vector2(49.6, 108.05),
+			"noticeboard_stand": Vector2(146.23, 104.6),
+		},
+		"blocked": {
+			"desk_inside": Vector2(72.16, 81.15),
+			"bench_inside": Vector2(167.3, 96.7),
+			"outside_floor": Vector2(96.0, 30.0),
+		},
+		"nearest": [
+			["spawn", ""],
+			["door_approach", "exit"],
+			["corridor_approach", "extra:DoorToCorridor"],
+			["noticeboard_stand", "search:dorm_entrance"],
+		],
+	},
 }
 
 var _fail := 0
@@ -139,7 +158,17 @@ func _test_room(room_id: String, cfg: Dictionary) -> void:
 		_check(exit_door.position.distance_to(Vector2(ex["pos_logical"][0], ex["pos_logical"][1])) < 0.1,
 			"ExitDoor at %s, layout says %s" % [str(exit_door.position), str(ex["pos_logical"])])
 		_check(exit_door.dest_id == str(ex["dest_id"]), "ExitDoor dest_id " + exit_door.dest_id)
-		_check(exit_door.get_prompt() == "Go to the hallway", "ExitDoor prompt: " + exit_door.get_prompt())
+		_check(exit_door.get_prompt() == "Go to %s" % str(ex["dest_label"]),
+			"ExitDoor prompt: " + exit_door.get_prompt())
+	for ed in layout.get("extra_doors", []):
+		var door := scene.get_node_or_null(str(ed["node"])) as DoorTrigger
+		_check(door != null, "extra door missing: " + str(ed["node"]))
+		if door != null:
+			_check(door.position.distance_to(Vector2(ed["pos_logical"][0], ed["pos_logical"][1])) < 0.1,
+				"%s at %s, layout says %s" % [ed["node"], str(door.position), str(ed["pos_logical"])])
+			_check(door.dest_id == str(ed["dest_id"]), "%s dest_id %s" % [ed["node"], door.dest_id])
+			_check(door.get_prompt() == "Go to %s" % str(ed["dest_label"]),
+				"%s prompt: %s" % [ed["node"], door.get_prompt()])
 
 	var spawn_pos := Vector2(layout["spawn"]["pos_logical"][0], layout["spawn"]["pos_logical"][1])
 	var spawn_marker := scene.get_node_or_null("PlayerSpawn") as Marker2D
@@ -259,6 +288,16 @@ func _interaction_targets(scene: Node, layout: Dictionary, exit_door: DoorTrigge
 			er = (ecs.shape as CircleShape2D).radius
 		var el: Array = layout["exit"]["pos_logical"]
 		targets.append({"key": "exit", "pos": Vector2(el[0], el[1]), "radius": er})
+	for ed in layout.get("extra_doors", []):
+		var door := scene.get_node_or_null(str(ed["node"])) as DoorTrigger
+		if door == null:
+			continue
+		var dcs := door.get_node_or_null("CollisionShape2D") as CollisionShape2D
+		var dr := 20.0
+		if dcs != null and dcs.shape is CircleShape2D:
+			dr = (dcs.shape as CircleShape2D).radius
+		var dl: Array = ed["pos_logical"]
+		targets.append({"key": "extra:" + str(ed["node"]), "pos": Vector2(dl[0], dl[1]), "radius": dr})
 	for pid in layout["search_points"].keys():
 		var sp: Array = layout["search_points"][pid]["pos_logical"]
 		var sr := 16.0

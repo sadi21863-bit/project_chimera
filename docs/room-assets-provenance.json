@@ -20,7 +20,8 @@
  "palette_sources": {
   "shared": "docs/art-style-contract.md sections 4.1 / 4.3",
   "bedroom_1": "Alex's Room row: honey planks #b58a63, cream wall #d9cdb6, teal wainscot #4e7470, amber accent #c68e4e, red/amber rug",
-  "bedroom_2": "Jordan's Room row: dark wood #8f6a4c, warm wall #d6c6ae, crimson wainscot #7a3b3c, crimson curtains, teal rug"
+  "bedroom_2": "Jordan's Room row: dark wood #8f6a4c, warm wall #d6c6ae, crimson wainscot #7a3b3c, crimson curtains, teal rug",
+  "lobby": "Lobby / Corridor row: runner on wood, cream walls, dark wood wainscot #584032, amber sconces, red runner + marble checker entry"
  },
  "references": [
   "docs/art-style-contract.md (camera, scale, color bible, cutaway recipe)",
@@ -173,6 +174,71 @@
      ],
      "bytes": 799947,
      "sha256": "48e9c9f3067d89def90b33be5090b635b38a405dc84ba3af95aae1e3dc0644e3",
+     "samples": 24
+    }
+   ]
+  },
+  "lobby": {
+   "display_name": "Crestwood Hall Lobby",
+   "layout": "docs/room_layouts/lobby.json",
+   "scene": "godot/scenes/dorm/lobby.tscn",
+   "plate_key": "lobby",
+   "spawn_logical": [
+    101.91,
+    117.67
+   ],
+   "exit_logical": [
+    140.52,
+    79.46
+   ],
+   "search_points": {
+    "dorm_entrance": [
+     158.0,
+     84.0
+    ]
+   },
+   "furniture": [
+    "reception counter (brass foot rail, RECEPTION sign, bell/ledger/envelopes/banker lamp)",
+    "pigeonhole key rack + CRESTWOOD HALL sign",
+    "grandfather clock (dial, hands, pendulum)",
+    "crimson cushioned bench + noticeboard",
+    "crimson/amber runner + slate/cream checkerboard marble entry",
+    "front double glass doors (EXIT light box, brass push bars, kick plates, hinges)",
+    "closed ROOMS corridor door (brass plaque)",
+    "amber wall sconces, potted plant"
+   ],
+   "assets": [
+    {
+     "file": "godot/assets/2d/rooms/lobby_day.png",
+     "kind": "day",
+     "size": [
+      1440,
+      1200
+     ],
+     "bytes": 1760207,
+     "sha256": "990d097164ea6a3d347c28bfb7310d6f0a7330d1376faa39c73cd8384bdfc40d",
+     "samples": 48
+    },
+    {
+     "file": "godot/assets/2d/rooms/lobby_night.png",
+     "kind": "night",
+     "size": [
+      1440,
+      1200
+     ],
+     "bytes": 1707753,
+     "sha256": "2da1c026b66590aaa4bc16175bc5fa0346398749eaea11e42f1776071ffadb27",
+     "samples": 40
+    },
+    {
+     "file": "godot/assets/2d/rooms/lobby_overhead.png",
+     "kind": "overhead",
+     "size": [
+      1080,
+      900
+     ],
+     "bytes": 769453,
+     "sha256": "54b3f5279fd2e3a7911a916e00aed20d1e5224876e5afb437b7b41de132d8466",
      "samples": 24
     }
    ]

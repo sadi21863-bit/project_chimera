@@ -10,6 +10,7 @@ func _process(_delta: float) -> bool:
 	if _done:
 		return true
 	_done = true
+	root.get_node("LocationManager").current_id = "dorm"  # these suites exercise the whole-floor hub
 	var main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	var hall = main.get_node("LocationHost/CrestwoodHall")
