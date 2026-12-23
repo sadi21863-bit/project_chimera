@@ -123,6 +123,7 @@ func _on_save_pressed() -> void:
 	var hall := get_tree().root.get_node_or_null("Main/LocationHost/CrestwoodHall")
 	var main := get_tree().root.get_node_or_null("Main")
 	var data := {
+		"save_version": 2,
 		"scheduler": Scheduler.get_save_data(),
 		"event_log": EventLog.get_save_data(),
 		"game_flow": GameFlow.get_save_data(),
@@ -130,6 +131,13 @@ func _on_save_pressed() -> void:
 		"location_manager": LocationManager.get_save_data(),
 		"case_file": CaseFile.get_save_data(),
 		"notebook": Notebook.get_save_data(),
+		"investigation": Investigation.get_save_data(),
+		"standing": Standing.get_save_data(),
+		"scheduled_events": ScheduledEvents.get_save_data(),
+		"evidence_quality": EvidenceQuality.get_save_data(),
+		"npc_relationships": NPCRelationships.get_save_data(),
+		"world_objects": WorldObjects.get_save_data(),
+		"tutorial": Tutorial.get_save_data(),
 	}
 	if main != null and main.has_method("get_world_save_data"):
 		data["world"] = main.get_world_save_data()
@@ -146,6 +154,22 @@ func _on_load_pressed() -> void:
 	EventLog.load_save_data(data.get("event_log", {}))
 	GameFlow.load_save_data(data.get("game_flow", {}))
 	Consequences.load_save_data(data.get("consequences", {}))
+	# Case-progress autoloads that used to be missing from slot saves. Guarded with
+	# has() so older slot files still load with sensible defaults.
+	if data.has("investigation"):
+		Investigation.load_save_data(data["investigation"])
+	if data.has("standing"):
+		Standing.load_save_data(data["standing"])
+	if data.has("scheduled_events"):
+		ScheduledEvents.load_save_data(data["scheduled_events"])
+	if data.has("evidence_quality"):
+		EvidenceQuality.load_save_data(data["evidence_quality"])
+	if data.has("npc_relationships"):
+		NPCRelationships.load_save_data(data["npc_relationships"])
+	if data.has("world_objects"):
+		WorldObjects.load_save_data(data["world_objects"])
+	if data.has("tutorial"):
+		Tutorial.load_save_data(data["tutorial"])
 	LocationManager.load_save_data(data.get("location_manager", {}))
 	var main := get_tree().root.get_node_or_null("Main")
 	if main != null and main.has_method("load_world_save_data"):

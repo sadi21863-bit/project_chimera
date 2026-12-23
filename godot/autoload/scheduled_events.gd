@@ -202,14 +202,20 @@ func get_save_data() -> Dictionary:
 		"locked_npcs": _locked_npcs.duplicate(),
 		"locked_locations": _locked_locations.duplicate(),
 		"reduced_access": _reduced_access.duplicate(),
+		"warned_hour": _warned_hour.duplicate(),
 	}
 
 
 func load_save_data(data: Dictionary) -> void:
-	_triggered_events = data.get("triggered", {})
-	_locked_npcs = data.get("locked_npcs", {})
-	_locked_locations = data.get("locked_locations", {})
-	_reduced_access = data.get("reduced_access", {})
+	_triggered_events = _dict_or_empty(data.get("triggered", {}))
+	_locked_npcs = _dict_or_empty(data.get("locked_npcs", {}))
+	_locked_locations = _dict_or_empty(data.get("locked_locations", {}))
+	_reduced_access = _dict_or_empty(data.get("reduced_access", {}))
+	_warned_hour = _dict_or_empty(data.get("warned_hour", {}))
+
+
+func _dict_or_empty(raw: Variant) -> Dictionary:
+	return raw.duplicate(true) if raw is Dictionary else {}
 
 
 func _log(text: String) -> void:

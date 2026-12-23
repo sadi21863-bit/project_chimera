@@ -34,6 +34,23 @@ func discovered_count() -> int:
 	return _discovered.size()
 
 
+func get_save_data() -> Dictionary:
+	return {"discovered": _discovered.duplicate(true)}
+
+
+## Restore discovered clues quietly (no clue_discovered re-emit, so loading a save does
+## not replay tutorial hints, notebook side effects or event-log entries).
+func load_save_data(data: Dictionary) -> void:
+	_discovered.clear()
+	var raw: Variant = data.get("discovered", {})
+	if raw is Dictionary:
+		for clue_id in raw:
+			if bool(raw[clue_id]):
+				_discovered[str(clue_id)] = true
+	if persist_enabled:
+		_save()
+
+
 func reset() -> void:
 	_discovered.clear()
 	if persist_enabled:

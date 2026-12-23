@@ -113,6 +113,30 @@ func get_resistance_modifier(npc_id: String) -> float:
 func get_save_data() -> Dictionary:
 	return relationships.duplicate(true)
 
+## Restore every resident with clamped values so a slot save can move relationships
+## between profiles/devices instead of relying on the separate user:// file.
+func load_save_data(data: Dictionary) -> void:
+	relationships.clear()
+	for npc_id in NPC_IDS:
+		var raw: Variant = data.get(npc_id, {})
+		var entry: Dictionary = raw if raw is Dictionary else {}
+		relationships[npc_id] = {
+			"trust": clampf(float(entry.get("trust", BASE_TRUST)), 0.0, 1.0),
+			"suspicion": clampf(float(entry.get("suspicion", BASE_SUSPICION)), 0.0, 1.0),
+			"cooperation": clampf(float(entry.get("cooperation", BASE_COOPERATION)), 0.0, 1.0),
+		}
+	# Preserve any extra ids written by older/newer saves.
+	for npc_id in data:
+		if relationships.has(npc_id) or not (data[npc_id] is Dictionary):
+			continue
+		var extra: Dictionary = data[npc_id]
+		relationships[str(npc_id)] = {
+			"trust": clampf(float(extra.get("trust", BASE_TRUST)), 0.0, 1.0),
+			"suspicion": clampf(float(extra.get("suspicion", BASE_SUSPICION)), 0.0, 1.0),
+			"cooperation": clampf(float(extra.get("cooperation", BASE_COOPERATION)), 0.0, 1.0),
+		}
+	_save()
+
 func _save() -> void:
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file != null:

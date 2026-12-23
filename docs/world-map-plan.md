@@ -11,7 +11,7 @@
 | `docs/world-map-plan.json` | Single source of truth (districts, plots, doors, paths, gates, search points, room graph, phasing). |
 | `docs/world-map-plan.png` | Survey sheet rendered from the JSON (2200×1340): map, room graph, place registry. |
 | `tools/make_world_map_plan.py` | Deterministic PIL/numpy renderer for the sheet. |
-| `godot/tests/test_world_map_plan.gd` | Gate (508 checks): keeps the JSON/PNG in sync with `outdoor_world`, `BuildingPortal`s, search points + glints, cutaway layouts and `LocationManager`. |
+| `godot/tests/test_world_map_plan.gd` | Gate (~500 checks): keeps the JSON/PNG in sync with `outdoor_world`, `BuildingPortal`s, search points + glints, cutaway layouts and `LocationManager`. |
 | `godot/assets/3d/lowpoly_world/` + `docs/world-lowpoly/` | Low-poly 3D massing of the whole plan (12 per-place `.blend`/`.glb` + `world_master` + previews + manifest), built by `tools/blender/world_lowpoly_factory.py` so each place can be polished one by one. See `docs/world-lowpoly/README.md`. |
 
 Regenerate the survey sheet with `python tools/make_world_map_plan.py`; gate with

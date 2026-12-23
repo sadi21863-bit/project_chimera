@@ -29,6 +29,20 @@ func adjust(npc_id: String, delta: float) -> float:
 	return v
 
 
+func get_save_data() -> Dictionary:
+	return {"standing": _standing.duplicate(true)}
+
+
+func load_save_data(data: Dictionary) -> void:
+	_standing.clear()
+	var raw: Variant = data.get("standing", {})
+	if raw is Dictionary:
+		for npc_id in raw:
+			_standing[str(npc_id)] = clampf(float(raw[npc_id]), -1.0, 1.0)
+	if persist_enabled:
+		_save()
+
+
 func reset() -> void:
 	_standing.clear()
 	if persist_enabled:

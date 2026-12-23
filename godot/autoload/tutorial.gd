@@ -126,6 +126,31 @@ func is_hint_shown(hint_id: String) -> bool:
 	return _shown.has(hint_id)
 
 
+func is_active() -> bool:
+	return _active
+
+
+func get_step() -> int:
+	return _step
+
+
+func get_save_data() -> Dictionary:
+	return {"shown": _shown.duplicate(true), "step": _step, "active": _active}
+
+
+func load_save_data(data: Dictionary) -> void:
+	_shown.clear()
+	var raw: Variant = data.get("shown", {})
+	if raw is Dictionary:
+		for hint_id in raw:
+			if bool(raw[hint_id]):
+				_shown[str(hint_id)] = true
+	_step = int(data.get("step", 0))
+	_active = bool(data.get("active", false))
+	if persist_enabled:
+		_save()
+
+
 func get_hint(hint_id: String) -> Dictionary:
 	for h in HINTS:
 		if str(h["id"]) == hint_id:

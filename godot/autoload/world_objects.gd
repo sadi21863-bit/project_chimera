@@ -95,6 +95,22 @@ func was_action_used(object_id: String, action_id: String) -> bool:
 	return _used.has(_key(object_id, action_id))
 
 
+## Save/load: used object actions are durable progress; live reservations are transient
+## claims tied to NPCs in the running scene, so they are dropped on load.
+func get_save_data() -> Dictionary:
+	return {"used": _used.duplicate(true)}
+
+
+func load_save_data(data: Dictionary) -> void:
+	_reserved.clear()
+	_used.clear()
+	var raw: Variant = data.get("used", {})
+	if raw is Dictionary:
+		for key in raw:
+			if bool(raw[key]):
+				_used[str(key)] = true
+
+
 ## Drop all reservations and used-action state. Used by tests and when a case restarts.
 func reset() -> void:
 	_reserved.clear()
