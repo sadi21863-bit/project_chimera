@@ -31,7 +31,8 @@ import bpy
 from mathutils import Vector
 
 # --------------------------------------------------------------------------- constants
-ROOM_W, ROOM_D = 4.8, 4.0
+BASE_ROOM_W, BASE_ROOM_D = 4.8, 4.0
+ROOM_W, ROOM_D = BASE_ROOM_W, BASE_ROOM_D
 WALL_H = 2.12
 EL_DEG = 35.264389682754654
 EL = math.radians(EL_DEG)
@@ -45,6 +46,24 @@ PX_M = FLOOR_DIAMOND_PX / ((ROOM_W + ROOM_D) / math.sqrt(2.0))  # ~104.46 plate 
 CX = PLATE_W * 0.5 - PX_M * (ROOM_W - ROOM_D) / (2.0 * math.sqrt(2.0))
 CY = 582.0  # plate y of the near floor corner (0,0)
 ORTHO_W_M = PLATE_W / PX_M
+
+# Per-room floor footprints sharing the 720x600 plate. The floor diamond stays
+# 650 px wide; longer/shallower rooms just scale PX_M down (true iso).
+ROOM_FRAMES = {
+    "hallway": {"w": 10.6, "d": 4.0, "cy": 545.0},
+}
+
+
+def configure_frame(room_id: str) -> None:
+    """Set ROOM_W/ROOM_D and projection constants for the room being built."""
+    global ROOM_W, ROOM_D, PX_M, CX, CY, ORTHO_W_M
+    frame = ROOM_FRAMES.get(room_id)
+    ROOM_W = float(frame["w"]) if frame else BASE_ROOM_W
+    ROOM_D = float(frame["d"]) if frame else BASE_ROOM_D
+    CY = float(frame["cy"]) if frame else 582.0
+    PX_M = FLOOR_DIAMOND_PX / ((ROOM_W + ROOM_D) / math.sqrt(2.0))
+    CX = PLATE_W * 0.5 - PX_M * (ROOM_W - ROOM_D) / (2.0 * math.sqrt(2.0))
+    ORTHO_W_M = PLATE_W / PX_M
 
 ROOT = Path(__file__).resolve().parents[2]
 TMP = Path(os.environ.get("TEMP", "/tmp")) / "opencode"
@@ -1540,6 +1559,319 @@ def build_lobby(night: bool):
     lobby_sconce(3.88, night)
 
 
+# --------------------------------------------------------------------------- Corridor / Hallway (J06b)
+# 10.6 x 4.0 m dorm corridor (NLT single-room interior). Fewer, roomier doors:
+# the back wall (y = D) carries four spaced doors - LOBBY, COMMON, KITCHEN,
+# BATH - with the lit SNACKS vending machine, cork noticeboard + radiator and
+# two framed pictures on the wall between them; the end wall (x = W) carries
+# ALEX's door, an ascending staircase in the front corner and a teal bench +
+# potted plant in the back corner. Four back-wall doors spaced 2.1-3.3 m apart
+# (1.0 m+ of wall between frames) instead of a packed row of ten; the other
+# residents' rooms are reached from the campus/dorm travel map, NLT-style one
+# room at a time.
+DOOR_XS = [1.30, 3.40, 5.50, 8.80]
+VENDING_CX = 6.58
+HALL_NB_CX = 7.70
+HALL_NB_Z = (1.10, 1.94)
+HALL_TRIGGER_DEPTH = 0.95
+HALL_SIDE_TRIGGER_DEPTH = 1.00
+HALL_STAIR_SPOT = (9.40, 1.30)
+HALL_BENCH_CY = 3.27
+HALL_PENDANT_XS = (2.40, 6.10, 9.30)
+HALL_H = 2.42
+HALL_DOOR_TONES = [
+    ("wood_dark", "wood_light", "wood"),
+    ("wood", "wood_light", "wood_dark"),
+    ("wood_deep", "wood", "wood_dark"),
+]
+HALL_BACK_DOORS = [
+    ("DoorToLobby", "lobby", "the lobby", "LOBBY"),
+    ("DoorToCommon", "common_room", "the common room", "COMMON"),
+    ("DoorToKitchen", "kitchen", "the kitchen", "KITCHEN"),
+    ("DoorToBathroom", "bathroom", "the bathroom", "BATH"),
+]
+HALL_RIGHT_DOORS = [
+    ("DoorToBedroom1", "bedroom_1", "Alex's room", "ALEX", 2.00),
+]
+
+
+def _hall_door_back(xc, tone, label_text):
+    D = ROOM_D
+    leaf, panel, pin = tone
+    for xx in (xc - 0.545, xc + 0.475):
+        slab("hd_post", xx, D - 0.095, xx + 0.07, D, 0.0, 2.08, "wood_deep", bevel=0.014)
+    slab("hd_lintel", xc - 0.545, D - 0.095, xc + 0.545, D, 2.02, 2.08, "wood_deep", bevel=0.014)
+    slab("hd_leaf", xc - 0.475, D - 0.088, xc + 0.475, D - 0.045, 0.01, 2.01, leaf, bevel=0.014)
+    for zc, ph in ((1.42, 0.72), (0.56, 0.74)):
+        slab("hd_panel", xc - 0.33, D - 0.094, xc + 0.33, D - 0.084, zc - ph * 0.5, zc + ph * 0.5, panel, bevel=0.012)
+        slab("hd_panel_in", xc - 0.25, D - 0.099, xc + 0.25, D - 0.089, zc - ph * 0.5 + 0.065, zc + ph * 0.5 - 0.065, pin, bevel=0.01)
+    sphere("hd_knob", xc + 0.36, D - 0.122, 1.0, 0.03, "brass", rough=0.35)
+    sphere("hd_knob_in", xc + 0.36, D - 0.099, 1.0, 0.02, "wood_deep")
+    slab("hd_thresh", xc - 0.50, D - 0.145, xc + 0.50, D - 0.02, 0.0, 0.026, "wood_dark", bevel=0.008)
+    slab("hp_plate", xc - 0.33, D - 0.052, xc + 0.33, D - 0.036, 2.115, 2.275, "brass", bevel=0.006, metallic=0.45, rough=0.45)
+    text3d("hp_text", label_text, xc, D - 0.056, 2.19, 0.115, "wood_deep", (math.pi / 2.0, 0.0, 0.0), extrude=0.004)
+
+
+def _hall_door_right(yc, tone, label_text):
+    W = ROOM_W
+    leaf, panel, pin = tone
+    for yy in (yc - 0.545, yc + 0.475):
+        slab("hdr_post", W - 0.095, yy, W, yy + 0.07, 0.0, 2.08, "wood_deep", bevel=0.014)
+    slab("hdr_lintel", W - 0.095, yc - 0.545, W, yc + 0.545, 2.02, 2.08, "wood_deep", bevel=0.014)
+    slab("hdr_leaf", W - 0.088, yc - 0.475, W - 0.045, yc + 0.475, 0.01, 2.01, leaf, bevel=0.014)
+    for zc, ph in ((1.42, 0.72), (0.56, 0.74)):
+        slab("hdr_panel", W - 0.094, yc - 0.33, W - 0.084, yc + 0.33, zc - ph * 0.5, zc + ph * 0.5, panel, bevel=0.012)
+        slab("hdr_panel_in", W - 0.099, yc - 0.25, W - 0.089, yc + 0.25, zc - ph * 0.5 + 0.065, zc + ph * 0.5 - 0.065, pin, bevel=0.01)
+    sphere("hdr_knob", W - 0.122, yc - 0.36, 1.0, 0.03, "brass", rough=0.35)
+    sphere("hdr_knob_in", W - 0.099, yc - 0.36, 1.0, 0.02, "wood_deep")
+    slab("hdr_thresh", W - 0.145, yc - 0.50, W - 0.02, yc + 0.50, 0.0, 0.026, "wood_dark", bevel=0.008)
+    slab("hpr_plate", W - 0.052, yc - 0.33, W - 0.036, yc + 0.33, 2.115, 2.275, "brass", bevel=0.006, metallic=0.45, rough=0.45)
+    text3d("hpr_text", label_text, W - 0.056, yc, 2.19, 0.115, "wood_deep", (math.pi / 2.0, 0.0, -math.pi / 2.0), extrude=0.004)
+
+
+def _hall_pendant(x, night):
+    y = ROOM_D * 0.5
+    cyl("hp_canopy", x, y, HALL_H - 0.02, 0.05, 0.03, "brass", verts=16, rough=0.4, metallic=0.6)
+    cyl("hp_rod", x, y, 2.16, 0.011, 0.25, "brass", verts=10, rough=0.4, metallic=0.6)
+    cyl("hp_cap", x, y, 2.115, 0.06, 0.05, "brass", verts=16, r2=0.035, rough=0.4, metallic=0.6)
+    sphere("hp_globe", x, y, 2.03, 0.115, "amber", rough=0.35, emit=(1.6 if night else 0.25))
+    sphere("hp_bulb", x, y, 1.995, 0.05, "#ffe3ad", emit=(4.0 if night else 0.9), rough=0.3)
+
+
+def _hall_vending(night: bool):
+    cx = VENDING_CX
+    x0, x1 = cx - 0.46, cx + 0.46
+    y0, y1 = ROOM_D - 0.66, ROOM_D - 0.04
+    slab("vd_base", x0 + 0.03, y0 + 0.03, x1 - 0.03, y1, 0.0, 0.085, "charcoal", bevel=0.02)
+    slab("vd_body", x0, y0, x1, y1, 0.085, 1.98, "teal_deep", bevel=0.035, rough=0.5)
+    slab("vd_trim_l", x0 - 0.006, y0 - 0.03, x0 + 0.05, y0 + 0.012, 0.085, 1.98, "brass", bevel=0.014, metallic=0.4, rough=0.4)
+    slab("vd_trim_r", x1 - 0.05, y0 - 0.03, x1 + 0.006, y0 + 0.012, 0.085, 1.98, "brass", bevel=0.014, metallic=0.4, rough=0.4)
+    slab("vd_header", x0 + 0.03, y0 - 0.034, x1 - 0.03, y0 + 0.02, 1.72, 1.95, "cream", bevel=0.012, rough=0.6, emit=(0.45 if night else 0.08))
+    text3d("vd_text", "SNACKS", cx - 0.09, y0 - 0.042, 1.795, 0.135, "red_dark", (math.pi / 2.0, 0.0, 0.0), extrude=0.006)
+    slab("vd_glass", x0 + 0.07, y0 - 0.036, x0 + 0.64, y0 + 0.02, 0.74, 1.665, "#ffe9bd", bevel=0.01, rough=0.35, emit=(2.6 if night else 1.25))
+    rows = [(0.84, ("red", "amber", "blue")), (1.00, ("amber", "green", "crimson")), (1.16, ("teal", "red", "amber")), (1.32, ("crimson", "blue", "green")), (1.48, ("green", "crimson", "amber"))]
+    for zc, cols in rows:
+        slab("vd_shelf", x0 + 0.085, y0 - 0.045, x0 + 0.625, y0 - 0.036, zc - 0.068, zc - 0.052, "slate_dark", bevel=0.003)
+        for i, c in enumerate(cols):
+            sx = x0 + 0.16 + i * 0.19
+            box("vd_snack", sx, y0 - 0.056, zc, 0.10, 0.02, 0.105, c, bevel=0.008, rough=0.6)
+    xc = x0 + 0.745
+    slab("vd_panel", xc - 0.075, y0 - 0.034, xc + 0.075, y0 + 0.01, 0.74, 1.665, "slate_dark", bevel=0.012, rough=0.5)
+    slab("vd_display", xc - 0.058, y0 - 0.04, xc + 0.058, y0 - 0.028, 1.55, 1.63, "teal_light", bevel=0.004, emit=(1.2 if night else 0.5))
+    slab("vd_coin", xc - 0.056, y0 - 0.044, xc + 0.056, y0 - 0.03, 1.28, 1.42, "brass", bevel=0.006, metallic=0.5, rough=0.4)
+    slab("vd_slot", xc - 0.012, y0 - 0.049, xc + 0.012, y0 - 0.04, 1.31, 1.39, "leg", bevel=0.002)
+    for r in range(4):
+        for c in range(3):
+            box("vd_key", xc - 0.04 + c * 0.04, y0 - 0.041, 0.97 + r * 0.06, 0.028, 0.008, 0.032, "cream" if (r + c) % 2 else "amber", bevel=0.004, rough=0.5)
+    slab("vd_flap", x0 + 0.09, y0 - 0.036, x0 + 0.62, y0 + 0.01, 0.17, 0.41, "charcoal", bevel=0.016, rough=0.5)
+    slab("vd_flap_lip", x0 + 0.11, y0 - 0.058, x0 + 0.60, y0 - 0.034, 0.36, 0.40, "brass", bevel=0.008, metallic=0.4, rough=0.4)
+
+
+def _hall_noticeboard():
+    D = ROOM_D
+    xc = HALL_NB_CX
+    z0, z1 = HALL_NB_Z
+    hw = 0.40
+    slab("nb_frame", xc - hw, D - 0.052, xc + hw, D - 0.02, z0 - 0.04, z1 + 0.04, "wood_dark", bevel=0.012)
+    slab("nb_cork", xc - hw + 0.045, D - 0.058, xc + hw - 0.045, D - 0.048, z0, z1, "cork", bevel=0.006, rough=0.95)
+    papers = [
+        (-0.26, 1.72, 0.16, 0.19, "paper", -0.08),
+        (-0.06, 1.76, 0.17, 0.14, "pale_blue", 0.05),
+        (0.17, 1.70, 0.16, 0.21, "cream", 0.09),
+        (-0.25, 1.43, 0.16, 0.17, "cream", 0.06),
+        (-0.02, 1.46, 0.18, 0.15, "paper", -0.05),
+        (0.20, 1.42, 0.14, 0.18, "white", -0.10),
+        (-0.07, 1.22, 0.21, 0.095, "amber", 0.03),
+        (0.17, 1.21, 0.15, 0.095, "pale_blue", -0.04),
+    ]
+    for dx, zc, pw, ph, col, ang in papers:
+        box("nb_paper", xc + dx, D - 0.064, zc, pw, 0.006, ph, col, bevel=0.002, rot=(0.0, ang, 0.0), rough=0.9)
+        sphere("nb_pin", xc + dx, D - 0.068, zc + ph * 0.5 - 0.024, 0.011, "red_dark" if col != "amber" else "brass", rough=0.4)
+    slab("nb_ledge", xc - hw - 0.03, D - 0.10, xc + hw + 0.03, D - 0.02, z0 - 0.06, z0 - 0.035, "wood_deep", bevel=0.008)
+
+
+def _hall_radiator():
+    D = ROOM_D
+    xc = HALL_NB_CX
+    hw = 0.38
+    slab("rad_body", xc - hw, D - 0.17, xc + hw, D - 0.05, 0.20, 0.70, "cream", bevel=0.025, rough=0.55)
+    n = 9
+    for i in range(n):
+        rx = xc - hw + 0.055 + i * ((2 * hw - 0.11) / (n - 1))
+        slab("rad_rib", rx - 0.022, D - 0.195, rx + 0.022, D - 0.15, 0.23, 0.67, "sage", bevel=0.012, rough=0.5)
+    for dx in (-hw + 0.07, hw - 0.07):
+        slab("rad_foot", xc + dx - 0.03, D - 0.15, xc + dx + 0.03, D - 0.05, 0.0, 0.21, "charcoal", bevel=0.01)
+        cyl("rad_pipe", xc + dx, D - 0.10, 0.0, 0.016, 0.22, "brown_brass", verts=10, rough=0.5, metallic=0.4)
+
+
+def _hall_bench():
+    W = ROOM_W
+    yc = HALL_BENCH_CY
+    hw = 0.39
+    x0, x1 = W - 0.44, W - 0.10
+    slab("hb_seat", x0, yc - hw, x1, yc + hw, 0.38, 0.46, "wood_dark", bevel=0.02)
+    slab("hb_cushion", x0 + 0.025, yc - hw + 0.035, x1 - 0.025, yc + hw - 0.035, 0.46, 0.54, "teal", bevel=0.035, rough=0.9)
+    for dy in (-hw + 0.07, hw - 0.07):
+        slab("hb_leg", x0 + 0.03, yc + dy - 0.045, x1 - 0.03, yc + dy + 0.045, 0.0, 0.38, "wood_deep", bevel=0.014)
+    slab("hb_stretcher", x0 + 0.09, yc - hw + 0.07, x0 + 0.15, yc + hw - 0.07, 0.13, 0.19, "wood_deep", bevel=0.012)
+    sphere("hb_button", (x0 + x1) * 0.5, yc - 0.19, 0.54, 0.02, "teal_dark", rough=0.7)
+    sphere("hb_button", (x0 + x1) * 0.5, yc + 0.19, 0.54, 0.02, "teal_dark", rough=0.7)
+
+
+def _hall_painting(xc, zc, w, h, kind):
+    D = ROOM_D
+    slab("pic_frame", xc - w * 0.5, D - 0.050, xc + w * 0.5, D - 0.02, zc - h * 0.5, zc + h * 0.5,
+         "wood_dark" if kind == 0 else "brass", bevel=0.012, metallic=(0.0 if kind == 0 else 0.3), rough=0.5)
+    x0, x1 = xc - w * 0.5 + 0.065, xc + w * 0.5 - 0.065
+    z0, z1 = zc - h * 0.5 + 0.065, zc + h * 0.5 - 0.065
+    if kind == 0:
+        slab("pic_canvas", x0, D - 0.060, x1, D - 0.048, z0, z1, "pale_blue", bevel=0.004, rough=0.85)
+        slab("pic_hill", x0 + 0.01, D - 0.068, x1 - 0.01, D - 0.058, z0 + 0.01, z0 + (z1 - z0) * 0.42, "olive", bevel=0.004, rough=0.9)
+        slab("pic_field", x0 + 0.01, D - 0.068, x1 - 0.01, D - 0.058, z0 + 0.01, z0 + (z1 - z0) * 0.22, "sage", bevel=0.004, rough=0.9)
+        sphere("pic_sun", x1 - 0.14, D - 0.072, z1 - 0.16, 0.055, "amber", scale=(1.0, 0.12, 1.0), rough=0.4, emit=0.3)
+        sphere("pic_cloud", xc - 0.08, D - 0.072, z1 - 0.15, 0.06, "white", scale=(1.5, 0.10, 0.7), rough=0.9)
+    else:
+        slab("pic_canvas", x0, D - 0.060, x1, D - 0.048, z0, z1, "cream", bevel=0.004, rough=0.85)
+        cx = (x0 + x1) * 0.5
+        cz = (z0 + z1) * 0.5
+        slab("pic_block_a", x0 + 0.03, D - 0.068, cx + 0.04, D - 0.058, cz - 0.04, z1 - 0.03, "crimson", bevel=0.004, rough=0.85)
+        slab("pic_block_b", x0 + 0.03, D - 0.068, cx - 0.05, D - 0.058, z0 + 0.03, cz + 0.14, "teal", bevel=0.004, rough=0.85)
+        slab("pic_block_c", cx + 0.10, D - 0.068, x1 - 0.03, D - 0.058, z0 + 0.18, cz + 0.02, "amber", bevel=0.004, rough=0.85)
+        sphere("pic_dot", cx + 0.08, D - 0.072, z1 - 0.12, 0.045, "navy", scale=(1.0, 0.10, 1.0), rough=0.6)
+
+
+def _hall_plant(x, y, s=1.0):
+    cyl("plant_pot", x, y, 0.0, 0.22 * s, 0.36 * s, "terracotta", verts=16, r2=0.26 * s, rough=0.7)
+    slab("plant_soil", x - 0.18 * s, y - 0.18 * s, x + 0.18 * s, y + 0.18 * s, 0.32 * s, 0.35 * s, "leg", rough=0.9)
+    leaves = ((0.0, 0.0, 0.58, 0.26, "leaf"), (0.16, 0.05, 0.48, 0.19, "green"), (-0.14, 0.10, 0.50, 0.18, "sage"),
+              (0.03, -0.14, 0.52, 0.17, "leaf"), (-0.04, 0.02, 0.78, 0.20, "green"))
+    for dx, dy, dz, r, col in leaves:
+        sphere("plant_leaf", x + dx * s, y + dy * s, dz * s, r * s, col, rough=0.8)
+    cyl("plant_stem", x, y, 0.33 * s, 0.028 * s, 0.26 * s, "wood_dark", verts=8, rough=0.8)
+
+
+def _hall_staircase():
+    """Ascending staircase in the front-right corner (up to the next floor):
+    solid treads rising toward the open cutaway edge, corridor-side stringer,
+    balusters, sloped handrail and two newel posts."""
+    W = ROOM_W
+    n, run, rise = 6, 0.23, 0.18
+    base_y = 1.43
+    x0, x1 = W - 0.92, W - 0.04
+    for k in range(n):
+        y1 = base_y - k * run
+        y0 = y1 - run
+        zt = (k + 1) * rise
+        slab("stair_step", x0, y0, x1, y1, 0.0, zt - 0.022, "wood_deep" if k % 2 == 0 else "wood_dark", bevel=0.012, rough=0.7)
+        slab("stair_tread", x0 - 0.018, y0 - 0.025, x1, y1, zt - 0.022, zt, "wood" if k % 2 == 0 else "wood_light", bevel=0.008, rough=0.6)
+    total_run = n * run
+    total_rise = n * rise
+    ang = math.atan2(total_rise, total_run)
+    mid_y = base_y - total_run * 0.5
+    box("stair_stringer", W - 0.945, mid_y, total_rise * 0.5 - 0.02, 0.05, math.hypot(total_run, total_rise) + 0.12, 0.20,
+        "wood_deep", bevel=0.014, rot=(-ang, 0.0, 0.0), rough=0.7)
+    for i, (ny, top_z) in enumerate(((base_y + 0.03, 1.16), (base_y - total_run + 0.03, total_rise + 1.06))):
+        box("stair_newel%d" % i, W - 0.945, ny, top_z * 0.5, 0.075, 0.075, top_z, "wood_deep", bevel=0.016, rough=0.6)
+        sphere("stair_newel_cap%d" % i, W - 0.945, ny, top_z + 0.045, 0.052, "brass", rough=0.35)
+    rail_base_z, rail_top_z = 1.12, total_rise + 1.02
+    r_run = total_run - 0.06
+    r_ang = math.atan2(rail_top_z - rail_base_z, r_run)
+    box("stair_rail", W - 0.945, base_y - total_run * 0.5, (rail_base_z + rail_top_z) * 0.5, 0.062,
+        math.hypot(r_run, rail_top_z - rail_base_z), 0.055, "wood_dark", bevel=0.02, rot=(-r_ang, 0.0, 0.0), rough=0.55)
+    for k in range(n):
+        ym = base_y - (k + 0.5) * run
+        zt = (k + 1) * rise
+        zr = rail_base_z + (base_y - 0.03 - ym) * (rail_top_z - rail_base_z) / r_run
+        h = max(0.12, zr - zt)
+        cyl("stair_baluster", W - 0.945, ym, zt, 0.014, h, "wood_dark", verts=8, rough=0.55)
+
+
+def hall_runner():
+    W = ROOM_W
+    x0, x1, y0, y1 = 0.16, W - 0.86, ROOM_D * 0.5 - 0.36, ROOM_D * 0.5 + 0.36
+    slab("hrn_base", x0, y0, x1, y1, 0.02, 0.034, "crimson", bevel=0.01, rough=0.95)
+    m, w = 0.03, 0.028
+    slab("hrn_c_t", x0 + m, y0 + m, x1 - m, y0 + m + w, 0.034, 0.040, "cream", rough=0.93)
+    slab("hrn_c_b", x0 + m, y1 - m - w, x1 - m, y1 - m, 0.034, 0.040, "cream", rough=0.93)
+    slab("hrn_c_l", x0 + m, y0 + m + w, x0 + m + w, y1 - m - w, 0.034, 0.040, "cream", rough=0.93)
+    slab("hrn_c_r", x1 - m - w, y0 + m + w, x1 - m, y1 - m - w, 0.034, 0.040, "cream", rough=0.93)
+    fx0, fx1, fy0, fy1 = x0 + 0.08, x1 - 0.08, y0 + 0.08, y1 - 0.08
+    slab("hrn_field", fx0, fy0, fx1, fy1, 0.032, 0.037, "red_field", rough=0.95)
+    a, aw = 0.04, 0.02
+    slab("hrn_a_t", fx0 + a, fy0 + a, fx1 - a, fy0 + a + aw, 0.037, 0.0405, "amber", rough=0.92)
+    slab("hrn_a_b", fx0 + a, fy1 - a - aw, fx1 - a, fy1 - a, 0.037, 0.0405, "amber", rough=0.92)
+    cy = (y0 + y1) * 0.5
+    for k in range(16):
+        cx = 0.48 + k * 0.60
+        if cx > x1 - 0.34:
+            break
+        box("hrn_dia", cx, cy, 0.0415, 0.17, 0.17, 0.006, "amber", rot_z=math.pi / 4.0, rough=0.92)
+        box("hrn_dia2", cx, cy, 0.044, 0.095, 0.095, 0.005, "cream", rot_z=math.pi / 4.0, rough=0.92)
+        box("hrn_dia3", cx, cy, 0.046, 0.048, 0.048, 0.004, "crimson", rot_z=math.pi / 4.0, rough=0.92)
+
+
+def build_hallway_shell():
+    W, D, H = ROOM_W, ROOM_D, HALL_H
+    T = 0.16
+    slab("plinth", -0.24, -0.24, W + 0.24, D + 0.24, -0.20, 0.0, "wood_deep", bevel=0.025, rough=0.72)
+    slab("subfloor", 0.0, 0.0, W, D, 0.0, 0.011, "leg", rough=0.9)
+    rng = random.Random(23)
+    rows = 13
+    rh = D / rows
+    for i in range(13):
+        y0 = i * rh + 0.0025
+        y1 = (i + 1) * rh - 0.0025
+        shift = 0.0 if i % 2 == 0 else rng.uniform(-0.5, 0.5)
+        cuts = sorted(min(max(rng.uniform(a, b) + shift, 0.9), W - 0.9) for a, b in ((2.0, 2.9), (4.2, 5.2), (7.2, 8.2)))
+        xs = [0.0] + cuts + [W]
+        for j in range(len(xs) - 1):
+            x0 = xs[j] + (0.0025 if j > 0 else 0.0)
+            x1 = xs[j + 1] - (0.0025 if j < len(xs) - 2 else 0.0)
+            col = ("honey", "honey2", "honey3")[rng.randrange(3)]
+            slab("plank", x0, y0, x1, y1, 0.011, 0.02, col, bevel=0.004, rough=0.7)
+
+    slab("wall_l", -T, D, W, D + T, 0.0, H, "wall", bevel=0.015)
+    slab("wall_r", W, -T, W + T, D + T, 0.0, H, "wall", bevel=0.015)
+    slab("cap_l", -T - 0.02, D - 0.03, W + T + 0.02, D + T + 0.03, H, H + 0.05, "wood_dark", bevel=0.012)
+    slab("cap_r", W - 0.03, -T - 0.02, W + T + 0.03, D - 0.03, H, H + 0.05, "wood_dark", bevel=0.012)
+
+    slab("wains_l", 0.0, D - 0.016, W, D, 0.13, 1.03, "lobby_wains", rough=0.8)
+    gx = 0.24
+    while gx < W - 0.05:
+        slab("bead_l", gx - 0.006, D - 0.022, gx + 0.006, D - 0.016, 0.13, 1.03, "lobby_wains_dark", rough=0.8)
+        gx += 0.24
+    slab("rail_l", 0.0, D - 0.05, W, D, 1.03, 1.105, "wood_dark", bevel=0.014)
+    slab("base_l", 0.0, D - 0.05, W, D, 0.02, 0.13, "wood_deep", bevel=0.012)
+    slab("wains_r", W - 0.016, 0.0, W, D - 0.016, 0.13, 1.03, "lobby_wains", rough=0.8)
+    gy = 0.24
+    while gy < D - 0.05:
+        slab("bead_r", W - 0.022, gy - 0.006, W - 0.016, gy + 0.006, 0.13, 1.03, "lobby_wains_dark", rough=0.8)
+        gy += 0.24
+    slab("rail_r", W - 0.05, 0.0, W, D - 0.05, 1.03, 1.105, "wood_dark", bevel=0.014)
+    slab("base_r", W - 0.05, 0.0, W, D - 0.05, 0.02, 0.13, "wood_deep", bevel=0.012)
+
+
+def build_hallway(night: bool):
+    build_hallway_shell()
+    hall_runner()
+    _hall_vending(night)
+    _hall_noticeboard()
+    _hall_radiator()
+    _hall_bench()
+    _hall_staircase()
+    _hall_painting(2.35, 1.62, 0.62, 0.80, 0)
+    _hall_painting(4.45, 1.60, 0.58, 0.74, 1)
+    _hall_plant(0.42, 3.55, 1.0)
+    _hall_plant(9.86, 3.62, 0.9)
+    for k, xc in enumerate(DOOR_XS):
+        _name, _dest, _label, text = HALL_BACK_DOORS[k]
+        _hall_door_back(xc, HALL_DOOR_TONES[k % len(HALL_DOOR_TONES)], text)
+    for i, (name, dest, label, text, yc) in enumerate(HALL_RIGHT_DOORS):
+        _hall_door_right(yc, HALL_DOOR_TONES[(i + 1) % len(HALL_DOOR_TONES)], text)
+    for x in HALL_PENDANT_XS:
+        _hall_pendant(x, night)
+
+
 # --------------------------------------------------------------------------- lighting / camera
 def _sun(name, v_from, energy, color, angle_deg):
     d = bpy.data.lights.new(name, "SUN")
@@ -1584,6 +1916,24 @@ def setup_lights(night: bool, room_id: str = "bedroom_1"):
     scene.world = world
     world.use_nodes = True
     bg = world.node_tree.nodes["Background"]
+    if room_id == "hallway":
+        if night:
+            bg.inputs[0].default_value = (0.34, 0.42, 0.68, 1.0)
+            bg.inputs[1].default_value = 0.27
+            _sun("Moon", (-0.48, -0.32, 0.82), 0.66, (0.60, 0.72, 1.0), 24)
+            _sun("RimFill", (0.58, -0.52, 0.42), 0.18, (0.52, 0.64, 1.0), 40)
+            for i, x in enumerate(HALL_PENDANT_XS):
+                _point("HallLampNight%d" % i, (x, ROOM_D * 0.5, 1.95), 34, (1.0, 0.80, 0.55), 0.13)
+            _point("VendGlowNight", (VENDING_CX, ROOM_D - 1.15, 1.35), 20, (0.82, 0.92, 1.0), 0.24)
+        else:
+            bg.inputs[0].default_value = (0.70, 0.77, 0.86, 1.0)
+            bg.inputs[1].default_value = 0.50
+            _sun("Key", (-0.66, -0.16, 0.74), 2.4, (1.0, 0.94, 0.85), 16)
+            _sun("Fill", (0.60, -0.62, 0.50), 0.56, (0.76, 0.85, 1.0), 38)
+            for i, x in enumerate(HALL_PENDANT_XS):
+                _point("HallLampDay%d" % i, (x, ROOM_D * 0.5, 1.95), 10, (1.0, 0.80, 0.55), 0.13)
+            _point("VendGlowDay", (VENDING_CX, ROOM_D - 1.15, 1.35), 6, (0.82, 0.92, 1.0), 0.2)
+        return
     if room_id == "lobby":
         if night:
             bg.inputs[0].default_value = (0.34, 0.42, 0.68, 1.0)
@@ -1664,13 +2014,13 @@ def setup_camera_overhead():
     scene = bpy.context.scene
     cam_d = bpy.data.cameras.new("CamTop")
     cam_d.type = "ORTHO"
-    cam_d.ortho_scale = 5.9
+    cam_d.ortho_scale = 5.9 if ROOM_W <= 6.0 else ROOM_W + 1.0
     cam_d.clip_start = 0.1
     cam_d.clip_end = 100.0
     cam = bpy.data.objects.new("CamTop", cam_d)
     scene.collection.objects.link(cam)
     scene.camera = cam
-    cam.location = (ROOM_W * 0.5, ROOM_D * 0.5, 12.0)
+    cam.location = (ROOM_W * 0.5, ROOM_D * 0.5, 14.0)
     cam.rotation_euler = (0.0, 0.0, 0.0)
 
 
@@ -1760,8 +2110,8 @@ def _wall_segments():
 
 def compute_layout(room_id: str) -> dict:
     if room_id == "bedroom_1":
-        exit_dest_id = "lobby"
-        exit_dest_label = "the lobby"
+        exit_dest_id = "hallway"
+        exit_dest_label = "the hallway"
         search_logical = {}
         extra_doors = []
         exit_floor = (4.70, 1.00)
@@ -1797,8 +2147,8 @@ def compute_layout(room_id: str) -> dict:
         door_wall = "right"
         door_open = [0.55, 1.50]
     elif room_id == "bedroom_2":
-        exit_dest_id = "lobby"
-        exit_dest_label = "the lobby"
+        exit_dest_id = "hallway"
+        exit_dest_label = "the hallway"
         search_logical = {}
         extra_doors = []
         exit_floor = (0.82, 3.55)
@@ -1880,13 +2230,63 @@ def compute_layout(room_id: str) -> dict:
             "front_double_doors": {"wall": "right", "opening_y_m": [1.10, 2.90], "height_m": 1.99,
                                    "glass": True, "exit_sign": True},
         }
+    elif room_id == "hallway":
+        mid_y = ROOM_D * 0.5
+        trig_y = ROOM_D - HALL_TRIGGER_DEPTH
+        exit_dest_id = "lobby"
+        exit_dest_label = "the lobby"
+        exit_floor = (DOOR_XS[0], trig_y)
+        extra_doors = []
+        for k, (node, dest, label, _txt) in enumerate(HALL_BACK_DOORS[1:]):
+            f = (DOOR_XS[k + 1], trig_y)
+            extra_doors.append({"node": node, "dest_id": dest, "dest_label": label,
+                                "pos_floor_m": [round(f[0], 3), round(f[1], 3)], "pos_logical": fl(*f)})
+        for node, dest, label, _txt, yc in HALL_RIGHT_DOORS:
+            f = (ROOM_W - HALL_SIDE_TRIGGER_DEPTH, yc)
+            extra_doors.append({"node": node, "dest_id": dest, "dest_label": label,
+                                "pos_floor_m": [round(f[0], 3), round(f[1], 3)], "pos_logical": fl(*f)})
+        search_floor = {
+            "hall_board": (HALL_NB_CX, ROOM_D - 0.78),
+            "hallway_vending": (VENDING_CX, ROOM_D - 0.78),
+            "hallway_stairs": HALL_STAIR_SPOT,
+        }
+        search_logical = {}
+        spawn_floor = (VENDING_CX, mid_y - 0.05)
+        door_wall = "left"
+        door_open = [round(DOOR_XS[0] - 0.50, 3), round(DOOR_XS[0] + 0.50, 3)]
+        colliders = [
+            {"name": "VendingMachine", "polygon": _rect_pts(VENDING_CX - 0.47, ROOM_D - 0.68,
+                                                            VENDING_CX + 0.47, ROOM_D - 0.02)},
+            {"name": "HallBench", "polygon": _rect_pts(ROOM_W - 0.44, HALL_BENCH_CY - 0.41,
+                                                       ROOM_W - 0.08, HALL_BENCH_CY + 0.41)},
+        ]
+        objects = {
+            "back_wall_doors": {"wall": "left", "x_m": [round(x, 3) for x in DOOR_XS],
+                                "labels": [d[3] for d in HALL_BACK_DOORS]},
+            "end_wall_doors": {"wall": "right", "y_m": [d[4] for d in HALL_RIGHT_DOORS],
+                               "labels": [d[3] for d in HALL_RIGHT_DOORS]},
+            "vending_machine": {"center_floor_m": [VENDING_CX, round(ROOM_D - 0.35, 3)],
+                                "size_m": [0.92, 0.66]},
+            "noticeboard": {"wall": "left", "center_m": [HALL_NB_CX, round(ROOM_D - 0.03, 3)],
+                            "z_range_m": list(HALL_NB_Z)},
+            "radiator": {"wall": "left", "center_m": [HALL_NB_CX, round(ROOM_D - 0.11, 3)],
+                         "size_m": [0.76, 0.14]},
+            "bench": {"center_floor_m": [round(ROOM_W - 0.27, 3), HALL_BENCH_CY], "size_m": [0.34, 0.78]},
+            "staircase": {"center_floor_m": [round(ROOM_W - 0.48, 3), 0.74], "size_m": [0.88, 1.38]},
+            "paintings": {"wall": "left", "center_x_m": [2.35, 4.45], "z_center_m": [1.62, 1.60]},
+            "plants": {"floor_m": [[0.42, 3.55], [9.86, 3.62]]},
+            "runner": {"center_floor_m": [round((0.16 + ROOM_W - 0.86) * 0.5, 3), mid_y],
+                       "size_m": [round(ROOM_W - 1.02, 3), 0.72]},
+            "pendants": {"x_m": list(HALL_PENDANT_XS), "y_m": mid_y},
+            "presence_spots_logical": [fl(2.4, mid_y - 0.05), fl(4.6, mid_y - 0.05), fl(8.2, mid_y - 0.05)],
+        }
     else:
         raise SystemExit(f"no layout for room {room_id}")
     wall_centre = fl(ROOM_W * 0.5, ROOM_D * 0.5)
     out = {
         "room_id": room_id,
         "display_name": {"bedroom_1": "Alex's Room", "bedroom_2": "Jordan's Room",
-                         "lobby": "Crestwood Hall Lobby"}.get(room_id, room_id),
+                         "lobby": "Crestwood Hall Lobby", "hallway": "Hallway"}.get(room_id, room_id),
         "camera": {"az_deg": 45.0, "el_deg": round(EL_DEG, 4), "ortho_width_m": round(ORTHO_W_M, 4)},
         "plate": {
             "width": PLATE_W, "height": PLATE_H, "logical_w": LOG_W, "logical_h": LOG_H,
@@ -1895,19 +2295,21 @@ def compute_layout(room_id: str) -> dict:
             "floor_corners_logical": [fl(0, 0), fl(ROOM_W, 0), fl(ROOM_W, ROOM_D), fl(0, ROOM_D)],
             "room_center_logical": wall_centre,
         },
-        "metres": {"w": ROOM_W, "d": ROOM_D, "wall_height": WALL_H},
+        "metres": {"w": ROOM_W, "d": ROOM_D, "wall_height": HALL_H if room_id == "hallway" else WALL_H},
         "exit": {
             "node": "ExitDoor", "dest_id": exit_dest_id, "dest_label": exit_dest_label,
-            "pos_floor_m": list(exit_floor), "pos_logical": fl(*exit_floor),
-            "door_wall": door_wall, "wall_opening_m": door_open,
+            "pos_floor_m": [round(float(v), 3) for v in exit_floor],
+            "pos_logical": fl(*exit_floor),
+            "door_wall": door_wall, "wall_opening_m": [round(float(v), 3) for v in door_open],
         },
         "extra_doors": extra_doors,
         "search_points": {
-            pid: {"pos_floor_m": list(xy),
+            pid: {"pos_floor_m": [round(float(xy[0]), 3), round(float(xy[1]), 3)],
                   "pos_logical": search_logical.get(pid, fl(*xy))}
             for pid, xy in search_floor.items()
         },
-        "spawn": {"pos_floor_m": list(spawn_floor), "pos_logical": fl(*spawn_floor)},
+        "spawn": {"pos_floor_m": [round(float(spawn_floor[0]), 3), round(float(spawn_floor[1]), 3)],
+                  "pos_logical": fl(*spawn_floor)},
         "objects": objects,
         "colliders": colliders,
         "walls": _wall_segments(),
@@ -1928,7 +2330,7 @@ def write_layout(room_id: str) -> None:
 
 
 # --------------------------------------------------------------------------- main
-BUILDERS = {"bedroom_1": build_bedroom_1, "bedroom_2": build_bedroom_2, "lobby": build_lobby}
+BUILDERS = {"bedroom_1": build_bedroom_1, "bedroom_2": build_bedroom_2, "lobby": build_lobby, "hallway": build_hallway}
 
 
 def build_scene(room_id: str, night: bool):
@@ -1943,6 +2345,7 @@ def main():
     args = argv[argv.index("--") + 1:] if "--" in argv else []
     room = args[0] if args else "bedroom_1"
     mode = args[1] if len(args) > 1 else "draft"
+    configure_frame(room)
     TMP.mkdir(parents=True, exist_ok=True)
     write_layout(room)
 
@@ -1957,6 +2360,8 @@ def main():
         day_res = (1440, 1200)
         over_res = (1080, 900)
         samples_day, samples_night, samples_over = 48, 40, 24
+    if room == "hallway":
+        over_res = (1020, 340) if mode == "draft" else (1360, 400)
 
     only_arg = args[2] if len(args) > 2 and args[2] else "day,night,overhead"
     only = {v.strip() for v in only_arg.split(",") if v.strip()}

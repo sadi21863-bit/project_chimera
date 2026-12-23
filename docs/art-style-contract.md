@@ -33,11 +33,19 @@ No flat top-down 90° views, no front-view sprites in rooms.
   may take the door (J06 Crestwood Hall Lobby: right-wall front double glass EXIT
   doors to campus + left-wall closed ROOMS door to the corridor, reception counter,
   pigeonhole key rack, grandfather clock, bench, noticeboard, runner/checker floor;
+  J06b Corridor: 10.6 × 4.0 m with four widely spaced back-wall doors — LOBBY,
+  COMMON, KITCHEN, BATH — plus ALEX on the end wall, the lit SNACKS vending
+  machine, cork noticeboard + radiator, two framed pictures, deep-wood wainscot,
+  runner, ascending staircase in the front-right corner and a teal bench + plants;
   J07 Alex: right-wall wood door; J08 Jordan: left wall, hinged far jamb, 85° open).
-  Every room varies floor direction, furniture silhouettes and palette per the color bible.
-  Single-room interiores show only their own room plus the residents whose schedule puts
+  Every room varies floor direction, furniture silhouettes and palette per the color bible;
+  long rooms use their own `ROOM_FRAMES` entry (same 192 × 160 logical plate, different
+  `PX_M`/`CX`/`CY` — corridor: 62.96 px/m, CX 213.08, CY 545.0, 2.42 m walls).
+  Single-room interiors show only their own room plus the residents whose schedule puts
   them there (`scripts/world/room_npc_presence.gd`); the whole-floor Crestwood plate is the
-  map/overview, not the playable entry.
+  map/overview, not the playable entry. Rooms not directly on the corridor are picked from
+  the in-game travel map (NLT-style one room at a time); every room exit returns to the
+  corridor hub.
   The whole diorama floats on charcoal `#1a1816` → soft vignette (the plate border and the
   in-engine `CutawayVoid` surround are both `#1a1816`, so no plate rectangle is ever visible).
 - **Camera:** orthographic **az 45° / el 35.264°** (true isometric), plate design space

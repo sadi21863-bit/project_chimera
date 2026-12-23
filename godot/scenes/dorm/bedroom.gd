@@ -49,12 +49,19 @@ func _ready() -> void:
 func _attach_room_presence() -> void:
 	if room_id == "" or room_id == "daniel_room":
 		return
-	var spawn := Vector2(96, 110)
-	var marker := get_node_or_null("PlayerSpawn") as Marker2D
-	if marker != null:
-		spawn = marker.position
+	var spots := []
+	if room_id == "hallway":
+		# J06b corridor: three standing spots along the runner, clear of the
+		# vending machine / noticeboard bench colliders (matches layout JSON).
+		spots = [Vector2(62.16, 115.52), Vector2(88.28, 100.44), Vector2(131.02, 75.76)]
+	else:
+		var spawn := Vector2(96, 110)
+		var marker := get_node_or_null("PlayerSpawn") as Marker2D
+		if marker != null:
+			spawn = marker.position
+		spots = [spawn + Vector2(42, 2)]
 	var p = PRESENCE.new()
-	p.setup(self, [room_id], [spawn + Vector2(42, 2)])
+	p.setup(self, [room_id], spots)
 	add_child(p)
 
 
@@ -71,6 +78,11 @@ func _spawn_detective() -> void:
 
 
 func _spawn_search_points() -> void:
+	# Baked 3D cutaway rooms (J07+) ship their own explicit SearchPoints wired
+	# from docs/room_layouts/<room>.json at logical 192x160 coords; the legacy
+	# 384x384 spot offsets below would drop them outside the plate.
+	if PROP_VISUALS.is_baked_cutaway(self):
+		return
 	# Collect existing point_ids to avoid duplicates from static SearchPoints nodes
 	var existing: Dictionary = {}
 	for child in get_children():

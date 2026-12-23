@@ -51,7 +51,10 @@ static func get_search_points(room_id: String) -> Array[Dictionary]:
 				{"point_id": "hall_board", "label": "the noticeboard", "room": "hallway"},
 				{"point_id": "hallway_vending", "label": "the vending machine", "room": "hallway"},
 				{"point_id": "hallway_stairs", "label": "the staircase", "room": "hallway"},
-				{"point_id": "dorm_entrance", "label": "the entrance noticeboard", "room": "hallway"},
+			]
+		"lobby":
+			return [
+				{"point_id": "dorm_entrance", "label": "the entrance noticeboard", "room": "lobby"},
 			]
 		"bathroom":
 			return [

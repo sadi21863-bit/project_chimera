@@ -89,6 +89,10 @@ static func add_location_sprite(parent: Node2D, asset: String, at: Vector2, scal
 	return sprite
 
 static func decorate_generic(root: Node, location_id: String) -> void:
+	# J06b+: baked cutaway plates (hallway etc.) already contain the furniture
+	# and fixtures; never layer the old flat sprite props on top.
+	if is_baked_cutaway(root):
+		return
 	var props := root.get_node_or_null("BlenderProps") as Node2D
 	if props == null:
 		props = Node2D.new()

@@ -24,7 +24,11 @@ outer outline inset 17 px). NPCs pathfind using `NavigationAgent2D` to `Marker2D
 nodes under `RoomMarkers`, so moves between rooms walk the corridor and use doors
 instead of cutting across walls (`test_nav_reachability` pins this).
 `crestwood_hall.tscn` is the whole-floor cutaway hub; the single-room cutaway plates
-(`assets/2d/rooms/bedroom_1`, `bedroom_2`, ...) are the NLT-style room views.
+(`assets/2d/rooms/bedroom_1`, `bedroom_2`, `lobby`, `hallway`) are the NLT-style room
+views. Entering from campus loads the Lobby; the ROOMS door leads to the 10.6 × 4.0 m
+Corridor cutaway (spaced doors to Lobby, Common Room, Kitchen, Bathroom and Alex's
+room, plus vending machine, noticeboard, staircase and bench). Every single-room exit
+returns to the corridor; the remaining bedrooms are chosen from the travel map.
 
 ## Daily Schedule Template
 

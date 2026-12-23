@@ -45,16 +45,23 @@ is measured from the current repo code/assets. No NLT assets are used.
 
 - **Entry / map**: campus Crestwood Hall door -> `lobby` location (single-room cutaway);
   `travel_map_v2` still lists `dorm` as the building node and treats `lobby` as that node.
-- **Doors**: Lobby ExitDoor -> `campus`; DoorToCorridor -> `hallway`; hallway adds
-  ExitDoor -> `lobby`; bedrooms 1–8 and bathroom ExitDoor -> `lobby`; kitchen/common <->
-  hallway. Bookings in `docs/room_layouts/<room>.json`; door triggers use 10 px radius
-  in Lobby so prompts only appear near the doors.
+- **Doors**: Lobby ExitDoor -> `campus`; DoorToCorridor -> `hallway`. The corridor
+  cutaway is deliberately roomy instead of a packed row: five doors (ExitDoor -> `lobby`,
+  DoorToCommon -> `common_room`, DoorToKitchen -> `kitchen`, DoorToBathroom -> `bathroom`,
+  DoorToBedroom1 (Alex) on the end wall -> `bedroom_1`) spaced ~2.1 m apart with the
+  vending machine, noticeboard + radiator, framed pictures, staircase and bench between
+  them. All single-room exits (bedrooms 1–6, Daniel, bathroom) return to `hallway`;
+  common/kitchen exits already lead to `hallway`. Bedrooms 2–6 / Daniel are reached from
+  the travel map (click the room node), matching NLT's one-room-at-a-time flow. Bookings
+  in `docs/room_layouts/<room>.json`; door triggers are placed at the corridor's walkable
+  threshold (0.95 m off the wall) so every door prompt wins in front of its own door.
+  Lobby front-door / corridor trigger prompts are mapped in the layout JSON too.
 - **Per-room presence** (`scripts/world/room_npc_presence.gd`): reads
   `NpcProfileFactory` schedules each hour; spawns matching NPCs at spots in the room,
   hides labels, matches sprite apparent height to the room camera, adds an
   `NpcInteractable` (F Talk to X) and removes them on schedule change. Attached by
   `lobby.gd` (room key "hallway") and `bedroom.gd` (own `room_id`, covers bedrooms,
-  kitchen, common room, bathroom, old hallway scene).
+  kitchen, common room, bathroom and the hallway cutaway).
 - **Talk flow**: `Interactor` picks the nearest `NpcInteractable` (F) -> `dialogue_panel`
   (SVG portrait) -> interrogation panel; free-text AI is available there.
 - **Search / clues**: Lobby has the searchable `dorm_entrance` noticeboard; bedroom
@@ -84,6 +91,9 @@ is measured from the current repo code/assets. No NLT assets are used.
 5. **Map dashboard (J19, P1)** — replace node map with the Crestwood Hall floor plan
    (`crestwood_hall_plan.png`), Lobby/room markers, door links and per-room NPC dots
    driven by the same schedule lookup as presence.
-6. **Corridor/room graph (P2)** — replace legacy `hallway` vector plate and map-only
-   links with real single-room corridor scenes (visible doors to each room) so every
-   room is reachable by walking like NLT; keep whole-floor plate as the map/overview.
+6. **Corridor/room graph (P2)** — J06b replaced legacy `hallway` with a real single-room
+   corridor cutaway (five spaced doors + vending/noticeboard/staircase/bench). Next:
+   expand it into a connected room graph (e.g. an upper landing off the staircase for
+   the remaining resident doors) so fewer rooms rely on map clicks and the open-world
+   walk between rooms feels continuous like NLT. Keep the whole-floor plate as the
+   map/overview.

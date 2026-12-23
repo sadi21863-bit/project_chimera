@@ -1,0 +1,379 @@
+{
+ "room_id": "hallway",
+ "display_name": "Hallway",
+ "camera": {
+  "az_deg": 45.0,
+  "el_deg": 35.2644,
+  "ortho_width_m": 11.4355
+ },
+ "plate": {
+  "width": 720,
+  "height": 600,
+  "logical_w": 192.0,
+  "logical_h": 160.0,
+  "px_per_m": 62.9616,
+  "cx": 213.0822,
+  "cy": 545.0,
+  "unit": 3.75,
+  "floor_corners_logical": [
+   [
+    56.82,
+    145.33
+   ],
+   [
+    182.67,
+    72.68
+   ],
+   [
+    135.18,
+    45.26
+   ],
+   [
+    9.33,
+    117.92
+   ]
+  ],
+  "room_center_logical": [
+   96.0,
+   95.3
+  ]
+ },
+ "metres": {
+  "w": 10.6,
+  "d": 4.0,
+  "wall_height": 2.42
+ },
+ "exit": {
+  "node": "ExitDoor",
+  "dest_id": "lobby",
+  "dest_label": "the lobby",
+  "pos_floor_m": [
+   1.3,
+   3.05
+  ],
+  "pos_logical": [
+   36.05,
+   115.52
+  ],
+  "door_wall": "left",
+  "wall_opening_m": [
+   0.8,
+   1.8
+  ]
+ },
+ "extra_doors": [
+  {
+   "node": "DoorToCommon",
+   "dest_id": "common_room",
+   "dest_label": "the common room",
+   "pos_floor_m": [
+    3.4,
+    3.05
+   ],
+   "pos_logical": [
+    60.98,
+    101.12
+   ]
+  },
+  {
+   "node": "DoorToKitchen",
+   "dest_id": "kitchen",
+   "dest_label": "the kitchen",
+   "pos_floor_m": [
+    5.5,
+    3.05
+   ],
+   "pos_logical": [
+    85.91,
+    86.73
+   ]
+  },
+  {
+   "node": "DoorToBathroom",
+   "dest_id": "bathroom",
+   "dest_label": "the bathroom",
+   "pos_floor_m": [
+    8.8,
+    3.05
+   ],
+   "pos_logical": [
+    125.09,
+    64.11
+   ]
+  },
+  {
+   "node": "DoorToBedroom1",
+   "dest_id": "bedroom_1",
+   "dest_label": "Alex's room",
+   "pos_floor_m": [
+    9.6,
+    2.0
+   ],
+   "pos_logical": [
+    147.05,
+    65.82
+   ]
+  }
+ ],
+ "search_points": {
+  "hall_board": {
+   "pos_floor_m": [
+    7.7,
+    3.22
+   ],
+   "pos_logical": [
+    110.01,
+    70.48
+   ]
+  },
+  "hallway_vending": {
+   "pos_floor_m": [
+    6.58,
+    3.22
+   ],
+   "pos_logical": [
+    96.71,
+    78.16
+   ]
+  },
+  "hallway_stairs": {
+   "pos_floor_m": [
+    9.4,
+    1.3
+   ],
+   "pos_logical": [
+    152.99,
+    71.99
+   ]
+  }
+ },
+ "spawn": {
+  "pos_floor_m": [
+   6.58,
+   1.95
+  ],
+  "pos_logical": [
+   111.79,
+   86.87
+  ]
+ },
+ "objects": {
+  "back_wall_doors": {
+   "wall": "left",
+   "x_m": [
+    1.3,
+    3.4,
+    5.5,
+    8.8
+   ],
+   "labels": [
+    "LOBBY",
+    "COMMON",
+    "KITCHEN",
+    "BATH"
+   ]
+  },
+  "end_wall_doors": {
+   "wall": "right",
+   "y_m": [
+    2.0
+   ],
+   "labels": [
+    "ALEX"
+   ]
+  },
+  "vending_machine": {
+   "center_floor_m": [
+    6.58,
+    3.65
+   ],
+   "size_m": [
+    0.92,
+    0.66
+   ]
+  },
+  "noticeboard": {
+   "wall": "left",
+   "center_m": [
+    7.7,
+    3.97
+   ],
+   "z_range_m": [
+    1.1,
+    1.94
+   ]
+  },
+  "radiator": {
+   "wall": "left",
+   "center_m": [
+    7.7,
+    3.89
+   ],
+   "size_m": [
+    0.76,
+    0.14
+   ]
+  },
+  "bench": {
+   "center_floor_m": [
+    10.33,
+    3.27
+   ],
+   "size_m": [
+    0.34,
+    0.78
+   ]
+  },
+  "staircase": {
+   "center_floor_m": [
+    10.12,
+    0.74
+   ],
+   "size_m": [
+    0.88,
+    1.38
+   ]
+  },
+  "paintings": {
+   "wall": "left",
+   "center_x_m": [
+    2.35,
+    4.45
+   ],
+   "z_center_m": [
+    1.62,
+    1.6
+   ]
+  },
+  "plants": {
+   "floor_m": [
+    [
+     0.42,
+     3.55
+    ],
+    [
+     9.86,
+     3.62
+    ]
+   ]
+  },
+  "runner": {
+   "center_floor_m": [
+    4.95,
+    2.0
+   ],
+   "size_m": [
+    9.58,
+    0.72
+   ]
+  },
+  "pendants": {
+   "x_m": [
+    2.4,
+    6.1,
+    9.3
+   ],
+   "y_m": 2.0
+  },
+  "presence_spots_logical": [
+   [
+    62.16,
+    115.52
+   ],
+   [
+    88.28,
+    100.44
+   ],
+   [
+    131.02,
+    75.76
+   ]
+  ]
+ },
+ "colliders": [
+  {
+   "name": "VendingMachine",
+   "polygon": [
+    [
+     89.95,
+     80.7
+    ],
+    [
+     101.11,
+     74.25
+    ],
+    [
+     93.27,
+     69.73
+    ],
+    [
+     82.11,
+     76.17
+    ]
+   ]
+  },
+  {
+   "name": "HallBench",
+   "polygon": [
+    [
+     143.49,
+     56.09
+    ],
+    [
+     147.76,
+     53.62
+    ],
+    [
+     138.03,
+     48.0
+    ],
+    [
+     133.75,
+     50.47
+    ]
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "name": "WallFrontRight",
+   "center": [
+    124.24,
+    116.8
+   ],
+   "angle_deg": -29.9967,
+   "length": 145.31,
+   "thickness": 18.0
+  },
+  {
+   "name": "WallBackRight",
+   "center": [
+    163.43,
+    51.18
+   ],
+   "angle_deg": -149.9985,
+   "length": 54.84,
+   "thickness": 18.0
+  },
+  {
+   "name": "WallBackLeft",
+   "center": [
+    67.75,
+    73.8
+   ],
+   "angle_deg": 149.9998,
+   "length": 145.32,
+   "thickness": 18.0
+  },
+  {
+   "name": "WallFrontLeft",
+   "center": [
+    28.58,
+    139.42
+   ],
+   "angle_deg": 29.9924,
+   "length": 54.83,
+   "thickness": 18.0
+  }
+ ]
+}

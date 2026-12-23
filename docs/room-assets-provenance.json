@@ -8,20 +8,21 @@
  "camera": {
   "az_deg": 45.0,
   "el_deg": 35.2644,
-  "ortho_width_m": 6.8927
+  "ortho_width_m": 11.4355
  },
  "projection": {
-  "px_per_m": 104.459,
-  "cx": 330.4545,
-  "cy": 582.0,
+  "px_per_m": 62.9616,
+  "cx": 213.0822,
+  "cy": 545.0,
   "logical_unit_px": 3.75,
-  "formula": "px = CX + PX_M*(x-y)/sqrt(2); py = CY - PX_M*(x+y)/sqrt(6) - PX_M*2z/sqrt(6); logical = plate / 3.75"
+  "formula": "px = CX + PX_M*(x-y)/sqrt(2); py = CY - PX_M*(x+y)/sqrt(6) - PX_M*2z/sqrt(6); logical = plate / 3.75; PX_M/CX/CY vary per room frame (see rooms.<id>.projection)"
  },
  "palette_sources": {
   "shared": "docs/art-style-contract.md sections 4.1 / 4.3",
   "bedroom_1": "Alex's Room row: honey planks #b58a63, cream wall #d9cdb6, teal wainscot #4e7470, amber accent #c68e4e, red/amber rug",
   "bedroom_2": "Jordan's Room row: dark wood #8f6a4c, warm wall #d6c6ae, crimson wainscot #7a3b3c, crimson curtains, teal rug",
-  "lobby": "Lobby / Corridor row: runner on wood, cream walls, dark wood wainscot #584032, amber sconces, red runner + marble checker entry"
+  "lobby": "Lobby / Corridor row: runner on wood, cream walls, dark wood wainscot #584032, amber sconces, red runner + marble checker entry",
+  "hallway": "Lobby / Corridor row: runner on wood, cream walls, dark wood wainscot #584032, amber pendant globes, red/amber runner, teal vending/bench accents"
  },
  "references": [
   "docs/art-style-contract.md (camera, scale, color bible, cutaway recipe)",
@@ -35,6 +36,30 @@
    "layout": "docs/room_layouts/bedroom_1.json",
    "scene": "godot/scenes/dorm/bedroom_1.tscn",
    "plate_key": "bedroom_1",
+   "projection": {
+    "px_per_m": 104.459,
+    "cx": 330.4545,
+    "cy": 582.0,
+    "ortho_width_m": 6.8927,
+    "floor_corners_logical": [
+     [
+      88.12,
+      155.2
+     ],
+     [
+      182.67,
+      100.61
+     ],
+     [
+      103.88,
+      55.13
+     ],
+     [
+      9.33,
+      109.71
+     ]
+    ]
+   },
    "spawn_logical": [
     117.67,
     118.81
@@ -106,6 +131,30 @@
    "layout": "docs/room_layouts/bedroom_2.json",
    "scene": "godot/scenes/dorm/bedroom_2.tscn",
    "plate_key": "bedroom_2",
+   "projection": {
+    "px_per_m": 104.459,
+    "cx": 330.4545,
+    "cy": 582.0,
+    "ortho_width_m": 6.8927,
+    "floor_corners_logical": [
+     [
+      88.12,
+      155.2
+     ],
+     [
+      182.67,
+      100.61
+     ],
+     [
+      103.88,
+      55.13
+     ],
+     [
+      9.33,
+      109.71
+     ]
+    ]
+   },
    "spawn_logical": [
     119.05,
     121.88
@@ -183,6 +232,30 @@
    "layout": "docs/room_layouts/lobby.json",
    "scene": "godot/scenes/dorm/lobby.tscn",
    "plate_key": "lobby",
+   "projection": {
+    "px_per_m": 104.459,
+    "cx": 330.4545,
+    "cy": 582.0,
+    "ortho_width_m": 6.8927,
+    "floor_corners_logical": [
+     [
+      88.12,
+      155.2
+     ],
+     [
+      182.67,
+      100.61
+     ],
+     [
+      103.88,
+      55.13
+     ],
+     [
+      9.33,
+      109.71
+     ]
+    ]
+   },
    "spawn_logical": [
     101.91,
     117.67
@@ -239,6 +312,103 @@
      ],
      "bytes": 769453,
      "sha256": "54b3f5279fd2e3a7911a916e00aed20d1e5224876e5afb437b7b41de132d8466",
+     "samples": 24
+    }
+   ]
+  },
+  "hallway": {
+   "display_name": "Hallway",
+   "layout": "docs/room_layouts/hallway.json",
+   "scene": "godot/scenes/dorm/hallway.tscn",
+   "plate_key": "hallway",
+   "projection": {
+    "px_per_m": 62.9616,
+    "cx": 213.0822,
+    "cy": 545.0,
+    "ortho_width_m": 11.4355,
+    "floor_corners_logical": [
+     [
+      56.82,
+      145.33
+     ],
+     [
+      182.67,
+      72.68
+     ],
+     [
+      135.18,
+      45.26
+     ],
+     [
+      9.33,
+      117.92
+     ]
+    ]
+   },
+   "spawn_logical": [
+    111.79,
+    86.87
+   ],
+   "exit_logical": [
+    36.05,
+    115.52
+   ],
+   "search_points": {
+    "hall_board": [
+     110.01,
+     70.48
+    ],
+    "hallway_vending": [
+     96.71,
+     78.16
+    ],
+    "hallway_stairs": [
+     152.99,
+     71.99
+    ]
+   },
+   "furniture": [
+    "10.6 x 4.0 m corridor: oak plank floor, deep-wood wainscot + rail, runner with diamond motif",
+    "four widely spaced back-wall doors (LOBBY, COMMON, KITCHEN, BATH) with brass plaques",
+    "right-wall ALEX door (brass plaque)",
+    "teal SNACKS vending machine (lit snack display rows, keypad, coin slot, delivery flap)",
+    "cork noticeboard (pinned flyers) + sage/cream radiator",
+    "two framed wall pictures (landscape + abstract triptych)",
+    "ascending wood staircase (six treads, stringer, handrail, balusters, brass-capped newels)",
+    "teal cushioned bench + two potted plants, three brass pendant globes"
+   ],
+   "assets": [
+    {
+     "file": "godot/assets/2d/rooms/hallway_day.png",
+     "kind": "day",
+     "size": [
+      1440,
+      1200
+     ],
+     "bytes": 1768106,
+     "sha256": "7d57d5e10b8f9014c700751b5c3213bb4685f489d94a3b21d1015a6634219ad0",
+     "samples": 48
+    },
+    {
+     "file": "godot/assets/2d/rooms/hallway_night.png",
+     "kind": "night",
+     "size": [
+      1440,
+      1200
+     ],
+     "bytes": 1705470,
+     "sha256": "038b427226e72288f9abc0d753d1bda02f241f5cfc2c8c71c10a02d9bad27b8c",
+     "samples": 40
+    },
+    {
+     "file": "godot/assets/2d/rooms/hallway_overhead.png",
+     "kind": "overhead",
+     "size": [
+      1360,
+      400
+     ],
+     "bytes": 416269,
+     "sha256": "76e206e0c24d0d71b2a52b11be440f0cbd8295bdf2ed6cc2e3986d0d7e27ed40",
      "samples": 24
     }
    ]

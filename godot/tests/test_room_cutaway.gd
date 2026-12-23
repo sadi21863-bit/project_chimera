@@ -63,6 +63,36 @@ const ROOMS := {
 			["noticeboard_stand", "search:dorm_entrance"],
 		],
 	},
+	"hallway": {
+		"scene": "res://scenes/dorm/hallway.tscn",
+		"free": {
+			"exit_approach": Vector2(35.0, 117.0),
+			"common_approach": Vector2(61.0, 102.0),
+			"kitchen_approach": Vector2(82.0, 90.0),
+			"bath_approach": Vector2(127.0, 64.0),
+			"alex_approach": Vector2(140.0, 68.0),
+			"board_stand": Vector2(113.0, 72.0),
+			"vending_front": Vector2(104.0, 87.0),
+			"stairs_base": Vector2(153.0, 72.0),
+		},
+		"blocked": {
+			"vending_inside": Vector2(92.2, 75.56),
+			"bench_inside": Vector2(140.05, 52.46),
+			"wall_back": Vector2(91.25, 69.25),
+			"wall_right": Vector2(161.89, 57.25),
+		},
+		"nearest": [
+			["spawn", "search:hall_board"],
+			["exit_approach", "exit"],
+			["common_approach", "extra:DoorToCommon"],
+			["kitchen_approach", "extra:DoorToKitchen"],
+			["bath_approach", "extra:DoorToBathroom"],
+			["alex_approach", "extra:DoorToBedroom1"],
+			["board_stand", "search:hall_board"],
+			["vending_front", "search:hallway_vending"],
+			["stairs_base", "search:hallway_stairs"],
+		],
+	},
 }
 
 var _fail := 0

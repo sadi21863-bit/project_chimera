@@ -4,6 +4,9 @@ extends SceneTree
 ##  - default location is the Lobby single-room cutaway (not the whole floor)
 ##  - campus/university building doors route to the lobby
 ##  - lobby doors point at real locations (campus, corridor); noticeboard search point exists
+##  - corridor exposes five widely spaced doors (Lobby/Common/Kitchen/Bath + Alex) plus
+##    noticeboard, vending machine and staircase search points; every single-room exit
+##    returns to the corridor hub; other bedrooms are picked from the travel map.
 ##  - residents materialise inside the room only while their schedule puts them there
 ##    (lobby = "hallway" routine block; bedroom_1 = Alex's own room), and vanish when
 ##    their schedule moves on.
@@ -92,6 +95,51 @@ func _run() -> void:
 	lobby.queue_free()
 	await process_frame
 
+	# corridor scene: five roomy doors (4 back + Alex on the end wall), not a packed row
+	var corridor: Node2D = load("res://scenes/dorm/hallway.tscn").instantiate()
+	root.add_child(corridor)
+	for i in 4:
+		await physics_frame
+	await process_frame
+	var want_doors := {
+		"ExitDoor": "lobby", "DoorToCommon": "common_room", "DoorToKitchen": "kitchen",
+		"DoorToBathroom": "bathroom", "DoorToBedroom1": "bedroom_1",
+	}
+	var corridor_doors := 0
+	for ch in corridor.get_children():
+		if ch is DoorTrigger:
+			var door := ch as DoorTrigger
+			corridor_doors += 1
+			var door_name := str(door.name)
+			_check(want_doors.has(door_name) and str(door.dest_id) == str(want_doors.get(door_name, "")),
+				"corridor door %s should lead to %s (got %s)" % [door_name, str(want_doors.get(door_name, "?")), str(door.dest_id)])
+	_check(corridor_doors == want_doors.size(),
+		"corridor should expose %d spaced doors, got %d" % [want_doors.size(), corridor_doors])
+	var corridor_points := []
+	for ch in corridor.find_children("*", "Area2D", true, false):
+		if ch is SearchPoint:
+			corridor_points.append(str(ch.point_id))
+	corridor_points.sort()
+	_check(corridor_points == ["hall_board", "hallway_stairs", "hallway_vending"],
+		"corridor search points: %s" % str(corridor_points))
+	sch.set_time(11.0)
+	await process_frame
+	_check(_ids(corridor.npcs) == ["jordan"], "at 11:00 corridor should host only Jordan (got %s)" % str(_ids(corridor.npcs)))
+	sch.set_time(3.0)
+	await process_frame
+	_check(_ids(corridor.npcs).is_empty(), "at 03:00 corridor should be empty (got %s)" % str(_ids(corridor.npcs)))
+	corridor.queue_free()
+	await process_frame
+
+	# every single-room exit returns to the corridor hub (NLT one-room-at-a-time graph)
+	for room_scene in ["bedroom_1", "bedroom_2", "bedroom_3", "bedroom_4", "bedroom_5",
+			"bedroom_6", "daniel_room", "bathroom"]:
+		var rs: Node2D = load("res://scenes/dorm/%s.tscn" % room_scene).instantiate()
+		var ed = rs.get_node_or_null("ExitDoor")
+		_check(ed != null and str(ed.get("dest_id")) == "hallway",
+			"%s exit should return to the corridor hub (got %s)" % [room_scene, str(ed.get("dest_id")) if ed != null else "missing"])
+		rs.queue_free()
+
 	# bedroom_1 presence: Alex appears in her room while her schedule is BED
 	sch.set_time(3.0)
 	var b1: Node2D = load("res://scenes/dorm/bedroom_1.tscn").instantiate()
@@ -100,7 +148,7 @@ func _run() -> void:
 		await physics_frame
 	await process_frame
 	_check(_ids(b1.npcs) == ["alex"], "at 03:00 Alex should be present in bedroom_1 (got %s)" % str(_ids(b1.npcs)))
-	_check(b1.get_node_or_null("ExitDoor") != null and str(b1.get_node("ExitDoor").dest_id) == "lobby", "bedroom_1 exit should return to lobby")
+	_check(b1.get_node_or_null("ExitDoor") != null and str(b1.get_node("ExitDoor").dest_id) == "hallway", "bedroom_1 exit should return to the corridor")
 	sch.set_time(9.0)
 	await process_frame
 	_check(_ids(b1.npcs).is_empty(), "at 09:00 Alex should have left bedroom_1 (got %s)" % str(_ids(b1.npcs)))
@@ -108,7 +156,7 @@ func _run() -> void:
 	await process_frame
 
 	if _fail == 0:
-		print("PASS: test_single_room_flow (lobby entry, lobby/campus/corridor doors, per-room NPC presence by schedule)")
+		print("PASS: test_single_room_flow (lobby entry, spaced corridor doors, campus portal, per-room NPC presence by schedule)")
 	else:
 		print("FAILED: test_single_room_flow (%d failures)" % _fail)
 	quit(_fail)

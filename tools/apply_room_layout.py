@@ -81,7 +81,14 @@ def set_prop(body: list[str], key: str, value: str) -> None:
         if ln.startswith(key + " = "):
             body[i] = f"{key} = {value}"
             return
-    body.insert(0, f"{key} = {value}")
+    # Script properties must follow the `script = ...` assignment or Godot
+    # reads them as unknown built-in/Node properties and drops the values.
+    idx = 0
+    for i, ln in enumerate(body):
+        if ln.startswith("script = "):
+            idx = i + 1
+            break
+    body.insert(idx, f"{key} = {value}")
 
 
 def get_prop(body: list[str], key: str):

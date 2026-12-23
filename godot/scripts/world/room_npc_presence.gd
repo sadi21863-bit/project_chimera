@@ -137,7 +137,9 @@ func _add_talk_area(npc: Node) -> void:
 	talk.npc_id = npc.npc_id
 	var shape := CollisionShape2D.new()
 	var circle := CircleShape2D.new()
-	circle.radius = 18.0
+	# 12 px (not 18): talk target enters range at 40 + 12 = 52 logical units so
+	# residents only prompt [F] when actually nearby in wider single rooms.
+	circle.radius = 12.0
 	shape.shape = circle
 	talk.add_child(shape)
 	npc.add_child(talk)

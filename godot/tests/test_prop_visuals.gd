@@ -40,6 +40,7 @@ const UI_SCENES := [
 
 var _phase := 0
 var _scene_idx := 0
+var _failures := 0
 var _loc: Node2D = null
 
 
@@ -53,7 +54,7 @@ func _process(_delta: float) -> bool:
 		# has flushed before we inspect.
 		_phase = 2
 		return false
-	var failures := _check_current()
+	_failures += _check_current()
 	if _loc != null:
 		_loc.queue_free()
 		_loc = null
@@ -63,10 +64,10 @@ func _process(_delta: float) -> bool:
 		_phase = 1
 		return false
 	for path in UI_SCENES:
-		failures += _check_ui_scene(path)
-	if failures == 0:
+		_failures += _check_ui_scene(path)
+	if _failures == 0:
 		print("PASS: test_prop_visuals")
-	quit(failures)
+	quit(_failures)
 	return true
 
 
@@ -101,9 +102,10 @@ func _check_current() -> int:
 			if res == "" or not ResourceLoader.exists(res):
 				failures += 1
 				print("FAIL: %s cutaway plate missing %s (%s)" % [path.get_file(), view, res])
-		if _loc.get_node_or_null("Furniture/Bed") == null:
+		var furn := _loc.get_node_or_null("Furniture")
+		if furn == null or furn.get_child_count() == 0:
 			failures += 1
-			print("FAIL: %s cutaway room has no Furniture/Bed collider" % path.get_file())
+			print("FAIL: %s cutaway room has no Furniture colliders" % path.get_file())
 		if failures == 0:
 			print("OK: %s (baked cutaway plate, no sprite props)" % path.get_file())
 		return failures

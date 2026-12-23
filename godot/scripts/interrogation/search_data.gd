@@ -103,7 +103,7 @@ const POINTS := {
 			{"id": "check_cushion", "label": "Check under the cushion", "reveal_clue": "clue_sketch", "risk": "safe",
 				"flavor": "A torn piece of sketch paper with a partial drawing of the dorm facade. The date is written in the corner: the night before Daniel's death."},
 		]},
-	"dorm_entrance": {"room": "hallway", "label": "the entrance noticeboard",
+	"dorm_entrance": {"room": "lobby", "label": "the entrance noticeboard",
 		"actions": [
 			{"id": "read", "label": "Read the fire safety notice", "reveal_clue": "", "risk": "safe",
 				"flavor": "Standard fire safety poster. But someone has written in the margin: 'Check the alarms — S says they're disconnected on weekends.'"},
