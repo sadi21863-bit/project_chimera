@@ -10,7 +10,9 @@ const ModelDownloadScript := preload("res://autoload/model_download.gd")
 const Attribution := preload("res://scripts/ai/attribution.gd")
 
 @onready var _current: Label = $Panel/Scroll/VBox/Current
-@onready var _presets: VBoxContainer = $Panel/Scroll/VBox/Presets
+@onready var _presets: GridContainer = $Panel/Scroll/VBox/Presets
+@onready var _scroll: ScrollContainer = $Panel/Scroll
+@onready var _vbox: VBoxContainer = $Panel/Scroll/VBox
 
 var _music_slider: HSlider = null
 var _ambience_slider: HSlider = null
@@ -46,122 +48,156 @@ func _ready() -> void:
 	for preset_name in ["easy", "medium", "hard", "extreme"]:
 		var btn := Button.new()
 		btn.text = preset_name.capitalize()
+		btn.custom_minimum_size = Vector2(0, 38)
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn.pressed.connect(_on_preset.bind(preset_name))
 		_presets.add_child(btn)
 
 	# volume section
-	var sep := HSeparator.new()
-	$Panel/Scroll/VBox.add_child(sep)
-
-	var vol_title := Label.new()
-	vol_title.text = "Audio"
-	vol_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	$Panel/Scroll/VBox.add_child(vol_title)
+	_add_separator()
+	_add_section_header("Audio")
 
 	_music_label = Label.new()
 	_music_label.text = "Music: -6 dB"
-	$Panel/Scroll/VBox.add_child(_music_label)
+	_vbox.add_child(_music_label)
 	_music_slider = HSlider.new()
+	_music_slider.custom_minimum_size = Vector2(0, 22)
+	_music_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_music_slider.min_value = -40.0
 	_music_slider.max_value = 0.0
 	_music_slider.step = 1.0
 	_music_slider.value = -6.0
 	_music_slider.value_changed.connect(_on_music_volume)
-	$Panel/Scroll/VBox.add_child(_music_slider)
+	_vbox.add_child(_music_slider)
 
 	_ambience_label = Label.new()
 	_ambience_label.text = "Ambience: -12 dB"
-	$Panel/Scroll/VBox.add_child(_ambience_label)
+	_vbox.add_child(_ambience_label)
 	_ambience_slider = HSlider.new()
+	_ambience_slider.custom_minimum_size = Vector2(0, 22)
+	_ambience_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_ambience_slider.min_value = -40.0
 	_ambience_slider.max_value = 0.0
 	_ambience_slider.step = 1.0
 	_ambience_slider.value = -12.0
 	_ambience_slider.value_changed.connect(_on_ambience_volume)
-	$Panel/Scroll/VBox.add_child(_ambience_slider)
+	_vbox.add_child(_ambience_slider)
 
 	_build_local_ai_section()
 
-	$Panel/Scroll/VBox/CloseButton.pressed.connect(_on_close)
+	var close_btn := $Panel/Scroll/VBox/CloseButton
+	close_btn.pressed.connect(_on_close)
+	# The Back button is authored in the scene; keep it as the final row after the
+	# programmatic Audio/Local AI sections instead of wedged between them.
+	_vbox.move_child(close_btn, _vbox.get_child_count() - 1)
 	visible = false
 
 
-func _build_local_ai_section() -> void:
+func _add_separator() -> void:
 	var sep := HSeparator.new()
-	$Panel/Scroll/VBox.add_child(sep)
+	sep.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_vbox.add_child(sep)
 
+
+func _add_section_header(text: String) -> void:
 	var title := Label.new()
-	title.text = "Local AI"
+	title.text = text
+	title.theme_type_variation = &"Header"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	$Panel/Scroll/VBox.add_child(title)
+	_vbox.add_child(title)
+
+
+func _build_local_ai_section() -> void:
+	_add_separator()
+	_add_section_header("Local AI")
 
 	_local_status = Label.new()
 	_local_status.name = "LocalStatus"
 	_local_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	$Panel/Scroll/VBox.add_child(_local_status)
+	_vbox.add_child(_local_status)
 
 	_choice_keys = ModelCatalog.REQUIREMENTS.keys()
 	if _choice_keys.size() > 1:
 		_local_choice = OptionButton.new()
 		_local_choice.name = "LocalChoice"
+		_local_choice.custom_minimum_size = Vector2(0, 38)
+		_local_choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		for k in _choice_keys:
 			var entry: Dictionary = ModelCatalog.REQUIREMENTS[k]
 			_local_choice.add_item("%s (%s)" % [str(k), ModelCatalog.human_size(int(entry.get("size_bytes", 0)))])
 		_selected_key = str(_choice_keys[_local_choice.selected]) if _local_choice.selected >= 0 else ""
 		_local_choice.item_selected.connect(_on_local_choice)
-		$Panel/Scroll/VBox.add_child(_local_choice)
+		_vbox.add_child(_local_choice)
 	if _selected_key.is_empty() and not _choice_keys.is_empty():
 		_selected_key = str(_choice_keys[0])
 
 	_local_download = Button.new()
 	_local_download.name = "LocalDownload"
+	_local_download.text = "Download model"
+	_local_download.custom_minimum_size = Vector2(0, 40)
+	_local_download.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_local_download.pressed.connect(_on_local_download)
-	$Panel/Scroll/VBox.add_child(_local_download)
+	_vbox.add_child(_local_download)
 
 	var row := HBoxContainer.new()
 	row.name = "LocalRow"
-	$Panel/Scroll/VBox.add_child(row)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 10)
+	_vbox.add_child(row)
 
 	_local_pause = Button.new()
 	_local_pause.name = "LocalPause"
 	_local_pause.text = "Pause"
+	_local_pause.custom_minimum_size = Vector2(0, 38)
+	_local_pause.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_local_pause.pressed.connect(_on_local_pause)
 	row.add_child(_local_pause)
 
 	_local_resume = Button.new()
 	_local_resume.name = "LocalResume"
 	_local_resume.text = "Resume"
+	_local_resume.custom_minimum_size = Vector2(0, 38)
+	_local_resume.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_local_resume.pressed.connect(_on_local_resume)
 	row.add_child(_local_resume)
 
 	_local_cancel = Button.new()
 	_local_cancel.name = "LocalCancel"
 	_local_cancel.text = "Cancel"
+	_local_cancel.custom_minimum_size = Vector2(0, 38)
+	_local_cancel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_local_cancel.pressed.connect(_on_local_cancel)
 	row.add_child(_local_cancel)
 
 	_local_delete = Button.new()
 	_local_delete.name = "LocalDelete"
 	_local_delete.text = "Delete model"
+	_local_delete.custom_minimum_size = Vector2(0, 38)
+	_local_delete.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_local_delete.pressed.connect(_on_local_delete)
 	row.add_child(_local_delete)
 
 	_local_enable = Button.new()
 	_local_enable.name = "LocalEnable"
 	_local_enable.text = "Enable Local AI"
+	_local_enable.custom_minimum_size = Vector2(0, 40)
+	_local_enable.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_local_enable.pressed.connect(_on_local_enable)
-	$Panel/Scroll/VBox.add_child(_local_enable)
+	_vbox.add_child(_local_enable)
 
 	_local_progress = ProgressBar.new()
 	_local_progress.name = "LocalProgress"
+	_local_progress.custom_minimum_size = Vector2(0, 22)
+	_local_progress.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_local_progress.min_value = 0.0
 	_local_progress.max_value = 1.0
-	$Panel/Scroll/VBox.add_child(_local_progress)
+	_vbox.add_child(_local_progress)
 
 	_local_attr = Label.new()
 	_local_attr.name = "LocalAttribution"
 	_local_attr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	$Panel/Scroll/VBox.add_child(_local_attr)
+	_local_attr.theme_type_variation = &"Small"
+	_vbox.add_child(_local_attr)
 
 	# Runtime licensing notice (NobodyWho / EUPL-1.2). The model line above only covers the
 	# downloaded weights; the addon that runs them carries its own terms. Kept in fine print
@@ -169,9 +205,9 @@ func _build_local_ai_section() -> void:
 	_local_runtime_attr = Label.new()
 	_local_runtime_attr.name = "LocalRuntimeAttribution"
 	_local_runtime_attr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_local_runtime_attr.theme_type_variation = "Small"
+	_local_runtime_attr.theme_type_variation = &"Small"
 	_local_runtime_attr.text = Attribution.runtime_attribution()
-	$Panel/Scroll/VBox.add_child(_local_runtime_attr)
+	_vbox.add_child(_local_runtime_attr)
 
 	_manager = get_node_or_null("/root/ModelDownload")
 	_connect_manager()
@@ -207,6 +243,8 @@ func open() -> void:
 	_refresh()
 	_sync_volume_sliders()
 	_refresh_local_ai()
+	if _scroll != null:
+		_scroll.scroll_vertical = 0
 
 
 func _on_local_choice(idx: int) -> void:

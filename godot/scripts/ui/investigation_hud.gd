@@ -9,8 +9,10 @@ extends CanvasLayer
 @onready var _day_label: Label = $TopBar/TimePanel/Margin/Column/Day
 @onready var _evidence_label: Label = $EvidencePanel/Margin/Column/Evidence
 @onready var _status_label: Label = $EvidencePanel/Margin/Column/Status
+@onready var _pause_pill: PanelContainer = $TopBar/PausePill
 
 var _time_pulse := 0.0
+
 
 func _ready() -> void:
 	visible = false
@@ -19,6 +21,7 @@ func _ready() -> void:
 		scheduler.time_changed.connect(_on_time_changed)
 		scheduler.paused_changed.connect(_on_paused_changed)
 		_on_time_changed(scheduler.get_hour(), scheduler.get_minute_int(), scheduler.game_day)
+		_on_paused_changed(bool(scheduler.is_paused))
 	var location_manager := get_node_or_null("/root/LocationManager")
 	if location_manager != null:
 		location_manager.location_changing.connect(_on_location_changed)
@@ -57,8 +60,7 @@ func _on_time_changed(hour: float, minute: int, day: int) -> void:
 	_day_label.text = "DAY %d  •  %s" % [day, _time_of_day(hour)]
 
 func _on_paused_changed(paused: bool) -> void:
-	if paused:
-		_day_label.text += "  •  PAUSED"
+	_pause_pill.visible = paused
 
 func _on_location_changed(location_id: String) -> void:
 	var lm := get_node_or_null("/root/LocationManager")

@@ -2,8 +2,11 @@ extends CanvasLayer
 
 ## Shows up to two prompts at once: "[E] Examine ..." for the nearest clue and
 ## "[F] Talk to ..." for the nearest NPC, so they never compete for one key.
+## Rendered as a palette card anchored above the bottom HUD controls strip so
+## long prompts never collide with the controls legend.
 
-@onready var _label: Label = $Label
+@onready var _panel: PanelContainer = $Panel
+@onready var _label: Label = $Panel/Margin/Label
 var _interactor: Interactor = null
 
 
@@ -24,4 +27,4 @@ func _on_targets_changed(clue: Interactable, npc: Interactable) -> void:
 	if npc != null:
 		lines.append("[F] %s" % npc.get_prompt())
 	_label.text = "\n".join(lines)
-	_label.visible = not lines.is_empty()
+	_panel.visible = not lines.is_empty()

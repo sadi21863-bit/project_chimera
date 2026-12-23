@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/investigation_hud.tscn" id="20"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_panel.tscn" id="21"]
 [ext_resource type="PackedScene" path="res://scenes/ui/accusation_reveal.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://scenes/ui/quit_case_button.tscn" id="23"]
 
 [node name="Main" type="Node2D" unique_id=541120224]
 script = ExtResource("1")
@@ -76,19 +77,4 @@ position = Vector2(640, 360)
 
 [node name="AccusationReveal" parent="UI" unique_id=2100000003 instance=ExtResource("22")]
 
-[node name="QuitCaseButton" type="CanvasLayer" parent="UI"]
-visible = false
-
-[node name="Panel" type="PanelContainer" parent="UI/QuitCaseButton"]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -160.0
-offset_top = 10.0
-offset_right = -10.0
-offset_bottom = 40.0
-grow_horizontal = 0
-
-[node name="Button" type="Button" parent="UI/QuitCaseButton/Panel"]
-layout_mode = 2
-text = "Quit Case"
+[node name="QuitCaseButton" parent="UI" instance=ExtResource("23")]

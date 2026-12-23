@@ -1,6 +1,124 @@
-[gd_scene load_steps=2 format=3 uid="uid://settings_screen"]
+[gd_scene load_steps=9 format=3 uid="uid://settings_screen"]
 
 [ext_resource type="Script" path="res://scenes/ui/settings_screen.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.068, 0.062, 0.056, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6, 0.46, 0.27, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="BtnNormal"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.14, 0.12, 0.1, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.47, 0.26, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="BtnHover"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.22, 0.18, 0.125, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.72, 0.38, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="BtnPressed"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.055, 0.048, 0.042, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.72, 0.38, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="BtnDisabled"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.095, 0.086, 0.075, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.26, 0.2, 0.55)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="BtnFocus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.87, 0.67, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="Theme" id="SettingsTheme"]
+Button/colors/font_color = Color(0.94, 0.91, 0.83, 1)
+Button/colors/font_disabled_color = Color(0.48, 0.45, 0.4, 1)
+Button/colors/font_focus_color = Color(0.96, 0.78, 0.46, 1)
+Button/colors/font_hover_color = Color(0.96, 0.78, 0.46, 1)
+Button/colors/font_pressed_color = Color(0.96, 0.78, 0.46, 1)
+Button/font_sizes/font_size = 16
+Button/styles/disabled = SubResource("BtnDisabled")
+Button/styles/focus = SubResource("BtnFocus")
+Button/styles/hover = SubResource("BtnHover")
+Button/styles/normal = SubResource("BtnNormal")
+Button/styles/pressed = SubResource("BtnPressed")
+OptionButton/colors/font_color = Color(0.94, 0.91, 0.83, 1)
+OptionButton/colors/font_disabled_color = Color(0.48, 0.45, 0.4, 1)
+OptionButton/colors/font_focus_color = Color(0.96, 0.78, 0.46, 1)
+OptionButton/colors/font_hover_color = Color(0.96, 0.78, 0.46, 1)
+OptionButton/colors/font_pressed_color = Color(0.96, 0.78, 0.46, 1)
+OptionButton/font_sizes/font_size = 16
+OptionButton/styles/disabled = SubResource("BtnDisabled")
+OptionButton/styles/focus = SubResource("BtnFocus")
+OptionButton/styles/hover = SubResource("BtnHover")
+OptionButton/styles/normal = SubResource("BtnNormal")
+OptionButton/styles/pressed = SubResource("BtnPressed")
 
 [node name="SettingsScreen" type="CanvasLayer"]
 layer = 2
@@ -10,7 +128,7 @@ script = ExtResource("1")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0, 0, 0, 0.85)
+color = Color(0.02, 0.018, 0.016, 0.82)
 
 [node name="Panel" type="Panel" parent="."]
 anchors_preset = 8
@@ -19,34 +137,51 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -320.0
-offset_top = -270.0
+offset_top = -264.0
 offset_right = 320.0
-offset_bottom = 330.0
+offset_bottom = 336.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("SettingsTheme")
+theme_override_styles/panel = SubResource("PanelStyle")
 
 [node name="Scroll" type="ScrollContainer" parent="Panel"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 14.0
-offset_top = 12.0
-offset_right = -14.0
-offset_bottom = -12.0
+offset_left = 22.0
+offset_top = 16.0
+offset_right = -22.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
 horizontal_scroll_mode = 0
 
 [node name="VBox" type="VBoxContainer" parent="Panel/Scroll"]
+layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 10
 
 [node name="Title" type="Label" parent="Panel/Scroll/VBox"]
-text = "Difficulty"
-horizontal_alignment = 1
+layout_mode = 2
 theme_type_variation = &"Header"
+text = "Settings"
+horizontal_alignment = 1
 
 [node name="Current" type="Label" parent="Panel/Scroll/VBox"]
+layout_mode = 2
 text = "Difficulty: Medium"
+horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="Presets" type="VBoxContainer" parent="Panel/Scroll/VBox"]
+[node name="Presets" type="GridContainer" parent="Panel/Scroll/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
 
 [node name="CloseButton" type="Button" parent="Panel/Scroll/VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
 text = "Back"

@@ -1,15 +1,25 @@
 extends Control
 
-## Observer dashboard: speed, event log, injection, relationships, NPC info.
+## Observer dashboard: speed/playback controls, event log, world-event injection,
+## relationship graph and NPC inspector. Laid out as a spectator dashboard: the
+## control bar sits below the HUD top bar, the log lives in a bounded card on the
+## left and the graph/inspector in a side column on the right, leaving the room
+## visible in the middle. Everything sits above the bottom HUD evidence strip.
+
+const EMPTY_LOG_TEXT := "[color=#9c9482]No events yet. Actions, movements and overheard lines will appear here as the simulation runs.[/color]"
+const EMPTY_INSPECTOR_TEXT := "No NPC selected.\nClick a character in the room or a node on the relationship graph to inspect their room, activity and secrets."
 
 @onready var _time_label: Label = $Margin/VBox/TopBar/TimeLabel
 @onready var _status_label: Label = $Margin/VBox/TopBar/StatusLabel
-@onready var _log: RichTextLabel = $Margin/VBox/HSplit/LeftPanel/LogScroll/LogText
-@onready var _filter: OptionButton = $Margin/VBox/HSplit/LeftPanel/FilterRow/FilterOption
-@onready var _inject_input: LineEdit = $Margin/VBox/HSplit/LeftPanel/InjectRow/InjectInput
+@onready var _play_btn: Button = $Margin/VBox/TopBar/PlayBtn
+@onready var _pause_btn: Button = $Margin/VBox/TopBar/PauseBtn
 @onready var _speed_slider: HSlider = $Margin/VBox/TopBar/SpeedSlider
-@onready var _relationship_graph: Control = $Margin/VBox/HSplit/RightPanel/RelationshipGraph
-@onready var _npc_info: RichTextLabel = $Margin/VBox/HSplit/RightPanel/NpcInfoPanel/InfoText
+@onready var _log_scroll: ScrollContainer = $Margin/VBox/Body/LeftPanel/Pad/LeftBox/LogScroll
+@onready var _log: RichTextLabel = $Margin/VBox/Body/LeftPanel/Pad/LeftBox/LogScroll/LogText
+@onready var _filter: OptionButton = $Margin/VBox/Body/LeftPanel/Pad/LeftBox/HeaderRow/FilterOption
+@onready var _inject_input: LineEdit = $Margin/VBox/Body/LeftPanel/Pad/LeftBox/InjectRow/InjectInput
+@onready var _relationship_graph: Control = $Margin/VBox/Body/RightPanel/GraphCard/GraphPad/GraphBox/RelationshipGraph
+@onready var _npc_info: RichTextLabel = $Margin/VBox/Body/RightPanel/InspectorCard/InspectorPad/InspectorBox/InfoText
 
 var _npcs: Array = []
 var _selected_npc: DormNpc = null
@@ -34,6 +44,7 @@ func _ready() -> void:
 
 	_on_time_changed(Scheduler.get_hour(), Scheduler.get_minute_int(), Scheduler.game_day)
 	_refresh_log("", "", "")
+	_show_npc_info(null)
 	_update_status()
 
 
@@ -44,6 +55,8 @@ func bind_npcs(npcs: Array) -> void:
 	for npc in npcs:
 		_filter.add_item(npc.display_name)
 	_relationship_graph.setup(npcs)
+	if _selected_npc != null and not npcs.has(_selected_npc):
+		select_npc(null)
 
 
 func _process(delta: float) -> void:
@@ -53,19 +66,20 @@ func _process(delta: float) -> void:
 		_fetch_relationships()
 
 
-func _on_time_changed(_h: float, _m: int, _d: int) -> void:
-	_time_label.text = Scheduler.get_time_string()
+func _on_time_changed(hour: float, minute: int, day: int) -> void:
+	_time_label.text = "%02d:%02d  •  DAY %d" % [int(hour), minute, day]
 
 
-func _on_paused_changed(paused: bool) -> void:
+func _on_paused_changed(_paused: bool) -> void:
 	_update_status()
 
 
 func _on_speed_changed(mult: float) -> void:
 	_speed_slider.value = mult
+	_update_status()
 
 
-func _on_server_status(online: bool) -> void:
+func _on_server_status(_online: bool) -> void:
 	_update_status()
 
 
@@ -80,7 +94,8 @@ func _on_settings_pressed() -> void:
 
 
 func _update_status() -> void:
-	var pause_text := "PAUSED" if Scheduler.is_paused else "RUNNING"
+	var paused: bool = Scheduler.is_paused
+	var pause_text := "PAUSED" if paused else "RUNNING"
 	# Report the effective AI mode (resolve_mode), not server reachability alone: previously
 	# a working LOCAL model and the rule-based fallback both rendered as "AI OFF", so the
 	# player could not tell a healthy local model from a degraded one. Short labels keep the
@@ -88,6 +103,10 @@ func _update_status() -> void:
 	_status_label.text = "%s | AI: %s | %.1fx" % [
 		pause_text, AIClient.get_mode_short_label(), Scheduler.speed_multiplier,
 	]
+	if _play_btn != null:
+		_play_btn.disabled = not paused
+	if _pause_btn != null:
+		_pause_btn.disabled = paused
 
 
 func _refresh_log(_text: String, _cat: String, _id: String) -> void:
@@ -96,7 +115,19 @@ func _refresh_log(_text: String, _cat: String, _id: String) -> void:
 	if filter_idx > 0 and filter_idx - 1 < _npcs.size():
 		filter_id = _npcs[filter_idx - 1].npc_id
 	var lines := EventLog.get_filtered(filter_id if filter_idx > 0 else "all")
-	_log.text = "\n".join(lines)
+	if lines.is_empty():
+		_log.text = EMPTY_LOG_TEXT
+	else:
+		_log.text = "\n".join(lines)
+	call_deferred("_scroll_log_to_bottom")
+
+
+func _scroll_log_to_bottom() -> void:
+	if not is_instance_valid(_log_scroll):
+		return
+	var bar := _log_scroll.get_v_scroll_bar()
+	if bar != null:
+		_log_scroll.scroll_vertical = int(bar.max_value)
 
 
 func _on_play_pressed() -> void:
@@ -117,6 +148,11 @@ func _on_inject_pressed() -> void:
 		return
 	AIClient.inject_event(text)
 	_inject_input.text = ""
+	_inject_input.grab_focus()
+
+
+func _on_inject_submitted(_text: String) -> void:
+	_on_inject_pressed()
 
 
 func _on_save_pressed() -> void:
@@ -179,6 +215,9 @@ func _on_load_pressed() -> void:
 	var hall := get_tree().root.get_node_or_null("Main/LocationHost/CrestwoodHall")
 	if hall and data.has("hall"):
 		hall.load_save_data(data["hall"])
+	_on_time_changed(Scheduler.get_hour(), Scheduler.get_minute_int(), Scheduler.game_day)
+	_refresh_log("", "", "")
+	_update_status()
 
 
 func _on_filter_changed(_idx: int) -> void:
@@ -197,12 +236,13 @@ func _fetch_relationships() -> void:
 
 func select_npc(npc: DormNpc) -> void:
 	_selected_npc = npc
+	_relationship_graph.set_selected(npc.npc_id if npc != null else "")
 	_show_npc_info(npc)
 
 
 func _show_npc_info(npc: DormNpc) -> void:
 	if npc == null:
-		_npc_info.text = "Click an NPC to inspect."
+		_npc_info.text = EMPTY_INSPECTOR_TEXT
 		return
 	var info := "[b]%s[/b]\n%s\n\nRoom: %s\nActivity: %s\n\nSecrets: %s" % [
 		npc.display_name,
@@ -212,7 +252,9 @@ func _show_npc_info(npc: DormNpc) -> void:
 		", ".join(npc.profile.secrets) if npc.profile else "",
 	]
 	_npc_info.text = info
+	if _npc_info.has_method("scroll_to_line"):
+		_npc_info.scroll_to_line(0)
 	AIClient.recall_memory(npc.npc_id, npc.current_activity, func(memories):
-		if memories.size() > 0:
+		if npc == _selected_npc and memories.size() > 0:
 			_npc_info.text += "\n\n[b]Recent memories:[/b]\n- " + "\n- ".join(memories)
 	)
