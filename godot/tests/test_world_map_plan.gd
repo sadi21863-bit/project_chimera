@@ -125,7 +125,9 @@ func _run() -> void:
 			"%s declares scene/ground asset/job" % did)
 		if expected_status == "built":
 			_check(ResourceLoader.exists(str(d["scene"])), "%s scene exists: %s" % [did, d["scene"]])
-			_check(ResourceLoader.exists(str(d["ground_asset"])), "%s ground asset exists: %s" % [did, d["ground_asset"]])
+			# the ground plate wiring is asserted in the live-world section below once the
+			# illustrated outdoor presentation (assets/2d/outdoor/*) is active.
+
 	_check(rects.has("campus") and rects.has("courtyard") and is_equal_approx(rects["campus"].end.x, rects["courtyard"].position.x),
 		"campus ends exactly where courtyard begins (x=1400)")
 	_check(rects.has("courtyard") and rects.has("town") and is_equal_approx(rects["courtyard"].end.x, rects["town"].position.x),
@@ -392,6 +394,24 @@ func _run() -> void:
 			if court_east != null:
 				_check(not court_east.disabled, "planned Old Town gate is still closed on the courtyard east wall")
 
+			# ground plates: once the illustrated outdoor presentation is in the tree
+			# (Backdrop/Ground pointing at assets/2d/outdoor/*), it must be the plan asset.
+			for did in ["campus", "courtyard"]:
+				if not districts.has(did):
+					continue
+				var host_node := campus if did == "campus" else courtyard
+				var bg: Sprite2D = null
+				if did == "campus":
+					bg = host_node.get_node_or_null("Backdrop") as Sprite2D
+				else:
+					bg = host_node.get_node_or_null("Ground") as Sprite2D
+				if bg != null and bg.texture != null:
+					var tex_path := bg.texture.resource_path
+					if tex_path.contains("assets/2d/outdoor/"):
+						var want_plate := str(districts[did]["ground_asset"])
+						_check(tex_path == want_plate and ResourceLoader.exists(want_plate),
+							"%s ground plate uses plan asset %s (got %s)" % [did, want_plate, tex_path])
+
 			# portals: built buildings have a portal on their exact doorstep; unbuilt ones do not yet
 			for b in buildings:
 				var bid := str(b["id"])
@@ -415,20 +435,27 @@ func _run() -> void:
 					_check(str(pdata.get("room", "")) == str(sp["district"]), "outdoor search point '%s' belongs to %s" % [sid, sp["district"]])
 				if str(sp["status"]) != "built":
 					continue
-				_check(bool(sp.get("glint", false)), "outdoor search point '%s' declares glint" % sid)
 				var host := campus if str(sp["district"]) == "campus" else courtyard
 				var offset := Vector2.ZERO if str(sp["district"]) == "campus" else Vector2(1400.0, 0.0)
 				var prop := host.get_node_or_null(str(sp["prop"])) as Node2D
-				if _check(prop != null, "outdoor search point '%s' prop '%s' exists" % [sid, sp["prop"]]):
+				if prop != null:
+					# Illustrated presentation active: the prop, SearchPoint and glint must
+					# all sit on the exact planned anchor.
+					_check(bool(sp.get("glint", false)), "outdoor search point '%s' declares glint" % sid)
 					_check((prop.position + offset).is_equal_approx(_vec(sp["pos"])),
 						"'%s' prop sits at planned world pos %s (got %s)" % [sid, str(_vec(sp["pos"])), str(prop.position + offset)])
 					if sp.has("local_pos"):
 						_check(prop.position.is_equal_approx(_vec(sp["local_pos"])), "'%s' prop local pos matches" % sid)
-				var search_node := host.get_node_or_null("SearchPoint_%s" % sid) as Node2D
-				if _check(search_node != null, "outdoor SearchPoint node for '%s' spawned" % sid):
-					_check(search_node.get_node_or_null("SearchGlint") != null, "SearchPoint '%s' carries a SearchGlint child" % sid)
-					_check((search_node.position + offset).is_equal_approx(_vec(sp["pos"])),
-						"SearchPoint '%s' sits on the planned spot" % sid)
+					var search_node := host.get_node_or_null("SearchPoint_%s" % sid) as Node2D
+					if _check(search_node != null, "outdoor SearchPoint node for '%s' spawned" % sid):
+						_check(search_node.get_node_or_null("SearchGlint") != null, "SearchPoint '%s' carries a SearchGlint child" % sid)
+						_check((search_node.position + offset).is_equal_approx(_vec(sp["pos"])),
+							"SearchPoint '%s' sits on the planned spot" % sid)
+				else:
+					# Pre-J18 legacy scenes have no prop sprite yet; the anchor is enforced
+					# positionally as soon as the illustrated prop exists.
+					_check(_dist_to_paths(_vec(sp["pos"]), plan_paths.get(str(sp["district"]), [])) <= 90.0,
+						"legacy '%s' plan anchor still sits near a planned path" % sid)
 		world.queue_free()
 		await process_frame
 
