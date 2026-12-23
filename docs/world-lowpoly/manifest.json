@@ -1,0 +1,984 @@
+{
+  "version": 1,
+  "generated": "2026-12-23",
+  "factory": "tools/blender/world_lowpoly_factory.py",
+  "status": "BLOCKOUT - polish one by one",
+  "convention": {
+    "plan": "docs/world-map-plan.json",
+    "px_per_m": 10.0,
+    "world_canvas_px": [
+      3800,
+      900
+    ],
+    "world_size_m": [
+      380.0,
+      90.0
+    ],
+    "world_to_m": "X = px_x / 10; Y = (900 - px_y) / 10 (map top/north = +Y, map bottom/south = -Y; Z up in metres)",
+    "axes": "+X east, +Y north, +Z up; every building door faces -Y (south)",
+    "building_local": "origin (0,0,0) at doorstep threshold on the ground; front facade faces -Y; body extends +Y. X in [-(door_x - fx)/10, (fx + w - door_x)/10]; Y in [(door_y - (fy + h))/10, (door_y - fy)/10]; depth = footprint h/10. Master places object origin at (door_x/10, (900 - door_y)/10).",
+    "ground_local": "origin (0,0,0) at the district south-west map corner; spans X 0..width_m (east) and Y 0..90 m (north). Master offsets: campus (+0,+0), courtyard (+140,+0), town (+260,+0) m.",
+    "interior_local": "origin (0,0,0) at the Crestwood Hall plan south-west corner; floor metres from docs/crestwood_layout.json (32 x 18 m, north = +Y); standalone only, not placed in the outdoor master.",
+    "seam_gates": [
+      {
+        "id": "campus_to_courtyard",
+        "between": [
+          "campus",
+          "courtyard"
+        ],
+        "x_m": 140.0,
+        "y_m": [
+          36.8,
+          53.2
+        ],
+        "y_px": [
+          368,
+          532
+        ],
+        "status": "built"
+      },
+      {
+        "id": "courtyard_to_town",
+        "between": [
+          "courtyard",
+          "town"
+        ],
+        "x_m": 260.0,
+        "y_m": [
+          31.0,
+          47.0
+        ],
+        "y_px": [
+          430,
+          590
+        ],
+        "status": "planned"
+      }
+    ],
+    "previews": {
+      "places": "orthographic 3/4, az 45 deg / el 35.264 deg, 960x720, dark #1a1816 studio, BLENDER_WORKBENCH (paint.sl, MATERIAL, shadows, cavity)",
+      "world_overview": "2000x760, az 30 deg / el 30 deg",
+      "districts": "1200x640, az 45 deg / el 35.264 deg"
+    }
+  },
+  "palette": {
+    "void": "#1a1816",
+    "plinth": "#211e1b",
+    "earth": "#2b2621",
+    "charcoal": "#34312d",
+    "leg": "#2f2a24",
+    "brick": "#9a5240",
+    "brick_dark": "#7c4234",
+    "brick_light": "#b06a52",
+    "brick_warm": "#a85c45",
+    "brick_red": "#8c4638",
+    "cream": "#ded4bc",
+    "cream_dark": "#c9bda2",
+    "stone": "#c6ba9f",
+    "stone_light": "#e7dfcc",
+    "stone_dark": "#998e79",
+    "pale_stone": "#d8d0c0",
+    "hospital_stone": "#cfcabd",
+    "hospital_dark": "#aaa696",
+    "wood": "#a87b56",
+    "wood_light": "#c49a6c",
+    "wood_dark": "#6e4d38",
+    "wood_deep": "#4a3326",
+    "timber": "#3f2f26",
+    "timber_dark": "#2e231d",
+    "slate": "#56646f",
+    "slate_dark": "#3a454f",
+    "slate_light": "#74838f",
+    "roof_teal": "#3e7270",
+    "teal": "#4e7470",
+    "teal_light": "#6f948c",
+    "teal_dark": "#30585e",
+    "patina": "#4b7d78",
+    "teal_sign": "#3f9691",
+    "brass": "#c4a460",
+    "brass_dark": "#9a7d45",
+    "amber": "#d99a4e",
+    "copper": "#b87333",
+    "iron": "#2b2e33",
+    "steel": "#7b858c",
+    "steel_dark": "#4f585f",
+    "glass": "#31434f",
+    "glass_dark": "#24333d",
+    "glass_cool": "#86b6c0",
+    "glass_sky": "#a7cfd6",
+    "glass_warm": "#f5c874",
+    "glass_warm_dim": "#cf9f5c",
+    "glass_teal": "#4f8f92",
+    "lamp_amber": "#ffd27a",
+    "lamp_blue": "#4f93e6",
+    "lamp_teal": "#6fd0c8",
+    "lamp_red": "#e04c40",
+    "beacon": "#ff5a4a",
+    "crimson": "#8f3b3f",
+    "crimson_dark": "#6e2d31",
+    "red": "#a6584c",
+    "maroon": "#703238",
+    "red_dark": "#7c3e38",
+    "cab_cream": "#cfc3a8",
+    "navy": "#3b5266",
+    "blue": "#5a7f9c",
+    "pale_blue": "#a9c0c8",
+    "grass": "#587e58",
+    "grass_dark": "#4a6c50",
+    "grass_light": "#648a62",
+    "grass_gold": "#808d58",
+    "leaf": "#4f7f50",
+    "leaf_dark": "#3c6446",
+    "leaf_light": "#6a9660",
+    "leaf_gold": "#c3943f",
+    "leaf_amber": "#c7783a",
+    "leaf_rust": "#a8513a",
+    "leaf_olive": "#8a9150",
+    "hedge": "#3f6648",
+    "hedge_light": "#557f58",
+    "ivy": "#4a7a4c",
+    "soil": "#4a3a2e",
+    "flower_red": "#c2544a",
+    "flower_gold": "#e0b04e",
+    "flower_cream": "#efe6cf",
+    "flower_teal": "#5f9a94",
+    "flower_lilac": "#9a83b0",
+    "path": "#b5aa91",
+    "path_light": "#ccbfa5",
+    "path_dark": "#8f8572",
+    "paving": "#a79d88",
+    "paving_dark": "#7e7565",
+    "cobble": "#6b655f",
+    "cobble_dark": "#57524d",
+    "cobble_light": "#7e776e",
+    "water": "#3f6b78",
+    "water_light": "#568994",
+    "water_dark": "#2f5360",
+    "quay": "#6d665c",
+    "daniel_floor": "#70573f",
+    "alex_floor": "#b58a63",
+    "jordan_floor": "#8f6a4c",
+    "sam_floor": "#858a8a",
+    "riley_floor": "#cfd2cb",
+    "casey_floor": "#b78c5c",
+    "morgan_floor": "#a07c5a",
+    "kitchen_floor": "#cfc3a8",
+    "bath_floor": "#cfd6d4",
+    "sage": "#808e85",
+    "white": "#ece7db",
+    "paper": "#eae2ce",
+    "cork": "#8a6244",
+    "mustard": "#b8924a",
+    "ink": "#1c1a18",
+    "ink_dark": "#26221f",
+    "olive": "#6f7a4d",
+    "sofa_teal": "#4e7470",
+    "sofa_sage": "#808e85",
+    "blanket_crimson": "#8f3b3f",
+    "blanket_charcoal": "#4f5357",
+    "pale_mint": "#7fa6a0",
+    "shower_teal": "#6f948c"
+  },
+  "order": [
+    "lobby",
+    "university",
+    "library",
+    "server_room",
+    "police_station",
+    "hospital",
+    "bar",
+    "detective_room",
+    "campus_ground",
+    "courtyard_garden",
+    "town_street",
+    "crestwood_hall_interior"
+  ],
+  "places": {
+    "lobby": {
+      "kind": "building",
+      "name": "Crestwood Hall",
+      "sign": "CRESTWOOD HALL",
+      "district": "campus",
+      "job": "J06\u2013J16",
+      "status": "blockout",
+      "files": {
+        "blend": "godot/assets/3d/lowpoly_world/places/lobby.blend",
+        "glb": "godot/assets/3d/lowpoly_world/places/lobby.glb",
+        "preview": "docs/world-lowpoly/previews/lobby.png"
+      },
+      "counts": {
+        "objects": 314,
+        "verts": 2692,
+        "tris": 4128,
+        "materials": 17
+      },
+      "size_m": [
+        33.16,
+        15.09,
+        17.67
+      ],
+      "blend_anchor": "doorstep threshold at (0,0,0); facade faces -Y; footprint X [-16.20, 16.20] m, Y [1.20, 14.60] m (plan footprint [800, 444, 324, 134], door [962, 590])",
+      "polish_notes": [
+        "Crestwood Hall: keep the triple gable rhythm (centre + two end pavilions), steep slate main roof and brick chimneys.",
+        "Refine porch gothic portal / rose window tracery and teal double doors without losing the recessed doorway at X=0, Y=0..0.8.",
+        "Side elevations are plain glass+lintel+sill windows; upgrade to pointed tracery if a closer pass is needed.",
+        "Budget headroom: ~3.9k tris of 8k max - spend on dormer detail or stone banding, not extra mass."
+      ]
+    },
+    "university": {
+      "kind": "building",
+      "name": "Crestwood University",
+      "sign": "UNIVERSITY",
+      "district": "campus",
+      "job": "J22",
+      "status": "blockout",
+      "files": {
+        "blend": "godot/assets/3d/lowpoly_world/places/university.blend",
+        "glb": "godot/assets/3d/lowpoly_world/places/university.glb",
+        "preview": "docs/world-lowpoly/previews/university.png"
+      },
+      "counts": {
+        "objects": 227,
+        "verts": 1888,
+        "tris": 2868,
+        "materials": 13
+      },
+      "size_m": [
+        34.32,
+        14.14,
+        15.5
+      ],
+      "blend_anchor": "doorstep threshold at (0,0,0); facade faces -Y; footprint X [-16.70, 16.70] m, Y [0.40, 13.40] m (plan footprint [270, 66, 334, 130], door [437, 200])",
+      "polish_notes": [
+        "Gothic stone hall with teal roof: central cross gable + rose window is the hero; keep buttress rhythm on the link bays.",
+        "Buttresses are stepped blockout pinnacles; polish with crockets/caps and slightly deeper weathering wedges.",
+        "Wing fronts/stone bands read flat from iso; add light cream/stone two-tone banding for closer polish.",
+        "Door surround and big window are the focus at eye level; keep teal glazing contrast."
+      ]
+    },
+    "library": {
+      "kind": "building",
+      "name": "University Library",
+      "sign": "LIBRARY",
+      "district": "campus",
+      "job": "J23",
+      "status": "blockout",
+      "files": {
+        "blend": "godot/assets/3d/lowpoly_world/places/library.blend",
+        "glb": "godot/assets/3d/lowpoly_world/places/library.glb",
+        "preview": "docs/world-lowpoly/previews/library.png"
+      },
+      "counts": {
+        "objects": 250,
+        "verts": 2316,
+        "tris": 3632,
+        "materials": 16
+      },
+      "size_m": [
+        26.0,
+        14.49,
+        18.45
+      ],
+      "blend_anchor": "doorstep threshold at (0,0,0); facade faces -Y; footprint X [-12.80, 12.80] m, Y [0.00, 14.20] m (plan footprint [40, 224, 256, 142], door [168, 366])",
+      "polish_notes": [
+        "Neoclassical portico (6 columns, pediment, teal tympanum, brass medallion) + teal reading-room dome/skylight are the identity.",
+        "Polish column capitals/entablature dentils and add book-room hints if windows become visible up close.",
+        "End pavilion parapets are simple boxes + urns; refine cornice profile and balustrade if budget allows.",
+        "Dome is 12-seg faceted blockout; smooth to 16-20 segs only if the silhouette needs it at final camera distance."
+      ]
+    },
+    "server_room": {
+      "kind": "building",
+      "name": "Computing Annex",
+      "sign": "SERVER ROOM",
+      "district": "campus",
+      "job": "J27",
+      "status": "blockout",
+      "files": {
+        "blend": "godot/assets/3d/lowpoly_world/places/server_room.blend",
+        "glb": "godot/assets/3d/lowpoly_world/places/server_room.glb",
+        "preview": "docs/world-lowpoly/previews/server_room.png"
+      },
+      "counts": {
+        "objects": 128,
+        "verts": 1170,
+        "tris": 1828,
+        "materials": 16
+      },
+      "size_m": [
+        15.68,
+        12.52,
+        11.36
+      ],
+      "blend_anchor": "doorstep threshold at (0,0,0); facade faces -Y; footprint X [-7.50, 7.50] m, Y [0.00, 12.20] m (plan footprint [626, 118, 150, 122], door [701, 240])",
+      "polish_notes": [
+        "Compact brick utility annex with flat slate roof, teal sign band + LED strip and glass doors under a slate canopy.",
+        "Rooftop plant (dish, antenna mast with beacon, chillers, vents, bulkhead) carries the silhouette - polish cable runs/ladders.",
+        "Keep the sign lettering abstract blocks until real sign art/text texture exists.",
+        "Lowest tri count of the set (~1.8k); plenty of budget for facade conduits/AC grilles."
+      ]
+    },
+    "police_station": {
+      "kind": "building",
+      "name": "Police Station",
+      "sign": "POLICE STATION",
+      "district": "campus",
+      "job": "J24",
+      "status": "blockout",
+      "files": {
+        "blend": "godot/assets/3d/lowpoly_world/places/police_station.blend",
+        "glb": "godot/assets/3d/lowpoly_world/places/police_station.glb",
+        "preview": "docs/world-lowpoly/previews/police_station.png"
+      },
+      "counts": {
+        "objects": 358,
+        "verts": 2929,
+        "tris": 4426,
+        "materials": 16
+      },
+      "size_m": [
+        30.84,
+        14.36,
+        11.6
+      ],
+      "blend_anchor": "doorstep threshold at (0,0,0); facade faces -Y; footprint X [-15.10, 15.10] m, Y [1.20, 14.00] m (plan footprint [286, 450, 302, 128], door [437, 590])",
+      "polish_notes": [
+        "Civic brick volume with stepped parapet roofs, cream cornices/quoins, columned portico, navy/brass pediment badge and blue lamps.",
+        "Refine the blue lamp lantern cage and wall lamps; they are the key colour cue.",
+        "Roof parapet reads well from above; add rooftop vents only if needed (currently clean).",
+        "Column bases/capitals are simple boxes; spend budget there before adding new massing."
+      ]
+    },
+    "hospital": {
+      "kind": "building",
+      "name": "St. Mercy Hospital",
+      "sign": "ST. MERCY HOSPITAL",
+      "district": "town",
+      "job": "J25",
+      "status": "blockout",
+      "files": {
+        "blend": "godot/assets/3d/lowpoly_world/places/hospital.blend",
+        "glb": "godot/assets/3d/lowpoly_world/places/hospital.glb",
+        "preview": "docs/world-lowpoly/previews/hospital.png"
+      },
+      "counts": {
+        "objects": 380,
+        "verts": 3172,
+        "tris": 4824,
+        "materials": 21
+      },
+      "size_m": [
+        39.4,
+        18.3,
+        19.63
+      ],
+      "blend_anchor": "doorstep threshold at (0,0,0); facade faces -Y; footprint X [-19.50, 19.50] m, Y [0.00, 18.00] m (plan footprint [2660, 220, 390, 180], door [2855, 400])",
+      "polish_notes": [
+        "Large pale stone block: taller central block (5 floors) + two 4-storey wings, many windows, teal canopy cross and twin sign plaques.",
+        "Rooftop plant (water tank on legs, plant enclosure, chillers, vents, antenna) is the skyline; polish pipe runs/catwalk.",
+        "Windows are repetitive glass+sill+lintel boxes; vary glass tint/night-lit states during the polish pass.",
+        "Entrance canopy + cross already read from iso; check cross mullions and glass door framing up close."
+      ]
+    },
+    "bar": {
+      "kind": "building",
+      "name": "The Rusty Anchor",
+      "sign": "THE RUSTY ANCHOR",
+      "district": "town",
+      "job": "J26",
+      "status": "blockout",
+      "files": {
+        "blend": "godot/assets/3d/lowpoly_world/places/bar.blend",
+        "glb": "godot/assets/3d/lowpoly_world/places/bar.glb",
+        "preview": "docs/world-lowpoly/previews/bar.png"
+      },
+      "counts": {
+        "objects": 261,
+        "verts": 2128,
+        "tris": 3212,
+        "materials": 19
+      },
+      "size_m": [
+        32.47,
+        15.56,
+        12.18
+      ],
+      "blend_anchor": "doorstep threshold at (0,0,0); facade faces -Y; footprint X [-16.00, 16.00] m, Y [0.00, 15.00] m (plan footprint [3090, 250, 320, 150], door [3250, 400])",
+      "polish_notes": [
+        "Harbour pub: cream plaster + dark half-timbering, asymmetric lean-to left wing, steep slate gable roof, cross gable over the projecting bay window.",
+        "Hanging anchor sign hangs in front of the porch; polish anchor glyph/bracket and warm glass mullions.",
+        "Warm emissive windows and teal shutters on the wing are the colour signature.",
+        "Keep the bay window (canted sides, warm panes) as the focal detail right of the door."
+      ]
+    },
+    "detective_room": {
+      "kind": "building",
+      "name": "Ivy Court Apartments \u2014 Your Room",
+      "sign": "IVY COURT",
+      "district": "town",
+      "job": "J28",
+      "status": "blockout",
+      "files": {
+        "blend": "godot/assets/3d/lowpoly_world/places/detective_room.blend",
+        "glb": "godot/assets/3d/lowpoly_world/places/detective_room.glb",
+        "preview": "docs/world-lowpoly/previews/detective_room.png"
+      },
+      "counts": {
+        "objects": 409,
+        "verts": 3308,
+        "tris": 4980,
+        "materials": 22
+      },
+      "size_m": [
+        26.32,
+        17.2,
+        17.66
+      ],
+      "blend_anchor": "doorstep threshold at (0,0,0); facade faces -Y; footprint X [-13.00, 13.00] m, Y [0.00, 17.00] m (plan footprint [3460, 230, 260, 170], door [3590, 400])",
+      "polish_notes": [
+        "Ivy Court row: three attached brick tenements, taller centre house with mansard + iron cresting, projecting 3-storey bay window stack above the entrance.",
+        "Fire escape on the right house (3 balconies + drop ladders) carries the silhouette; refine stairs/landing depth if needed.",
+        "Ivy patches on the left corner + 'IVY COURT' plaque above the door sell the theme.",
+        "Tri budget is the tightest (~5k after trims); side/rear windows are simplified on purpose."
+      ]
+    },
+    "campus_ground": {
+      "kind": "ground",
+      "name": "Crestwood Campus Grounds",
+      "district": "campus",
+      "job": "J18",
+      "status": "blockout",
+      "files": {
+        "blend": "godot/assets/3d/lowpoly_world/places/campus_ground.blend",
+        "glb": "godot/assets/3d/lowpoly_world/places/campus_ground.glb",
+        "preview": "docs/world-lowpoly/previews/campus_ground.png"
+      },
+      "counts": {
+        "objects": 563,
+        "verts": 5829,
+        "tris": 9406,
+        "materials": 33
+      },
+      "size_m": [
+        140.43,
+        90.07,
+        7.13
+      ],
+      "blend_anchor": "district south-west corner at (0,0,0); spans X 0..140 m, Y 0..90 m; base slab z -1.25..0; master offset (+0, +0) m",
+      "polish_notes": [
+        "Raised lawn diorama with exact plan paths, circular quad plaza + tiered fountain at (70,47), bench at (34.2,58) and 5 plot pads.",
+        "Boundary walls + lantern gate pillars frame the east seam opening (Y 36.8..53.2); polish pier spacing/caps.",
+        "Trees are two-species icosphere/cone blockouts; vary species/colours and add flower detail per bed in polish.",
+        "Statue/noticeboards/lamps can be added on the lawn patches without touching path or pad coordinates."
+      ]
+    },
+    "courtyard_garden": {
+      "kind": "ground",
+      "name": "Walled Courtyard Garden",
+      "district": "courtyard",
+      "job": "J18",
+      "status": "blockout",
+      "files": {
+        "blend": "godot/assets/3d/lowpoly_world/places/courtyard_garden.blend",
+        "glb": "godot/assets/3d/lowpoly_world/places/courtyard_garden.glb",
+        "preview": "docs/world-lowpoly/previews/courtyard_garden.png"
+      },
+      "counts": {
+        "objects": 731,
+        "verts": 7751,
+        "tris": 12578,
+        "materials": 33
+      },
+      "size_m": [
+        120.83,
+        90.16,
+        7.13
+      ],
+      "blend_anchor": "district south-west corner at (0,0,0); spans X 0..120 m, Y 0..90 m; base slab z -1.25..0; master offset (+140, +0) m",
+      "polish_notes": [
+        "Walled garden: stone perimeter walls with twin seam openings (west Y 36.8..53.2, east Y 31.0..47.0), lantern gate pillars, exact plan paths.",
+        "Hero features: formal box parterre with sundial, rose arch over the garden walk, bench at (34.6,61.2), fountain-side plantings.",
+        "Trees are dense here; thin or reposition (not the bench/junction) to open sightlines to the walls in polish.",
+        "Parterre blossoms are tiny icospheres; swap for low-poly flower clusters if budget/time allows."
+      ]
+    },
+    "town_street": {
+      "kind": "ground",
+      "name": "Old Town - Wharf Street",
+      "district": "town",
+      "job": "J34",
+      "status": "blockout",
+      "files": {
+        "blend": "godot/assets/3d/lowpoly_world/places/town_street.blend",
+        "glb": "godot/assets/3d/lowpoly_world/places/town_street.glb",
+        "preview": "docs/world-lowpoly/previews/town_street.png"
+      },
+      "counts": {
+        "objects": 409,
+        "verts": 3795,
+        "tris": 5954,
+        "materials": 36
+      },
+      "size_m": [
+        120.46,
+        90.05,
+        6.91
+      ],
+      "blend_anchor": "district south-west corner at (0,0,0); spans X 0..120 m, Y 0..90 m; base slab z -1.25..0; master offset (+260, +0) m",
+      "polish_notes": [
+        "Wharf Street: cobbled street exactly on plan rect (X 2..118, Y 30..50) with kerbs/gutters, south promenade, harbour water + quay wall.",
+        "Three plot pads (hospital, bar, detective_room) at exact footprints; backlot lawn + yard walls behind.",
+        "Harbour props (2 boats, crates, barrels, bollards, mooring posts) and promenade planters sell the wharf; polish boats/rigging.",
+        "West seam gate opening Y 31.0..47.0 is flanked by lantern gate pillars; keep the closed iron gate itself in master SeamGates."
+      ]
+    },
+    "crestwood_hall_interior": {
+      "kind": "interior",
+      "name": "Crestwood Hall - Ground Floor Cutaway",
+      "district": "campus",
+      "job": "J02",
+      "status": "blockout",
+      "files": {
+        "blend": "godot/assets/3d/lowpoly_world/places/crestwood_hall_interior.blend",
+        "glb": "godot/assets/3d/lowpoly_world/places/crestwood_hall_interior.glb",
+        "preview": "docs/world-lowpoly/previews/crestwood_hall_interior.png"
+      },
+      "counts": {
+        "objects": 566,
+        "verts": 4674,
+        "tris": 7084,
+        "materials": 48
+      },
+      "size_m": [
+        32.32,
+        18.32,
+        3.08
+      ],
+      "blend_anchor": "Crestwood Hall plan south-west corner at (0,0,0); 32 x 18 m from docs/crestwood_layout.json; standalone cutaway, not placed in world_master",
+      "polish_notes": [
+        "Ground-floor cutaway from docs/crestwood_layout.json (32 x 18 m): 12 rooms + corridor, one collection per room + Hall_Shell.",
+        "Partitions are 1.05 m cutaway with real door gaps/frames from layout doors; outer walls 1.3 m with front door gap at X=16.05..17.95.",
+        "Floors use the art contract section 4.2 colours; lobby/kitchen/bathroom have checker tiles, corridor has the crimson runner.",
+        "Furniture is deliberately box blockout (bed/desk/shelf/wardrobe/sofa/pool table/counters/tub/toilet/stairs); polish per room one collection at a time."
+      ]
+    }
+  },
+  "master": {
+    "files": {
+      "blend": "godot/assets/3d/lowpoly_world/world_master.blend",
+      "glb": "godot/assets/3d/lowpoly_world/world_master.glb",
+      "preview": "docs/world-lowpoly/previews/world_overview.png"
+    },
+    "counts": {
+      "objects": 4124,
+      "verts": 37742,
+      "tris": 58988,
+      "materials": 72
+    },
+    "size_m": [
+      380.08,
+      90.16,
+      20.88
+    ],
+    "placements": {
+      "campus_ground": {
+        "kind": "ground",
+        "district": "campus",
+        "footprint_px": [
+          0,
+          0,
+          1400,
+          900
+        ],
+        "door_px": null,
+        "pos_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_size_m": [
+          140.0,
+          90.0
+        ]
+      },
+      "courtyard_garden": {
+        "kind": "ground",
+        "district": "courtyard",
+        "footprint_px": [
+          1400,
+          0,
+          2600,
+          900
+        ],
+        "door_px": null,
+        "pos_m": [
+          140.0,
+          0.0,
+          0.0
+        ],
+        "local_size_m": [
+          120.0,
+          90.0
+        ]
+      },
+      "town_street": {
+        "kind": "ground",
+        "district": "town",
+        "footprint_px": [
+          2600,
+          0,
+          3800,
+          900
+        ],
+        "door_px": null,
+        "pos_m": [
+          260.0,
+          0.0,
+          0.0
+        ],
+        "local_size_m": [
+          120.0,
+          90.0
+        ]
+      },
+      "lobby": {
+        "kind": "building",
+        "district": "campus",
+        "footprint_px": [
+          800,
+          444,
+          324,
+          134
+        ],
+        "door_px": [
+          962,
+          590
+        ],
+        "pos_m": [
+          96.2,
+          31.0,
+          0.0
+        ],
+        "local_footprint_m": [
+          -16.2,
+          1.2,
+          16.2,
+          14.6
+        ],
+        "world_footprint_m": [
+          80.0,
+          32.2,
+          112.4,
+          45.6
+        ]
+      },
+      "university": {
+        "kind": "building",
+        "district": "campus",
+        "footprint_px": [
+          270,
+          66,
+          334,
+          130
+        ],
+        "door_px": [
+          437,
+          200
+        ],
+        "pos_m": [
+          43.7,
+          70.0,
+          0.0
+        ],
+        "local_footprint_m": [
+          -16.7,
+          0.4,
+          16.7,
+          13.4
+        ],
+        "world_footprint_m": [
+          27.0,
+          70.4,
+          60.4,
+          83.4
+        ]
+      },
+      "library": {
+        "kind": "building",
+        "district": "campus",
+        "footprint_px": [
+          40,
+          224,
+          256,
+          142
+        ],
+        "door_px": [
+          168,
+          366
+        ],
+        "pos_m": [
+          16.8,
+          53.4,
+          0.0
+        ],
+        "local_footprint_m": [
+          -12.8,
+          0.0,
+          12.8,
+          14.2
+        ],
+        "world_footprint_m": [
+          4.0,
+          53.4,
+          29.6,
+          67.6
+        ]
+      },
+      "server_room": {
+        "kind": "building",
+        "district": "campus",
+        "footprint_px": [
+          626,
+          118,
+          150,
+          122
+        ],
+        "door_px": [
+          701,
+          240
+        ],
+        "pos_m": [
+          70.1,
+          66.0,
+          0.0
+        ],
+        "local_footprint_m": [
+          -7.5,
+          0.0,
+          7.5,
+          12.2
+        ],
+        "world_footprint_m": [
+          62.6,
+          66.0,
+          77.6,
+          78.2
+        ]
+      },
+      "police_station": {
+        "kind": "building",
+        "district": "campus",
+        "footprint_px": [
+          286,
+          450,
+          302,
+          128
+        ],
+        "door_px": [
+          437,
+          590
+        ],
+        "pos_m": [
+          43.7,
+          31.0,
+          0.0
+        ],
+        "local_footprint_m": [
+          -15.1,
+          1.2,
+          15.1,
+          14.0
+        ],
+        "world_footprint_m": [
+          28.6,
+          32.2,
+          58.8,
+          45.0
+        ]
+      },
+      "hospital": {
+        "kind": "building",
+        "district": "town",
+        "footprint_px": [
+          2660,
+          220,
+          390,
+          180
+        ],
+        "door_px": [
+          2855,
+          400
+        ],
+        "pos_m": [
+          285.5,
+          50.0,
+          0.0
+        ],
+        "local_footprint_m": [
+          -19.5,
+          0.0,
+          19.5,
+          18.0
+        ],
+        "world_footprint_m": [
+          266.0,
+          50.0,
+          305.0,
+          68.0
+        ]
+      },
+      "bar": {
+        "kind": "building",
+        "district": "town",
+        "footprint_px": [
+          3090,
+          250,
+          320,
+          150
+        ],
+        "door_px": [
+          3250,
+          400
+        ],
+        "pos_m": [
+          325.0,
+          50.0,
+          0.0
+        ],
+        "local_footprint_m": [
+          -16.0,
+          0.0,
+          16.0,
+          15.0
+        ],
+        "world_footprint_m": [
+          309.0,
+          50.0,
+          341.0,
+          65.0
+        ]
+      },
+      "detective_room": {
+        "kind": "building",
+        "district": "town",
+        "footprint_px": [
+          3460,
+          230,
+          260,
+          170
+        ],
+        "door_px": [
+          3590,
+          400
+        ],
+        "pos_m": [
+          359.0,
+          50.0,
+          0.0
+        ],
+        "local_footprint_m": [
+          -13.0,
+          0.0,
+          13.0,
+          17.0
+        ],
+        "world_footprint_m": [
+          346.0,
+          50.0,
+          372.0,
+          67.0
+        ]
+      }
+    },
+    "collections": [
+      "Place_campus_ground",
+      "Place_courtyard_garden",
+      "Place_town_street",
+      "Place_lobby",
+      "Place_university",
+      "Place_library",
+      "Place_server_room",
+      "Place_police_station",
+      "Place_hospital",
+      "Place_bar",
+      "Place_detective_room",
+      "SeamGates"
+    ],
+    "not_placed": [
+      "crestwood_hall_interior"
+    ],
+    "seam_gates": [
+      {
+        "id": "campus_to_courtyard",
+        "between": [
+          "campus",
+          "courtyard"
+        ],
+        "x_m": 140.0,
+        "y_m": [
+          36.8,
+          53.2
+        ],
+        "y_px": [
+          368,
+          532
+        ],
+        "status": "built"
+      },
+      {
+        "id": "courtyard_to_town",
+        "between": [
+          "courtyard",
+          "town"
+        ],
+        "x_m": 260.0,
+        "y_m": [
+          31.0,
+          47.0
+        ],
+        "y_px": [
+          430,
+          590
+        ],
+        "status": "planned"
+      }
+    ]
+  },
+  "overviews": {
+    "world_overview": {
+      "kind": "world",
+      "file": "docs/world-lowpoly/previews/world_overview.png",
+      "width": 2000,
+      "height": 760,
+      "camera": "orthographic az 30 deg / el 30 deg",
+      "note": "whole 380 x 90 m master: 3 grounds + 8 buildings + seam gates"
+    },
+    "district_campus": {
+      "kind": "district",
+      "district": "campus",
+      "file": "docs/world-lowpoly/previews/district_campus.png",
+      "width": 1200,
+      "height": 640,
+      "camera": "orthographic az 45 deg / el 35.264 deg",
+      "note": "district ground with its buildings placed at plan coordinates"
+    },
+    "district_courtyard": {
+      "kind": "district",
+      "district": "courtyard",
+      "file": "docs/world-lowpoly/previews/district_courtyard.png",
+      "width": 1200,
+      "height": 640,
+      "camera": "orthographic az 45 deg / el 35.264 deg",
+      "note": "district ground with its buildings placed at plan coordinates"
+    },
+    "district_town": {
+      "kind": "district",
+      "district": "town",
+      "file": "docs/world-lowpoly/previews/district_town.png",
+      "width": 1200,
+      "height": 640,
+      "camera": "orthographic az 45 deg / el 35.264 deg",
+      "note": "district ground with its buildings placed at plan coordinates"
+    }
+  }
+}
