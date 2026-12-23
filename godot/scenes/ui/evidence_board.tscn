@@ -1,6 +1,113 @@
-[gd_scene load_steps=2 format=3 uid="uid://evidence_board"]
+[gd_scene load_steps=10 format=3 uid="uid://evidence_board"]
 
 [ext_resource type="Script" path="res://scenes/ui/evidence_board.gd" id="1"]
+[ext_resource type="Theme" path="res://resources/theme/detective_theme.tres" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="board_panel"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.035, 0.03, 0.025, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.33, 0.2, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="board_cork"]
+bg_color = Color(0.2, 0.145, 0.1, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.34, 0.23, 0.14, 1)
+
+[sub_resource type="StyleBoxFlat" id="input_normal"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.08, 0.07, 0.06, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.34, 0.22, 0.8)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="input_focus"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.09, 0.078, 0.066, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85, 0.72, 0.44, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="close_normal"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.12, 0.1, 0.085, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.77, 0.64, 0.376, 0.8)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="close_hover"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2, 0.16, 0.12, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.86, 0.62, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="close_pressed"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.56, 0.23, 0.25, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.86, 0.62, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="EvidenceBoard" type="CanvasLayer"]
 script = ExtResource("1")
@@ -9,25 +116,45 @@ script = ExtResource("1")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 40.0
+offset_top = 78.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+theme_override_styles/panel = SubResource("board_panel")
 
 [node name="VBox" type="VBoxContainer" parent="Panel"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-theme_override_constants/separation = 6
+theme_override_constants/separation = 8
 
 [node name="Title" type="Label" parent="Panel/VBox"]
-text = "EVIDENCE BOARD — drag cards to position, right-click to connect, middle-click to disconnect"
+text = "EVIDENCE BOARD — CASE WALL"
 horizontal_alignment = 1
 theme_type_variation = &"Header"
+theme_override_colors/font_color = Color(0.95, 0.86, 0.62, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="TitleRule" type="ColorRect" parent="Panel/VBox"]
+custom_minimum_size = Vector2(0, 2)
+color = Color(0.77, 0.64, 0.376, 0.5)
 
 [node name="BoardScroll" type="ScrollContainer" parent="Panel/VBox"]
 size_flags_vertical = 3
 size_flags_horizontal = 3
 
-[node name="Board" type="Control" parent="Panel/VBox/BoardScroll"]
+[node name="Board" type="Panel" parent="Panel/VBox/BoardScroll"]
 custom_minimum_size = Vector2(2400, 1600)
+theme_override_styles/panel = SubResource("board_cork")
+
+[node name="BoardTexture" type="TextureRect" parent="Panel/VBox/BoardScroll/Board"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture_repeat = 2
+expand_mode = 1
+stretch_mode = 1
+modulate = Color(1, 1, 1, 0.9)
 
 [node name="Connections" type="Node2D" parent="Panel/VBox/BoardScroll/Board"]
 
@@ -35,6 +162,9 @@ custom_minimum_size = Vector2(2400, 1600)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="TheoryRow" type="HBoxContainer" parent="Panel/VBox"]
 theme_override_constants/separation = 8
@@ -42,15 +172,27 @@ theme_override_constants/separation = 8
 [node name="TheoryLabel" type="Label" parent="Panel/VBox/TheoryRow"]
 text = "My Theory:"
 theme_type_variation = &"Small"
+theme_override_colors/font_color = Color(0.85, 0.72, 0.44, 1)
 
 [node name="TheoryInput" type="TextEdit" parent="Panel/VBox/TheoryRow"]
+custom_minimum_size = Vector2(0, 54)
 size_flags_horizontal = 3
-custom_minimum_size = Vector2(0, 40)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("input_normal")
+theme_override_styles/focus = SubResource("input_focus")
 placeholder_text = "Write your theory about what happened here..."
+wrap_mode = 1
 
 [node name="HintLabel" type="Label" parent="Panel/VBox"]
-text = "Drag cards to arrange. Right-click two cards to draw a red-string connection. Middle-click a connection to remove it."
+text = "Drag cards to arrange. Right-click two cards to draw a red-string connection. Middle-click a connection to remove it. Press B to close."
 theme_type_variation = &"Small"
+theme_override_colors/font_color = Color(0.72, 0.66, 0.55, 1)
+autowrap_mode = 2
 
 [node name="CloseButton" type="Button" parent="Panel/VBox"]
+custom_minimum_size = Vector2(180, 36)
+size_flags_horizontal = 8
 text = "Close Board"
+theme_override_styles/normal = SubResource("close_normal")
+theme_override_styles/hover = SubResource("close_hover")
+theme_override_styles/pressed = SubResource("close_pressed")

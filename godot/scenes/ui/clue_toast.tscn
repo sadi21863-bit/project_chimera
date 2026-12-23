@@ -1,18 +1,94 @@
-[gd_scene load_steps=2 format=3 uid="uid://clue_toast"]
+[gd_scene load_steps=5 format=3 uid="uid://clue_toast"]
 
 [ext_resource type="Script" path="res://scenes/ui/clue_toast.gd" id="1"]
+[ext_resource type="Theme" path="res://resources/theme/detective_theme.tres" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="card"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.06, 0.05, 0.043, 0.97)
+border_width_left = 5
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.77, 0.64, 0.376, 0.95)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 16
+
+[sub_resource type="StyleBoxFlat" id="capsule"]
+content_margin_left = 10.0
+content_margin_top = 2.0
+content_margin_right = 10.0
+content_margin_bottom = 2.0
+bg_color = Color(0.29, 0.22, 0.12, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.77, 0.64, 0.376, 0.85)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
 
 [node name="ClueToast" type="CanvasLayer"]
 script = ExtResource("1")
 
-[node name="Label" type="Label" parent="."]
-anchors_preset = 5
+[node name="Card" type="Panel" parent="."]
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -360.0
-offset_top = 24.0
-offset_right = 360.0
-offset_bottom = 56.0
+offset_left = -400.0
+offset_top = 82.0
+offset_right = 400.0
+offset_bottom = 198.0
 grow_horizontal = 2
+mouse_filter = 2
+theme = ExtResource("2")
+theme_override_styles/panel = SubResource("card")
+
+[node name="Glyph" type="Control" parent="Card"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 11.0
+offset_right = 42.0
+offset_bottom = 33.0
+mouse_filter = 2
+
+[node name="Kicker" type="Label" parent="Card"]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 11.0
+offset_right = 154.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.96, 0.84, 0.58, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("capsule")
+text = "NEW CLUE"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -380.0
+offset_top = 120.0
+offset_right = 380.0
+offset_bottom = 194.0
+grow_horizontal = 2
+mouse_filter = 2
+theme = ExtResource("2")
+theme_override_colors/font_color = Color(0.96, 0.92, 0.83, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 20
 text = "Found a clue"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
