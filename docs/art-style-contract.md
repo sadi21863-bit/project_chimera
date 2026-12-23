@@ -42,7 +42,11 @@ No flat top-down 90° views, no front-view sprites in rooms.
   with five framed gallery pictures in the 0.91 m wall gaps, a right-wall STAIRS door
   back down to the corridor, a curtained window above a teal window seat, two plants
   and three amber pendant globes.
-  J07 Alex: right-wall wood door; J08 Jordan: left wall, hinged far jamb, 85° open).
+  J07 Alex: right-wall wood door; J08 Jordan: left wall, hinged far jamb, 85° open;
+  J09 Sam: cool grey planks/navy wainscot, left-wall window with blue curtains,
+  right-wall 70° door with cyan smart-lock LED, 3-monitor code/CCTV desk with
+  glowing PC tower + cyan LED strip, navy channel-tufted bed, tech bookshelf with
+  NAS/rubber duck/energy cans, hoodie office chair, mini-fridge and pixel-motif rug).
   Every room varies floor direction, furniture silhouettes and palette per the color bible;
   long rooms use their own `ROOM_FRAMES` entry (same 192 × 160 logical plate, different
   `PX_M`/`CX`/`CY` — corridor: 62.96 px/m, CX 213.08, CY 545.0; upper landing: 54.07 px/m,

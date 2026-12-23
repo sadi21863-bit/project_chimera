@@ -98,8 +98,14 @@ and all NPCs (scale/feet anchor updated in `main.gd`, `detective.tscn`,
 line, Continue), `SuspectPortraitFactory`, `PortraitGenerator` and
 `accusation_reveal` prefer the rendered busts (SVG fallback kept). Searchable
 hotspots in baked cutaway rooms show a pulsing `SearchGlint` sparkle
-(`scripts/world/search_glint.gd`). Talk frames/pose remain banked for in-world
-gesture hookup.
+(`scripts/world/search_glint.gd`). **J09 Sam's Room landed:** `bedroom_3` is now
+a full 3D cutaway plate (cool grey planks/navy wainscot, blue-curtained window,
+3-monitor code/CCTV desk with glowing tower, navy tufted bed, tech bookshelf,
+hoodie chair, mini-fridge, pixel rug; door → landing, night LED/lamp glow) with
+layout `docs/room_layouts/bedroom_3.json`, cutaway scene + colliders, and
+`test_room_cutaway` coverage; remaining bedrooms 4–6 / Daniel and the shared
+bath/kitchen/common room are still legacy scenes (J10–J16). Talk frames/pose
+remain banked for in-world gesture hookup.
 
 1. **J21 character_factory (P0)** — procedural Blender cast: 8 characters (detective +
    6 residents + dean) in the palette accent outfits, true-iso camera, 8 directions,

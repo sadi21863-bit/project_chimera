@@ -44,6 +44,32 @@ const ROOMS := {
 			["door_approach", "exit"],
 		],
 	},
+	"bedroom_3": {
+		"scene": "res://scenes/dorm/bedroom_3.tscn",
+		"free": {
+			"desk_approach": Vector2(115.3, 100.39),
+			"nightstand_approach": Vector2(83.0, 96.29),
+			"door_approach": Vector2(156.67, 100.61),
+		},
+		"blocked": {
+			"bed_inside": Vector2(51.09, 110.62),
+			"nightstand_inside": Vector2(53.85, 90.83),
+			"bookshelf_inside": Vector2(85.36, 70.36),
+			"fridge_inside": Vector2(106.44, 62.75),
+			"desk_inside": Vector2(126.92, 77.07),
+			"chair_inside": Vector2(102.7, 81.28),
+			"doorleaf_inside": Vector2(147.41, 90.49),
+			"backpack_inside": Vector2(95.21, 118.35),
+			"plant_inside": Vector2(21.35, 110.51),
+			"outside_floor": Vector2(96.0, 30.0),
+		},
+		"nearest": [
+			["spawn", "search:bedroom_3_desk"],
+			["desk_approach", "search:bedroom_3_desk"],
+			["nightstand_approach", "search:sam_nightstand"],
+			["door_approach", "exit"],
+		],
+	},
 	"lobby": {
 		"scene": "res://scenes/dorm/lobby.tscn",
 		"free": {

@@ -87,6 +87,14 @@ PAL = {
     "jfloor": "#8f6a4c", "jfloor2": "#856046", "jfloor3": "#987050",
     "jwall": "#d6c6ae", "jcrimson": "#7a3b3c", "jcrimson_dark": "#6b3233",
     "jcrimson_light": "#9c4a4c", "wine": "#5c262a", "crimson_light": "#a8504f",
+    # Sam's Room (J09): cool grey planks, pale cool wall, navy wainscot, blue/teal tech accents
+    "sfloor": "#858a8a", "sfloor2": "#7c8181", "sfloor3": "#8e9393",
+    "swall": "#d3d6d2",
+    "sn_navy": "#3b5266", "sn_navy_dark": "#2c3f50", "sn_navy_deep": "#22313f",
+    "sn_blue": "#5f8fb4", "sn_sky": "#8fc1dc", "sn_ice": "#c4e0ee",
+    "sn_teal": "#4e7470", "sn_teal_light": "#6f9a96",
+    "shoodie": "#6f93b0", "shoodie_dark": "#4c6a82", "shoodie_light": "#9bbdd6",
+    "sn_screen": "#12212e", "sn_cyan": "#5fd6e6", "sn_space": "#1d2b4a",
     # Crestwood Hall Lobby (J06)
     "lobby_floor": "#a67f5c", "lobby_floor2": "#9c7654", "lobby_floor3": "#b08864",
     "lobby_wains": "#584032", "lobby_wains_dark": "#44322a", "lobby_green": "#1d3b2a",
@@ -1265,6 +1273,659 @@ def build_bedroom_2(night: bool):
     j_posters()
 
 
+# --------------------------------------------------------------------------- Sam's Room (J09)
+def sam_posters():
+    """Two framed posters (dark code editor + deep-space print) on the right wall
+    above the desk, plus a cluster of sticky notes beside the door frame."""
+    W = ROOM_W
+    # --- Poster A: dark code editor with glowing cyan / ice / amber lines
+    slab("spA_frame", W - 0.042, 1.86, W, 2.42, 1.43, 1.99, "wood_dark", bevel=0.016)
+    slab("spA_bg", W - 0.050, 1.90, W - 0.04, 2.38, 1.47, 1.95, "sn_screen", bevel=0.003, rough=0.8)
+    slab("spA_tab", W - 0.056, 1.94, W - 0.048, 2.34, 1.895, 1.935, "sn_navy", bevel=0.002, rough=0.8)
+    for k, yy in enumerate((1.955, 2.02, 2.085)):
+        slab("spA_tabdot", W - 0.058, yy, W - 0.054, yy + 0.035, 1.905, 1.925,
+             ("sn_sky", "amber", "sn_teal_light")[k], bevel=0.0)
+    code = [
+        (1.945, 0.10, 1.845, "sn_sky"),
+        (1.945, 0.17, 1.800, "sn_ice"),
+        (1.975, 0.12, 1.755, "amber"),
+        (1.975, 0.21, 1.710, "sn_teal_light"),
+        (2.010, 0.09, 1.665, "sn_sky"),
+        (2.010, 0.15, 1.620, "sn_ice"),
+        (1.945, 0.08, 1.575, "amber"),
+        (1.945, 0.14, 1.530, "sn_sky"),
+        (1.975, 0.19, 1.485, "sn_teal_light"),
+    ]
+    for y0, w, zc, col in code:
+        slab("spA_code", W - 0.058, y0, W - 0.050, y0 + w, zc - 0.014, zc + 0.014, col,
+             bevel=0.0, emit=(0.85 if col != "amber" else 0.9))
+    for i in range(8):
+        slab("spA_tick", W - 0.058, 1.915, W - 0.052, 1.932, 1.565 + i * 0.045, 1.572 + i * 0.045,
+             "slate", bevel=0.0)
+    # bracket glyphs "< >" in ice at the bottom right of the canvas
+    box("spA_br1", W - 0.06, 2.27, 1.555, 0.008, 0.018, 0.075, "sn_ice", bevel=0.0, rot=(0.6, 0.0, 0.0))
+    box("spA_br2", W - 0.06, 2.27, 1.555, 0.008, 0.018, 0.075, "sn_ice", bevel=0.0, rot=(-0.6, 0.0, 0.0))
+    box("spA_br3", W - 0.06, 2.31, 1.555, 0.008, 0.018, 0.075, "sn_ice", bevel=0.0, rot=(0.6, 0.0, 0.0))
+    box("spA_br4", W - 0.06, 2.31, 1.555, 0.008, 0.018, 0.075, "sn_ice", bevel=0.0, rot=(-0.6, 0.0, 0.0))
+
+    # --- Poster B: deep-space print with ringed planet, moon, stars and a tiny rocket
+    slab("spB_frame", W - 0.042, 2.54, W, 3.10, 1.43, 1.99, "wood_dark", bevel=0.016)
+    slab("spB_bg", W - 0.050, 2.58, W - 0.04, 3.06, 1.47, 1.95, "sn_space", bevel=0.003, rough=0.85)
+    cyl_x("spB_planet", W - 0.058, 2.77, 1.76, 0.115, 0.014, "amber", verts=26, rough=0.8)
+    box("spB_ring", W - 0.061, 2.77, 1.76, 0.008, 0.36, 0.030, "sn_ice", bevel=0.0,
+        rot=(0.42, 0.0, 0.0), emit=0.25)
+    sphere("spB_planet_hl", W - 0.066, 2.745, 1.795, 0.045, "cream", scale=(1.0, 0.35, 1.0), rough=0.8)
+    cyl_x("spB_moon", W - 0.058, 2.985, 1.60, 0.052, 0.014, "sn_sky", verts=22, rough=0.8, emit=0.2)
+    sphere("spB_moon_hl", W - 0.066, 2.97, 1.615, 0.022, "sn_ice", scale=(1.0, 1.0, 1.0), rough=0.8)
+    for i, (sy, sz, r) in enumerate(((2.95, 1.86, 0.017), (2.64, 1.86, 0.013), (2.70, 1.55, 0.014),
+                                     (3.00, 1.79, 0.011), (2.61, 1.70, 0.010), (2.90, 1.53, 0.012))):
+        cyl_x("spB_star%d" % i, W - 0.058, sy, sz, r, 0.012, "cream", verts=10, rough=0.6, emit=0.5)
+    box("spB_rocket", W - 0.062, 2.855, 1.705, 0.012, 0.045, 0.15, "cream", bevel=0.012,
+        rot=(0.55, 0.0, 0.0))
+    box("spB_nose", W - 0.063, 2.895, 1.785, 0.012, 0.032, 0.05, "amber", bevel=0.01,
+        rot=(0.55, 0.0, 0.0))
+    for s in (-1, 1):
+        box("spB_fin", W - 0.064, 2.825 + s * 0.030, 1.655, 0.010, 0.022, 0.055, "sn_sky",
+            bevel=0.006, rot=(0.55, 0.0, 0.0))
+    box("spB_flame", W - 0.063, 2.825, 1.612, 0.012, 0.026, 0.048, "red", bevel=0.01,
+        rot=(0.55, 0.0, 0.0), emit=0.6)
+
+    # --- sticky-note cluster between the door frame and the posters
+    for ny, nz, nw, nh, ncol in ((1.685, 1.60, 0.090, 0.080, "amber"),
+                                 (1.755, 1.52, 0.075, 0.075, "sn_sky"),
+                                 (1.66, 1.45, 0.080, 0.070, "cream"),
+                                 (1.78, 1.63, 0.060, 0.055, "sn_teal_light")):
+        slab("sn_wallnote", W - 0.010, ny - nw * 0.5, W - 0.003, ny + nw * 0.5,
+             nz - nh * 0.5, nz + nh * 0.5, ncol, bevel=0.0, rough=0.9)
+
+
+def build_sam_shell(night: bool):
+    W, D, H = ROOM_W, ROOM_D, WALL_H
+    T = 0.16
+    slab("plinth", -0.24, -0.24, W + 0.24, D + 0.24, -0.20, 0.0, "wood_deep", bevel=0.025, rough=0.72)
+    slab("subfloor", 0.0, 0.0, W, D, 0.0, 0.011, "leg", rough=0.9)
+    # cool grey planks running along y (columns), staggered cuts
+    rng = random.Random(43)
+    cols = 14
+    cw = W / cols
+    for i in range(cols):
+        x0 = i * cw + 0.0025
+        x1 = (i + 1) * cw - 0.0025
+        cuts = [rng.uniform(1.05, 1.75), rng.uniform(2.65, 3.45)] if i % 2 == 0 else [rng.uniform(1.45, 3.05)]
+        ys = [0.0] + cuts + [D]
+        for j in range(len(ys) - 1):
+            y0 = ys[j] + (0.0025 if j > 0 else 0.0)
+            y1 = ys[j + 1] - (0.0025 if j < len(ys) - 2 else 0.0)
+            col = ("sfloor", "sfloor2", "sfloor3")[rng.randrange(3)]
+            slab("plank", x0, y0, x1, y1, 0.011, 0.02, col, bevel=0.004, rough=0.72)
+
+    dy0, dy1, dh = 0.55, 1.50, 2.02
+    wx0, wx1, wz0, wz1 = 1.68, 2.74, 1.10, 2.00
+    # left wall (y = D) around the window opening
+    slab("wall_l_0", -T, D, wx0, D + T, 0.0, H, "swall", bevel=0.015)
+    slab("wall_l_1", wx1, D, W, D + T, 0.0, H, "swall", bevel=0.015)
+    slab("wall_l_below", wx0, D, wx1, D + T, 0.0, wz0, "swall")
+    slab("wall_l_above", wx0, D, wx1, D + T, wz1, H, "swall")
+    # right wall (x = W) around the door opening
+    slab("wall_r_near", W, -T, W + T, dy0, 0.0, H, "swall", bevel=0.015)
+    slab("wall_r_far", W, dy1, W + T, D + T, 0.0, H, "swall", bevel=0.015)
+    slab("wall_r_head", W, dy0, W + T, dy1, dh, H, "swall")
+    slab("cap_l", -T - 0.02, D - 0.03, W + T + 0.02, D + T + 0.03, H, H + 0.05, "wood_dark", bevel=0.012)
+    slab("cap_r", W - 0.03, -T - 0.02, W + T + 0.03, D - 0.03, H, H + 0.05, "wood_dark", bevel=0.012)
+
+    # navy wainscot + wood rail / baseboard
+    slab("wains_l", 0.0, D - 0.016, W, D, 0.13, 1.03, "sn_navy", rough=0.85)
+    gx = 0.24
+    while gx < W - 0.05:
+        slab("bead_l", gx - 0.006, D - 0.022, gx + 0.006, D - 0.016, 0.13, 1.03, "sn_navy_dark", rough=0.85)
+        gx += 0.24
+    slab("rail_l", 0.0, D - 0.05, W, D, 1.03, 1.105, "wood_dark", bevel=0.014)
+    slab("base_l", 0.0, D - 0.05, W, D, 0.02, 0.13, "wood_deep", bevel=0.012)
+    for ya, yb, tag in ((0.0, dy0, "near"), (dy1, D - 0.016, "far")):
+        slab("wains_r_" + tag, W - 0.016, ya, W, yb, 0.13, 1.03, "sn_navy", rough=0.85)
+        gy = 0.24
+        while gy < D - 0.05:
+            if ya <= gy <= yb:
+                slab("bead_r", W - 0.022, gy - 0.006, W - 0.016, gy + 0.006, 0.13, 1.03,
+                     "sn_navy_dark", rough=0.85)
+            gy += 0.24
+    slab("rail_r_near", W - 0.05, 0.0, W, dy0, 1.03, 1.105, "wood_dark", bevel=0.014)
+    slab("rail_r_far", W - 0.05, dy1, W, D - 0.05, 1.03, 1.105, "wood_dark", bevel=0.014)
+    slab("base_r_near", W - 0.05, 0.0, W, dy0, 0.02, 0.13, "wood_deep", bevel=0.012)
+    slab("base_r_far", W - 0.05, dy1, W, D - 0.05, 0.02, 0.13, "wood_deep", bevel=0.012)
+
+    # left-wall window + blue curtains
+    build_window_left(night, wx0, wx1, wz0, wz1, [(1.40, 1.78), (2.64, 3.02)], "sn_blue", "sn_navy")
+
+    # right-wall door: frame, threshold, plaque, open leaf hinged at far jamb (70 deg)
+    slab("door_post_a", W - 0.04, dy0 - 0.075, W + T + 0.03, dy0, 0.0, dh + 0.075, "wood_deep", bevel=0.015)
+    slab("door_post_b", W - 0.04, dy1, W + T + 0.03, dy1 + 0.075, 0.0, dh + 0.075, "wood_deep", bevel=0.015)
+    slab("door_lintel", W - 0.04, dy0, W + T + 0.03, dy1, dh, dh + 0.075, "wood_deep", bevel=0.015)
+    slab("door_threshold", W - 0.07, dy0, W + T + 0.02, dy1, 0.0, 0.03, "wood_dark", bevel=0.008)
+    theta = math.radians(70.0)
+    hinges = (W - 0.015, dy1)
+    ldx, ldy = -math.sin(theta), -math.cos(theta)
+    lnx, lny = -ldy, ldx
+    leaf_len = 0.92
+    lcx = hinges[0] + ldx * leaf_len * 0.5
+    lcy = hinges[1] + ldy * leaf_len * 0.5
+    leaf_yaw = math.atan2(ldy, ldx)
+    box("door_leaf", lcx, lcy, 1.0, leaf_len, 0.046, 1.95, "wood", bevel=0.014, rot_z=leaf_yaw)
+    for side in (-1.0, 1.0):
+        for tz, ph in ((1.42, 0.72), (0.62, 0.86)):
+            px = hinges[0] + ldx * 0.46 + lnx * side * 0.032
+            py = hinges[1] + ldy * 0.46 + lny * side * 0.032
+            box("door_panel", px, py, tz, ph, 0.014, 0.56, "wood_light", bevel=0.012, rot_z=leaf_yaw)
+    for side in (-1.0, 1.0):
+        kx = hinges[0] + ldx * 0.83 + lnx * side * 0.055
+        ky = hinges[1] + ldy * 0.83 + lny * side * 0.055
+        sphere("door_knob", kx, ky, 1.0, 0.032, "brass", rough=0.35)
+        sphere("door_knob_in", kx - lnx * side * 0.015, ky - lny * side * 0.015, 1.0, 0.02, "wood_dark")
+    # brass plaque + tiny cyan smart-lock LED on the near wall strip beside the door
+    slab("door_plate", W - 0.035, 0.16, W - 0.02, 0.42, 1.58, 1.76, "brown_brass", bevel=0.01,
+         metallic=0.45, rough=0.45)
+    slab("door_plate_slot", W - 0.04, 0.22, W - 0.03, 0.36, 1.65, 1.675, "slate_dark", bevel=0.0)
+    sphere("door_led", W - 0.043, 0.34, 1.71, 0.013, "sn_cyan", rough=0.3, emit=(1.6 if night else 0.7))
+    sam_posters()
+
+
+def sam_rug():
+    """Navy pixel-motif rug with ice/sky frames and a teal medallion."""
+    x0, x1, y0, y1 = 1.26, 3.60, 0.26, 1.62
+    slab("srug_base", x0, y0, x1, y1, 0.02, 0.034, "sn_navy_dark", bevel=0.01, rough=0.95)
+    m, w = 0.045, 0.026
+    slab("srug_c_t", x0 + m, y0 + m, x1 - m, y0 + m + w, 0.034, 0.040, "sn_ice", rough=0.93)
+    slab("srug_c_b", x0 + m, y1 - m - w, x1 - m, y1 - m, 0.034, 0.040, "sn_ice", rough=0.93)
+    slab("srug_c_l", x0 + m, y0 + m + w, x0 + m + w, y1 - m - w, 0.034, 0.040, "sn_ice", rough=0.93)
+    slab("srug_c_r", x1 - m - w, y0 + m + w, x1 - m, y1 - m - w, 0.034, 0.040, "sn_ice", rough=0.93)
+    fx0, fx1, fy0, fy1 = x0 + 0.085, x1 - 0.085, y0 + 0.085, y1 - 0.085
+    slab("srug_field", fx0, fy0, fx1, fy1, 0.032, 0.037, "navy", rough=0.95)
+    a, aw = 0.045, 0.022
+    slab("srug_a_t", fx0 + a, fy0 + a, fx1 - a, fy0 + a + aw, 0.037, 0.0405, "sn_sky", rough=0.92)
+    slab("srug_a_b", fx0 + a, fy1 - a - aw, fx1 - a, fy1 - a, 0.037, 0.0405, "sn_sky", rough=0.92)
+    slab("srug_a_l", fx0 + a, fy0 + a + aw, fx0 + a + aw, fy1 - a - aw, 0.037, 0.0405, "sn_sky", rough=0.92)
+    slab("srug_a_r", fx1 - a - aw, fy0 + a + aw, fx1 - a, fy1 - a - aw, 0.037, 0.0405, "sn_sky", rough=0.92)
+    cx, cy = (x0 + x1) * 0.5, (y0 + y1) * 0.5
+    box("srug_med1", cx, cy, 0.040, 0.60, 0.60, 0.008, "sn_navy_dark", rot_z=math.pi / 4.0, rough=0.92)
+    box("srug_med2", cx, cy, 0.043, 0.44, 0.44, 0.007, "sn_sky", rot_z=math.pi / 4.0, rough=0.92)
+    box("srug_med3", cx, cy, 0.0455, 0.28, 0.28, 0.006, "sn_teal", rot_z=math.pi / 4.0, rough=0.92)
+    box("srug_med4", cx, cy, 0.0475, 0.13, 0.13, 0.005, "amber", rot_z=math.pi / 4.0, rough=0.92)
+    # pixel-tile rows along both long edges ("code blocks")
+    cols = ["sn_teal_light", "sn_sky", "sn_teal", "sn_ice", "sn_blue"]
+    for row, ty in enumerate((y0 + 0.20, y1 - 0.20)):
+        for k in range(16):
+            tx = x0 + 0.20 + k * 0.13
+            col = cols[(k + row * 2) % len(cols)]
+            box("srug_pix", tx, ty, 0.0392 + 0.0002 * (k % 3), 0.075, 0.075, 0.005, col,
+                bevel=0.0, rough=0.92)
+    for dx in (-0.90, 0.90):
+        for dy in (-0.30, 0.30):
+            box("srug_dia", cx + dx, cy + dy, 0.0395, 0.11, 0.11, 0.005, "sn_sky",
+                rot_z=math.pi / 4.0, rough=0.92)
+
+
+def sam_bed():
+    """Sam's bed: navy-painted frame, channel-tufted navy headboard, navy blanket,
+    ice fold, teal throw and sky/teal cushions (head against the left wall)."""
+    xc = 1.02
+    for dx in (-0.49, 0.49):
+        for yy in (1.93, 3.82):
+            box("sbed_leg", xc + dx, yy, 0.13, 0.075, 0.075, 0.22, "wood_deep", bevel=0.014)
+    box("sbed_rail", xc, 2.90, 0.33, 1.02, 2.02, 0.20, "sn_navy_dark", bevel=0.02)
+    box("sbed_rail_trim", xc, 2.90, 0.43, 1.04, 2.04, 0.03, "sn_navy", bevel=0.01)
+    # footboard
+    box("sbed_foot", xc, 1.87, 0.655, 1.06, 0.075, 0.45, "sn_navy_dark", bevel=0.02)
+    box("sbed_foot_panel", xc, 1.825, 0.655, 0.84, 0.022, 0.26, "sn_teal", bevel=0.02, rough=0.9)
+    box("sbed_foot_cap", xc, 1.87, 0.90, 1.12, 0.10, 0.055, "wood_light", bevel=0.016)
+    for dx in (-0.50, 0.50):
+        box("sbed_foot_post", xc + dx, 1.87, 0.45, 0.09, 0.09, 0.86, "sn_navy_dark", bevel=0.016)
+        box("sbed_foot_postcap", xc + dx, 1.87, 0.905, 0.105, 0.105, 0.05, "wood_light", bevel=0.016)
+    # headboard (y = 3.94), channel-tufted navy pads with warm oak caps
+    hy = 3.94
+    for dx in (-0.52, 0.52):
+        box("sbed_head_post", xc + dx, hy, 0.54, 0.10, 0.10, 1.08, "sn_navy_dark", bevel=0.02)
+        box("sbed_head_cap", xc + dx, hy, 1.105, 0.115, 0.115, 0.055, "wood_light", bevel=0.018)
+        sphere("sbed_head_finial", xc + dx, hy, 1.145, 0.032, "brass", rough=0.35)
+    box("sbed_head_panel", xc, hy, 0.72, 0.94, 0.06, 0.64, "sn_navy_dark", bevel=0.02)
+    for cx_off in (-0.32, -0.16, 0.0, 0.16, 0.32):
+        box("sbed_head_channel", xc + cx_off, hy - 0.04, 0.78, 0.148, 0.035, 0.48, "navy",
+            bevel=0.022, rough=0.92)
+    box("sbed_head_rail", xc, hy, 1.055, 0.98, 0.085, 0.04, "wood_light", bevel=0.014)
+    # mattress + bedding
+    box("sbed_mattress", xc, 2.91, 0.525, 0.97, 1.96, 0.19, "cream", bevel=0.05)
+    box("sbed_blanket", xc, 2.475, 0.65, 0.985, 1.11, 0.07, "navy", bevel=0.04, rough=0.9)
+    for dx in (-0.50, 0.50):
+        box("sbed_blanket_side", xc + dx, 2.475, 0.56, 0.03, 1.11, 0.19, "navy", bevel=0.012, rough=0.9)
+    box("sbed_fold", xc, 3.08, 0.665, 0.975, 0.15, 0.085, "sn_ice", bevel=0.03, rough=0.9)
+    box("sbed_throw", xc, 2.15, 0.70, 0.995, 0.26, 0.035, "teal", bevel=0.014, rough=0.9)
+    for yy in (2.09, 2.21):
+        box("sbed_throw_s", xc, yy, 0.7195, 1.0, 0.026, 0.012, "sn_sky", bevel=0.0, rough=0.9)
+    for dx in (-0.50, 0.50):
+        box("sbed_throw_side", xc + dx, 2.15, 0.60, 0.028, 0.26, 0.15, "teal", bevel=0.01, rough=0.9)
+    box("sbed_pillow_l", xc - 0.24, 3.62, 0.665, 0.42, 0.36, 0.14, "white", bevel=0.06, rot_z=0.05, rough=0.9)
+    box("sbed_pillow_r", xc + 0.24, 3.62, 0.665, 0.42, 0.36, 0.14, "white", bevel=0.06, rot_z=-0.06, rough=0.9)
+    box("sbed_cushion_sky", xc - 0.20, 3.30, 0.675, 0.24, 0.24, 0.085, "sn_sky", bevel=0.045, rot_z=-0.18, rough=0.9)
+    box("sbed_cushion_teal", xc + 0.18, 3.27, 0.675, 0.22, 0.22, 0.085, "teal", bevel=0.045, rot_z=0.26, rough=0.9)
+    # phone resting on the blanket (night-owl alarm)
+    box("sbed_phone", xc + 0.28, 2.96, 0.694, 0.085, 0.15, 0.016, "slate_dark", bevel=0.007, rot_z=0.35)
+    box("sbed_phone_scr", xc + 0.28, 2.96, 0.704, 0.058, 0.112, 0.004, "sn_teal", bevel=0.0,
+        rot_z=0.35, emit=0.5)
+
+
+def sam_nightstand(night: bool):
+    cx, cy = 1.96, 3.70
+    top = 0.625
+    for dx in (-0.19, 0.19):
+        for dy in (-0.17, 0.17):
+            box("sns_leg", cx + dx, cy + dy, 0.085, 0.045, 0.045, 0.13, "wood_deep", bevel=0.01)
+    box("sns_body", cx, cy, 0.37, 0.48, 0.46, 0.44, "wood_dark", bevel=0.022)
+    box("sns_top", cx, cy, 0.6075, 0.52, 0.50, 0.035, "wood_light", bevel=0.012)
+    box("sns_drawer", cx, cy - 0.245, 0.46, 0.38, 0.03, 0.17, "sn_navy", bevel=0.012)
+    sphere("sns_knob", cx, cy - 0.275, 0.46, 0.022, "brass", rough=0.35)
+    # digital alarm clock with cyan display (back-left)
+    box("sns_clock", cx - 0.15, cy + 0.145, top + 0.0425, 0.15, 0.065, 0.085, "slate_dark",
+        bevel=0.012, rot_z=-0.10)
+    box("sns_clock_face", cx - 0.15, cy + 0.178, top + 0.048, 0.115, 0.008, 0.045, "sn_cyan",
+        bevel=0.0, rot_z=-0.10, emit=(2.0 if night else 0.9))
+    # glowing cyan LED cube night light (back-right)
+    box("sns_cube_base", cx + 0.15, cy + 0.145, top + 0.008, 0.10, 0.10, 0.016, "sn_navy_deep", bevel=0.004)
+    box("sns_cube", cx + 0.15, cy + 0.145, top + 0.056, 0.075, 0.075, 0.075, "sn_sky", bevel=0.014,
+        emit=(1.8 if night else 0.45), rough=0.4)
+    # open repair notebook + sketch lines + multitool
+    box("sns_book", cx + 0.02, cy - 0.015, top + 0.014, 0.17, 0.19, 0.028, "paper",
+        bevel=0.008, rot_z=-0.10, rough=0.9)
+    for k, (dx, dy, ln) in enumerate(((-0.042, 0.045, 0.07), (-0.042, -0.035, 0.085), (0.045, 0.02, 0.075))):
+        box("sns_sketch", cx + 0.02 + dx, cy - 0.015 + dy, top + 0.031, 0.008, ln, 0.004,
+            ("sn_teal", "red_dark")[k % 2], bevel=0.0, rot_z=-0.10)
+    box("sns_tool", cx + 0.066, cy + 0.015, top + 0.034, 0.10, 0.026, 0.014, "red", bevel=0.005, rot_z=0.35)
+    box("sns_tool_head", cx + 0.112, cy + 0.068, top + 0.034, 0.044, 0.03, 0.011, "slate_light",
+        bevel=0.004, rot_z=0.35, metallic=0.4)
+    # phone (front-left)
+    box("sns_phone", cx - 0.16, cy - 0.13, top + 0.009, 0.08, 0.15, 0.014, "slate_dark", bevel=0.006, rot_z=-0.28)
+    box("sns_phone_scr", cx - 0.16, cy - 0.13, top + 0.018, 0.064, 0.125, 0.004, "sn_teal_light",
+        bevel=0.0, rot_z=-0.28, emit=(1.2 if night else 0.4))
+    # pen (front edge)
+    box("sns_pen", cx + 0.06, cy - 0.19, top + 0.009, 0.13, 0.013, 0.012, "amber", bevel=0.004, rot_z=0.10)
+    # parts box with fuses (front-right)
+    box("sns_parts", cx + 0.17, cy - 0.155, top + 0.022, 0.10, 0.07, 0.044, "slate_dark", bevel=0.01)
+    box("sns_parts_lid", cx + 0.17, cy - 0.155, top + 0.047, 0.102, 0.072, 0.010, "sn_navy", bevel=0.006)
+    box("sns_parts_latch", cx + 0.17, cy - 0.193, top + 0.03, 0.03, 0.010, 0.022, "brass", bevel=0.003)
+
+
+def sam_bookshelf(night: bool):
+    """Bookshelf on the left wall (facing -y): tech books with spine labels, a NAS
+    box, energy drink cans, a debugging rubber duck and a succulent on top."""
+    x0, x1 = 3.12, 4.20
+    yb, yf = 3.985, 3.62
+    top = 1.86
+    slab("ssh_back", x0 + 0.02, yb - 0.03, x1 - 0.02, yb, 0.05, top - 0.04, "sn_navy_deep", bevel=0.006)
+    slab("ssh_side_l", x0, yf, x0 + 0.045, yb, 0.02, top - 0.04, "wood_dark", bevel=0.014)
+    slab("ssh_side_r", x1 - 0.045, yf, x1, yb, 0.02, top - 0.04, "wood_dark", bevel=0.014)
+    slab("ssh_plinth", x0 + 0.035, yf + 0.02, x1 - 0.035, yb, 0.02, 0.14, "wood_deep", bevel=0.014)
+    slab("ssh_top", x0 - 0.025, yf - 0.028, x1 + 0.025, yb, top - 0.065, top, "wood_light", bevel=0.018)
+    shelves = [0.14, 0.56, 0.99, 1.42]
+    for sz in shelves[1:]:
+        slab("ssh_board", x0 + 0.04, yf + 0.015, x1 - 0.04, yb - 0.03, sz - 0.035, sz, "wood_light", bevel=0.01)
+    bays = [(0.14, 0.525), (0.56, 0.955), (0.99, 1.385), (1.42, top - 0.065)]
+    rng = random.Random(37)
+    colours = ["navy", "sn_navy_dark", "sn_navy", "sn_blue", "sn_sky", "sn_sky", "slate", "slate_dark",
+               "teal", "teal_dark", "teal_light", "cream", "white", "amber", "charcoal"]
+    bands = ["sn_ice", "amber", "cream", "sn_sky"]
+    fx0, fx1 = x0 + 0.065, x1 - 0.065
+    starts = [0.20, 0.0, 0.17, 0.0]
+    cans_done = False
+    for bi, (zbase, ztop) in enumerate(bays):
+        maxh = ztop - zbase
+        x = fx0 + starts[bi]
+        while x < fx1 - 0.03:
+            if bi == 1 and not cans_done and x >= fx0 + 0.40:
+                for cxk, ccol in ((fx0 + 0.445, "sn_sky"), (fx0 + 0.515, "sn_ice")):
+                    cyl("ssh_can", cxk, yf + 0.10, zbase, 0.031, 0.125, ccol, verts=18, rough=0.35, metallic=0.25)
+                    cyl("ssh_can_top", cxk, yf + 0.10, zbase + 0.125, 0.027, 0.008, "slate_light",
+                        verts=18, rough=0.35, metallic=0.4)
+                    cyl("ssh_can_band", cxk, yf + 0.10, zbase + 0.045, 0.032, 0.028, "sn_navy_dark",
+                        verts=18, rough=0.4)
+                cans_done = True
+                x = fx0 + 0.585
+                continue
+            if rng.random() < 0.10:
+                x += rng.uniform(0.03, 0.06)
+                continue
+            t = rng.uniform(0.040, 0.080)
+            if x + t > fx1:
+                break
+            hh = maxh * rng.uniform(0.58, 0.92)
+            depth = rng.uniform(0.17, 0.22)
+            col = colours[rng.randrange(len(colours))]
+            yc = yf + 0.04 + depth * 0.5 + rng.uniform(0.0, 0.015)
+            box("ssh_book", x + t * 0.5, yc, zbase + hh * 0.5 + 0.002, t, depth, hh, col,
+                bevel=0.008, rough=0.82)
+            if rng.random() < 0.6:
+                bcol = bands[rng.randrange(len(bands))]
+                box("ssh_band", x + t * 0.5, yc - depth * 0.5 - 0.003, zbase + hh * 0.70,
+                    t * 0.78, 0.006, 0.024, bcol, bevel=0.0, rough=0.6)
+            x += t + rng.uniform(0.003, 0.008)
+    # bay 0: small NAS / server box with status LEDs
+    box("ssh_nas", fx0 + 0.075, yf + 0.115, 0.20, 0.15, 0.19, 0.11, "slate_dark", bevel=0.015)
+    for k, (dx, col) in enumerate(((-0.042, "sn_cyan"), (0.0, "amber"), (0.042, "sn_cyan"))):
+        box("ssh_nas_led", fx0 + 0.075 + dx, yf + 0.017, 0.215, 0.014, 0.006, 0.014, col,
+            bevel=0.0, emit=(1.6 if night else 0.7))
+    # bay 2: rubber-duck debugging mascot
+    dz = 0.99
+    sphere("ssh_duck", fx0 + 0.09, yf + 0.10, dz + 0.052, 0.045, "amber", scale=(1.15, 1.0, 0.82), rough=0.5)
+    sphere("ssh_duck_head", fx0 + 0.09, yf + 0.075, dz + 0.11, 0.034, "amber", rough=0.5)
+    box("ssh_duck_beak", fx0 + 0.09, yf + 0.040, dz + 0.106, 0.028, 0.032, 0.014, "terracotta", bevel=0.006)
+    for s in (-1, 1):
+        sphere("ssh_duck_eye", fx0 + 0.09 + s * 0.018, yf + 0.062, dz + 0.122, 0.006, "leg", rough=0.4)
+    # ---- on top (z = top): succulent, horizontal book stack, energy drink can
+    sx, sy = x0 + 0.21, yf + 0.16
+    cyl("ssh_pot", sx, sy, top, 0.058, 0.085, "sn_teal", verts=18, r2=0.078, rough=0.4)
+    cyl("ssh_soil", sx, sy, 0.0, 0.066, 0.016, "#3c2f26", verts=18, zc=top + 0.082, rough=0.95)
+    for dx, dy, dz2, r, col in ((0.0, 0.0, 0.155, 0.060, "leaf"), (0.062, 0.02, 0.132, 0.044, "green"),
+                                (-0.058, 0.03, 0.130, 0.042, "leaf"), (0.01, -0.058, 0.128, 0.042, "sn_teal_light"),
+                                (0.02, 0.06, 0.134, 0.040, "sage")):
+        sphere("ssh_succ", sx + dx, sy + dy, top + dz2, r, col, scale=(1.0, 1.0, 0.72), rough=0.85)
+    bx, by = x0 + 0.60, yf + 0.16
+    box("ssh_stack_a", bx, by, top + 0.022, 0.26, 0.20, 0.040, "sn_navy_dark", bevel=0.012, rot_z=0.06)
+    box("ssh_stack_b", bx + 0.01, by, top + 0.058, 0.24, 0.18, 0.034, "cream", bevel=0.01, rot_z=-0.10)
+    box("ssh_stack_c", bx - 0.01, by, top + 0.089, 0.20, 0.15, 0.028, "teal_dark", bevel=0.01, rot_z=0.13)
+    cxk = x1 - 0.17
+    cyl("ssh_top_can", cxk, yf + 0.15, top, 0.031, 0.125, "sn_sky", verts=18, rough=0.35, metallic=0.25)
+    cyl("ssh_top_can_lid", cxk, yf + 0.15, top + 0.125, 0.027, 0.008, "slate_light", verts=18,
+        rough=0.35, metallic=0.4)
+    cyl("ssh_top_can_band", cxk, yf + 0.15, top + 0.045, 0.032, 0.028, "sn_navy_dark", verts=18, rough=0.4)
+
+
+def sam_desk(night: bool):
+    x0, x1, y0, y1 = 4.04, 4.80, 1.70, 3.20
+    top = 0.82
+    slab("sd_top", x0 - 0.02, y0 - 0.02, x1, y1 + 0.02, 0.77, top, "wood", bevel=0.018)
+    # slate steel frame + far-end drawer pedestal
+    for xx in (x0 + 0.04, x1 - 0.06):
+        slab("sd_leg", xx, y0 + 0.05, xx + 0.055, y0 + 0.105, 0.02, 0.77, "slate_dark", bevel=0.01)
+    slab("sd_apron_front", x0 + 0.02, y0 + 0.085, x0 + 0.065, y1 - 0.10, 0.675, 0.77, "slate_dark", bevel=0.01)
+    slab("sd_apron_end", x0 + 0.02, y0 + 0.085, x1 - 0.08, y0 + 0.13, 0.675, 0.77, "slate_dark", bevel=0.01)
+    slab("sd_ped", 4.48, 2.86, x1, 3.16, 0.02, 0.77, "sn_navy_dark", bevel=0.016)
+    for dz in (0.17, 0.40, 0.62):
+        slab("sd_drawer", 4.455, 2.90, 4.48, 3.12, dz - 0.085, dz + 0.085, "wood_light", bevel=0.012)
+        sphere("sd_knob", 4.437, 3.01, dz, 0.021, "brass", rough=0.35)
+    # cyan under-desk light strip on the front lip
+    box("sd_led", x0 - 0.024, (y0 + y1) * 0.5, 0.762, 0.012, 1.34, 0.010, "sn_cyan", bevel=0.0,
+        emit=(1.1 if night else 0.35))
+    # ---- PC tower on the floor under the near end, glowing side panel facing the room
+    px, py = 4.59, 1.94
+    box("pc_body", px, py, 0.30, 0.29, 0.32, 0.54, "sn_navy_deep", bevel=0.018, rough=0.5)
+    box("pc_glass", px - 0.149, py, 0.32, 0.010, 0.25, 0.42, "#101c26", bevel=0.004, rough=0.25,
+        emit=(0.35 if night else 0.15))
+    for fz in (0.42, 0.21):
+        cyl_x("pc_fan", px - 0.157, py, fz, 0.064, 0.008, "sn_cyan", verts=22, rough=0.4,
+              emit=(1.9 if night else 0.65))
+        cyl_x("pc_fan_hub", px - 0.163, py, fz, 0.022, 0.006, "sn_navy_deep", verts=14, rough=0.5)
+    slab("pc_strip_led", px - 0.156, py + 0.10, px - 0.151, py + 0.13, 0.08, 0.54, "sn_sky",
+         bevel=0.0, emit=(1.4 if night else 0.4))
+    slab("pc_front_in", px - 0.11, py - 0.165, px + 0.11, py - 0.158, 0.06, 0.52, "slate_dark", bevel=0.004)
+    sphere("pc_power", px - 0.06, py - 0.170, 0.46, 0.016, "amber", rough=0.35, emit=(1.8 if night else 0.5))
+    slab("pc_usb", px - 0.02, py - 0.171, px + 0.07, py - 0.164, 0.44, 0.46, "slate_light", bevel=0.0)
+    for fx in (px - 0.105, px + 0.105):
+        for fy in (py - 0.12, py + 0.12):
+            cyl("pc_foot", fx, fy, 0.0, 0.022, 0.03, "leg", verts=12)
+
+    # ---- three monitors: two code screens + one camera-feed screen (camera #3 black)
+    s_emit = 0.9 if night else 0.55
+    c_emit = 2.3 if night else 1.05
+
+    def monitor(tag, yc, w, h, zc):
+        box("mon_" + tag + "_bezel", 4.723, yc, zc, 0.034, w, h, "slate_dark", bevel=0.008)
+        slab("mon_" + tag + "_scr", 4.698, yc - w * 0.5 + 0.018, 4.705, yc + w * 0.5 - 0.018,
+             zc - h * 0.5 + 0.022, zc + h * 0.5 - 0.026, "sn_screen", bevel=0.0, rough=0.22, emit=s_emit)
+        slab("mon_" + tag + "_base", 4.62, yc - 0.08, 4.76, yc + 0.08, top, top + 0.014, "slate_dark", bevel=0.006)
+        box("mon_" + tag + "_neck", 4.745, yc, 0.895, 0.028, 0.055, 0.15, "slate_dark", bevel=0.008)
+
+    monitor("left", 2.02, 0.36, 0.27, 1.06)
+    monitor("mid", 2.44, 0.46, 0.32, 1.06)
+    monitor("right", 2.86, 0.34, 0.27, 1.06)
+
+    def scr(name, y0_, y1_, z0_, z1_, col, emit=None, x0_=4.690, x1_=4.6975):
+        slab(name, x0_, y0_, x1_, y1_, z0_, z1_, col, bevel=0.0, rough=0.3,
+             emit=(c_emit if emit is None else emit))
+
+    # left monitor: code editor
+    scr("ml_title", 1.862, 2.178, 1.138, 1.162, "sn_navy_dark", c_emit * 0.45)
+    for k, (ya, yb, col) in enumerate(((1.870, 1.905, "sn_sky"), (1.912, 1.952, "amber"), (1.960, 2.000, "sn_teal_light"))):
+        scr("ml_tab", ya, yb, 1.145, 1.155, col)
+    for (ya, yb, zc, col) in ((1.878, 1.988, 1.112, "sn_sky"), (1.900, 2.052, 1.086, "sn_ice"),
+                              (1.878, 1.946, 1.060, "amber"), (1.910, 2.030, 1.034, "sn_teal_light"),
+                              (1.898, 1.978, 1.008, "cream"), (1.878, 2.068, 0.982, "sn_sky")):
+        scr("ml_line", ya, yb, zc - 0.008, zc + 0.008, col)
+    scr("ml_status", 1.862, 2.178, 0.952, 0.966, "sn_navy_deep", c_emit * 0.3)
+    scr("ml_dot", 2.150, 2.170, 0.955, 0.963, "sn_cyan", c_emit)
+
+    # centre monitor: split code + terminal panes
+    scr("mc_title", 2.232, 2.648, 1.160, 1.188, "sn_navy_dark", c_emit * 0.45)
+    scr("mc_tab_a", 2.240, 2.330, 1.168, 1.180, "sn_teal_light")
+    scr("mc_tab_b", 2.340, 2.428, 1.168, 1.180, "sn_sky")
+    for (ya, yb, zc, col) in ((2.242, 2.336, 1.130, "sn_sky"), (2.262, 2.386, 1.102, "sn_ice"),
+                              (2.262, 2.332, 1.074, "amber"), (2.242, 2.362, 1.046, "sn_teal_light"),
+                              (2.262, 2.398, 1.018, "cream"), (2.262, 2.340, 0.990, "sn_sky"),
+                              (2.242, 2.318, 0.962, "sn_ice")):
+        scr("mc_code", ya, yb, zc - 0.008, zc + 0.008, col)
+    scr("mc_div", 2.412, 2.420, 0.955, 1.150, "sn_navy", c_emit * 0.5)
+    for (ya, yb, zc, col) in ((2.436, 2.576, 1.130, "sn_teal_light"), (2.436, 2.520, 1.102, "sn_sky"),
+                              (2.436, 2.560, 1.074, "sn_ice"), (2.452, 2.556, 1.046, "cream"),
+                              (2.436, 2.512, 1.018, "sn_sky"), (2.452, 2.596, 0.990, "sn_teal_light"),
+                              (2.436, 2.500, 0.962, "amber")):
+        scr("mc_term", ya, yb, zc - 0.008, zc + 0.008, col)
+    scr("mc_cursor", 2.510, 2.536, 0.955, 0.971, "amber", c_emit * 1.25)
+    scr("mc_status", 2.232, 2.648, 0.927, 0.943, "sn_navy_deep", c_emit * 0.3)
+    scr("mc_dot_a", 2.240, 2.256, 0.931, 0.939, "sn_cyan", c_emit)
+    scr("mc_dot_b", 2.596, 2.612, 0.931, 0.939, "amber", c_emit)
+
+    # right monitor: 3x2 CCTV grid, one tile black (disabled camera #3)
+    scr("mr_title", 2.718, 2.994, 1.137, 1.161, "sn_navy_dark", c_emit * 0.45)
+    scr("mr_rec", 2.724, 2.740, 1.144, 1.156, "red", c_emit)
+    scr("mr_hdrline", 2.752, 2.850, 1.146, 1.154, "sn_sky", c_emit * 0.7)
+    col_ys = (2.726, 2.818, 2.910)
+    row_zs = (1.051, 0.965)
+    ce = 1.5 if night else 0.75
+    for ri, rz in enumerate(row_zs):
+        for ci, cyy in enumerate(col_ys):
+            disabled = (ri == 0 and ci == 2)
+            scr("mr_tile", cyy, cyy + 0.084, rz, rz + 0.080, "#05090c" if disabled else "#1b3a4c",
+                0.03 if disabled else (0.8 if night else 0.45))
+            if disabled:
+                scr("mr_off_dot", cyy + 0.060, cyy + 0.072, rz + 0.056, rz + 0.068, "red", c_emit * 1.1, 4.6845, 4.6905)
+                scr("mr_off_bar", cyy + 0.014, cyy + 0.050, rz + 0.020, rz + 0.030, "slate_dark", 0.15, 4.6845, 4.6905)
+            else:
+                scr("mr_feed", cyy + 0.014, cyy + 0.070, rz + 0.018, rz + 0.064, "#4f8fa6", ce, 4.6855, 4.691)
+                scr("mr_fig", cyy + 0.030, cyy + 0.054, rz + 0.018, rz + 0.036, "sn_navy_deep", 0.15, 4.6825, 4.6865)
+    # sticky note stuck over the lower-left of the CCTV screen ("Feed routed to app.")
+    box("mr_sticky", 4.689, 2.762, 0.988, 0.006, 0.075, 0.075, "amber", bevel=0.002,
+        rot=(0.14, 0.0, 0.0), emit=(0.3 if night else 0.12))
+    for zz in (0.972, 0.988, 1.004):
+        slab("mr_sticky_line", 4.6845, 2.732, 4.6868, 4.789 if zz == 0.988 else 2.782,
+             zz - 0.004, zz + 0.004, "slate_dark", bevel=0.0, rough=0.6)
+    # webcam on top of the centre monitor
+    box("mon_webcam", 4.715, 2.44, 1.235, 0.028, 0.085, 0.024, "slate_dark", bevel=0.006)
+    cyl_x("mon_lens", 4.699, 2.44, 1.235, 0.011, 0.010, "leg", verts=14)
+    sphere("mon_webcam_led", 4.700, 2.462, 1.243, 0.005, "sn_cyan", rough=0.3, emit=1.5)
+
+    # ---- keyboard on the desk mat (cyan underglow) + mouse on a navy pad
+    slab("sd_mat", 4.14, 2.24, 4.52, 2.98, top, top + 0.004, "slate_dark", bevel=0.004, rough=0.85)
+    slab("kb_body", 4.22, 2.28, 4.44, 2.66, top + 0.004, top + 0.020, "slate_dark", bevel=0.008)
+    slab("kb_keys", 4.245, 2.305, 4.415, 2.635, top + 0.020, top + 0.028, "#2c3945", bevel=0.002)
+    for r in range(4):
+        for c in range(10):
+            box("kb_key", 4.262 + r * 0.036, 2.33 + c * 0.030, top + 0.033, 0.024, 0.022, 0.008,
+                "slate_light" if (r + c) % 3 else "slate", bevel=0.003, rough=0.55)
+    slab("kb_space", 4.385, 2.36, 4.405, 2.58, top + 0.029, top + 0.036, "slate_light", bevel=0.004, rough=0.55)
+    box("kb_glow", 4.218, 2.47, top + 0.010, 0.008, 0.36, 0.008, "sn_cyan", bevel=0.0,
+        emit=(1.5 if night else 0.5))
+    slab("mouse_pad", 4.15, 2.72, 4.42, 2.95, top, top + 0.004, "sn_navy_dark", bevel=0.004, rough=0.9)
+    box("mouse_body", 4.27, 2.83, top + 0.020, 0.065, 0.10, 0.032, "slate_dark", bevel=0.012, rot_z=0.08)
+    box("mouse_led", 4.27, 2.83, top + 0.037, 0.008, 0.028, 0.004, "sn_cyan", bevel=0.0,
+        rot_z=0.08, emit=(1.4 if night else 0.5))
+
+    # ---- open wiring notebook + pen, mug, energy drink cans, warm desk lamp
+    slab("nb_cover", 4.12, 1.80, 4.38, 2.08, top, top + 0.008, "sn_navy_dark", bevel=0.006, rough=0.8)
+    slab("nb_page_l", 4.128, 1.81, 4.246, 2.07, top + 0.008, top + 0.018, "paper", bevel=0.002, rough=0.9)
+    slab("nb_page_r", 4.254, 1.81, 4.372, 2.07, top + 0.008, top + 0.018, "white", bevel=0.002, rough=0.9)
+    for k, (ly, ll, col) in enumerate(((1.985, 0.085, "sn_teal"), (1.940, 0.070, "sn_teal"),
+                                       (1.895, 0.090, "red_dark"), (1.850, 0.075, "sn_teal"))):
+        slab("nb_line", 4.268, ly, 4.268 + ll, ly + 0.012, top + 0.018, top + 0.022, col, bevel=0.0, rough=0.6)
+    slab("nb_line_v", 4.305, 1.850, 4.317, 1.997, top + 0.022, top + 0.024, "red_dark", bevel=0.0, rough=0.6)
+    for ly in (2.00, 1.95, 1.90, 1.85):
+        slab("nb_text", 4.142, ly, 4.232, ly + 0.012, top + 0.018, top + 0.022, "sn_navy_dark", bevel=0.0, rough=0.7)
+    box("nb_pen", 4.20, 2.125, top + 0.009, 0.13, 0.013, 0.012, "amber", bevel=0.004, rot_z=0.12)
+    # mug
+    cyl("sd_mug", 4.52, 1.84, top, 0.048, 0.095, "sn_teal", verts=18, rough=0.5)
+    cyl("sd_coffee", 4.52, 1.84, 0.0, 0.040, 0.004, "#3a2a1e", verts=18, zc=top + 0.093, rough=0.4)
+    box("sd_mug_handle", 4.52, 1.786, top + 0.050, 0.018, 0.024, 0.052, "sn_teal", bevel=0.008, rough=0.5)
+    # energy drink cans
+    for cx_, cy_, col_ in ((4.52, 2.13, "sn_sky"), (4.48, 2.99, "sn_ice")):
+        cyl("sd_can", cx_, cy_, top, 0.031, 0.12, col_, verts=18, rough=0.35, metallic=0.25)
+        cyl("sd_can_top", cx_, cy_, top + 0.12, 0.027, 0.008, "slate_light", verts=18, rough=0.35, metallic=0.4)
+        cyl("sd_can_band", cx_, cy_, top + 0.042, 0.032, 0.026, "sn_navy_dark", verts=18, rough=0.4)
+    # warm desk lamp
+    lx, ly = 4.58, 3.13
+    cyl("sd_lamp_base", lx, ly, top, 0.072, 0.028, "brass", verts=20, rough=0.4, metallic=0.6)
+    cyl("sd_lamp_stem", lx, ly, top + 0.028, 0.016, 0.32, "brass", verts=12, rough=0.4, metallic=0.6)
+    cyl("sd_lamp_shade", 4.43, ly, 0.0, 0.125, 0.18, "amber", verts=24, r2=0.066,
+        rot=(0.0, math.radians(-42.0), 0.0), zc=1.20, rough=0.7, emit=(1.7 if night else 0.25))
+    sphere("sd_lamp_bulb", 4.445, ly, 1.16, 0.045, "#ffe3ad", emit=(4.6 if night else 1.15), rough=0.3)
+
+
+def sam_chair():
+    """Swivel office chair facing the desk (+x) with Sam's hoodie draped over the back."""
+    cx, cy = 3.62, 2.88
+    cyl("sch_hub", cx, cy, 0.085, 0.038, 0.05, "slate_dark", verts=14, rough=0.5, metallic=0.2)
+    for k in range(5):
+        ang = k * (2.0 * math.pi / 5.0) + 0.35
+        dx, dy = math.cos(ang), math.sin(ang)
+        box("sch_arm", cx + dx * 0.125, cy + dy * 0.125, 0.075, 0.25, 0.042, 0.028, "slate_dark",
+            bevel=0.01, rot_z=ang, rough=0.55)
+        sphere("sch_caster", cx + dx * 0.255, cy + dy * 0.255, 0.036, 0.034, "leg",
+               scale=(1.0, 1.0, 0.85), rough=0.6)
+    cyl("sch_lift", cx, cy, 0.10, 0.030, 0.34, "slate", verts=16, rough=0.4, metallic=0.4)
+    cyl("sch_lift_collar", cx, cy, 0.42, 0.045, 0.05, "slate_dark", verts=16, rough=0.45)
+    box("sch_seat", cx, cy, 0.50, 0.47, 0.47, 0.07, "slate_dark", bevel=0.028)
+    box("sch_pad", cx, cy, 0.555, 0.43, 0.43, 0.055, "teal", bevel=0.025, rough=0.9)
+    box("sch_spine", cx - 0.245, cy, 0.60, 0.055, 0.08, 0.26, "slate_dark", bevel=0.014, rot=(0.0, 0.16, 0.0))
+    box("sch_back", cx - 0.245, cy, 0.865, 0.075, 0.46, 0.56, "slate_dark", bevel=0.03)
+    box("sch_back_pad", cx - 0.205, cy, 0.865, 0.045, 0.40, 0.44, "teal", bevel=0.025, rough=0.9)
+    for s in (-1.0, 1.0):
+        box("sch_armpost", cx - 0.04, cy + s * 0.255, 0.615, 0.045, 0.035, 0.21, "slate_dark", bevel=0.01)
+        box("sch_armpad", cx - 0.01, cy + s * 0.255, 0.735, 0.27, 0.06, 0.032, "slate_dark", bevel=0.012)
+    # ---- hoodie draped over the backrest (slate-blue; hood cowl, hanging sleeves, pocket)
+    hx = cx - 0.235
+    box("hood_torso_front", hx + 0.085, cy, 0.88, 0.035, 0.40, 0.44, "shoodie", bevel=0.03, rough=0.92)
+    box("hood_torso_back", hx - 0.065, cy, 0.885, 0.035, 0.40, 0.40, "shoodie_dark", bevel=0.03, rough=0.92)
+    box("hood_shoulder", hx, cy, 1.165, 0.22, 0.44, 0.065, "shoodie", bevel=0.03, rough=0.92)
+    sphere("hood_cowl", hx + 0.02, cy, 1.195, 0.098, "shoodie", scale=(0.95, 1.12, 0.46), rough=0.92)
+    sphere("hood_inner", hx + 0.035, cy, 1.212, 0.052, "shoodie_dark", scale=(0.8, 1.1, 0.34), rough=0.92)
+    for s in (-1.0, 1.0):
+        box("hood_sleeve", hx + 0.09, cy + s * 0.25, 0.83, 0.085, 0.085, 0.46, "shoodie",
+            bevel=0.03, rot=(s * -0.07, 0.0, 0.0), rough=0.92)
+        box("hood_cuff", hx + 0.09, cy + s * 0.265, 0.605, 0.09, 0.09, 0.035, "shoodie_dark",
+            bevel=0.014, rough=0.92)
+    box("hood_pocket", hx + 0.068, cy, 0.745, 0.02, 0.21, 0.10, "shoodie_dark", bevel=0.015, rough=0.92)
+    for s in (-1.0, 1.0):
+        box("hood_string", hx + 0.104, cy + s * 0.038, 1.06, 0.008, 0.012, 0.13, "sn_ice", bevel=0.004)
+
+
+def sam_mini_fridge(night: bool):
+    """Compact white mini-fridge in the far-right corner (faces -x) with noodle cups,
+    an energy drink and a small kettle on top; magnets + a sticky note on the door."""
+    for fx, fy in ((4.33, 3.40), (4.74, 3.40), (4.33, 3.80), (4.74, 3.80)):
+        cyl("fr_foot", fx, fy, 0.0, 0.03, 0.035, "leg", verts=12)
+    slab("fr_body", 4.31, 3.36, 4.78, 3.84, 0.035, 0.80, "white", bevel=0.03, rough=0.5)
+    slab("fr_gasket", 4.285, 3.38, 4.315, 3.82, 0.06, 0.775, "slate_dark", bevel=0.008)
+    slab("fr_door", 4.26, 3.375, 4.29, 3.825, 0.055, 0.78, "white", bevel=0.018, rough=0.45)
+    cyl("fr_handle", 4.235, 3.43, 0.27, 0.017, 0.32, "brass", verts=14, rough=0.35, metallic=0.6)
+    for hz in (0.31, 0.55):
+        box("fr_handle_post", 4.247, 3.43, hz, 0.035, 0.022, 0.022, "brass", bevel=0.006,
+            metallic=0.6, rough=0.35)
+    for hy in (3.42, 3.78):
+        box("fr_hinge", 4.255, hy, 0.40, 0.03, 0.025, 0.10, "slate_light", bevel=0.006, metallic=0.4)
+    # magnets + sticky note on the door face (x = 4.26)
+    slab("fr_sticker", 4.252, 3.55, 4.260, 3.72, 0.60, 0.70, "sn_navy", bevel=0.0, rough=0.7)
+    slab("fr_sticker2", 4.250, 3.58, 4.258, 3.69, 0.635, 0.665, "sn_sky", bevel=0.0, rough=0.7)
+    slab("fr_note", 4.252, 3.75, 4.259, 3.81, 0.56, 0.64, "amber", bevel=0.0, rough=0.9)
+    sphere("fr_mag_a", 4.250, 3.72, 0.72, 0.017, "sn_cyan", scale=(0.4, 1.0, 1.0), rough=0.5)
+    sphere("fr_mag_b", 4.250, 3.58, 0.53, 0.017, "amber", scale=(0.4, 1.0, 1.0), rough=0.5)
+    # ---- on top (z = 0.80): instant noodle cup stack, loose cup, kettle, energy drink can
+    for k, (nx, ny) in enumerate(((4.41, 3.55), (4.42, 3.57))):
+        cyl("fr_noodle", nx, ny, 0.80 + 0.098 * k, 0.052, 0.098, "cream" if k == 0 else "paper",
+            verts=18, r2=0.062, rough=0.7)
+        cyl("fr_noodle_lid", nx, ny, 0.80 + 0.098 * k + 0.092, 0.063, 0.012,
+            "amber" if k == 0 else "sn_navy", verts=18, rough=0.6)
+        cyl("fr_noodle_band", nx, ny, 0.80 + 0.098 * k + 0.03, 0.060, 0.028,
+            "red_dark" if k == 0 else "sn_sky", verts=18, rough=0.6)
+    cyl("fr_noodle2", 4.60, 3.47, 0.80, 0.052, 0.098, "paper", verts=18, r2=0.062, rough=0.7)
+    cyl("fr_noodle2_lid", 4.60, 3.47, 0.892, 0.063, 0.012, "amber", verts=18, rough=0.6)
+    cyl("fr_kettle", 4.64, 3.69, 0.80, 0.072, 0.17, "sn_navy", verts=20, r2=0.062, rough=0.45)
+    cyl("fr_kettle_lid", 4.64, 3.69, 0.968, 0.048, 0.022, "slate_dark", verts=16, rough=0.45)
+    box("fr_kettle_spout", 4.575, 3.69, 0.90, 0.055, 0.04, 0.03, "sn_navy", bevel=0.01, rough=0.45)
+    box("fr_kettle_handle", 4.71, 3.69, 0.90, 0.03, 0.03, 0.13, "slate_dark", bevel=0.012, rough=0.5)
+    cyl("fr_can", 4.37, 3.74, 0.80, 0.030, 0.122, "sn_sky", verts=18, rough=0.35, metallic=0.25)
+    cyl("fr_can_top", 4.37, 3.74, 0.922, 0.026, 0.008, "slate_light", verts=18, rough=0.35, metallic=0.4)
+    cyl("fr_can_band", 4.37, 3.74, 0.845, 0.031, 0.026, "sn_navy_dark", verts=18, rough=0.4)
+
+
+def sam_plant():
+    """Snake plant in a glazed navy pot (left-back corner beside the bed head)."""
+    px, py = 0.27, 3.66
+    cyl("splant_pot", px, py, 0.02, 0.105, 0.28, "sn_navy", verts=20, r2=0.145, rough=0.35)
+    cyl("splant_band", px, py, 0.15, 0.142, 0.035, "sn_ice", verts=20, rough=0.45)
+    cyl("splant_rim", px, py, 0.30, 0.155, 0.032, "sn_navy_dark", verts=20, rough=0.35)
+    cyl("splant_soil", px, py, 0.0, 0.132, 0.018, "#3c2f26", verts=20, zc=0.327, rough=0.95)
+    blades = [
+        (-0.11, -0.03, 0.032, 0.52, "leaf", 0.14, 0.08),
+        (0.01, -0.07, 0.034, 0.72, "green", -0.04, -0.12),
+        (0.10, 0.01, 0.034, 0.60, "leaf", -0.12, 0.06),
+        (-0.04, 0.08, 0.033, 0.64, "leaf", 0.06, 0.15),
+        (-0.11, 0.05, 0.028, 0.44, "green", 0.18, 0.10),
+        (0.07, 0.09, 0.030, 0.50, "green", -0.16, -0.12),
+        (0.00, 0.00, 0.040, 0.84, "leaf", 0.0, 0.0),
+        (0.04, -0.03, 0.027, 0.58, "sn_teal_light", 0.02, -0.05),
+    ]
+    for dx, dy, w, h, col, tx, ty in blades:
+        sphere("splant_blade", px + dx, py + dy, 0.32 + h * 0.5, 1.0, col,
+               scale=(w, w * 0.55, h * 0.5), rot=(tx, ty, 0.0), rough=0.85)
+
+
+def sam_backpack():
+    """Navy/teal backpack resting on the rug by the foot of the bed."""
+    cx, cy, yaw = 1.80, 1.44, 0.25
+    z0 = 0.04
+
+    def L(dx, dy):
+        return local(cx, cy, yaw, dx, dy)
+
+    box("bp_body", cx, cy, z0 + 0.16, 0.30, 0.20, 0.34, "teal_dark", bevel=0.055, rot_z=yaw, rough=0.88)
+    box("bp_lid", cx, cy, z0 + 0.31, 0.29, 0.19, 0.075, "sn_navy", bevel=0.035, rot_z=yaw, rough=0.88)
+    px, py = L(0.0, -0.105)
+    box("bp_pocket", px, py, z0 + 0.115, 0.21, 0.06, 0.16, "sn_navy_dark", bevel=0.025, rot_z=yaw, rough=0.88)
+    pz = L(0.0, -0.14)
+    box("bp_zip", pz[0], pz[1], z0 + 0.175, 0.17, 0.012, 0.014, "amber", bevel=0.004, rot_z=yaw)
+    box("bp_loop", cx, cy, z0 + 0.365, 0.10, 0.035, 0.035, "sn_navy_dark", bevel=0.012, rot_z=yaw)
+    for side in (-0.115, 0.115):
+        px, py = L(side, 0.11)
+        box("bp_strap", px, py, z0 + 0.17, 0.045, 0.025, 0.28, "leg", bevel=0.01, rot_z=yaw)
+
+
+def build_bedroom_3(night: bool):
+    build_sam_shell(night)
+    sam_rug()
+    sam_bed()
+    sam_nightstand(night)
+    sam_bookshelf(night)
+    sam_desk(night)
+    sam_chair()
+    sam_mini_fridge(night)
+    sam_plant()
+    sam_backpack()
+
+
 # --------------------------------------------------------------------------- Crestwood Hall Lobby (J06)
 def build_lobby_shell(night: bool):
     W, D, H = ROOM_W, ROOM_D, WALL_H
@@ -2135,6 +2796,27 @@ def setup_lights(night: bool, room_id: str = "bedroom_1"):
             _point("FloorLampDay", (0.42, 1.80, 1.55), 15, (1.0, 0.82, 0.58), 0.12)
             _point("VanityDay", (2.17, 3.60, 1.86), 7, (1.0, 0.82, 0.6), 0.10)
         return
+    if room_id == "bedroom_3":
+        if night:
+            bg.inputs[0].default_value = (0.34, 0.42, 0.68, 1.0)
+            bg.inputs[1].default_value = 0.29
+            _sun("Moon", (-0.48, -0.32, 0.82), 0.72, (0.60, 0.72, 1.0), 24)
+            _sun("RimFill", (0.58, -0.52, 0.42), 0.20, (0.52, 0.64, 1.0), 40)
+            _area("WindowMoon", (2.21, 3.82, 1.56), (1.9, 0.9, 0.25), 19, (0.50, 0.64, 1.0), 1.0, 0.85)
+            _point("DeskLampNight", (4.42, 3.10, 1.06), 74, (1.0, 0.78, 0.52), 0.10)
+            _point("MonitorGlowNight", (4.46, 2.44, 1.02), 22, (0.52, 0.78, 1.0), 0.14)
+            _point("NightstandCyanNight", (2.11, 3.82, 0.80), 13, (0.45, 0.82, 1.0), 0.09)
+            _point("PcGlowNight", (4.40, 1.92, 0.34), 9, (0.45, 0.82, 1.0), 0.10)
+        else:
+            bg.inputs[0].default_value = (0.70, 0.77, 0.86, 1.0)
+            bg.inputs[1].default_value = 0.50
+            _sun("Key", (-0.66, -0.16, 0.74), 2.5, (1.0, 0.94, 0.85), 16)
+            _sun("Fill", (0.60, -0.62, 0.50), 0.58, (0.76, 0.85, 1.0), 38)
+            _area("WindowDay", (2.21, 3.82, 1.56), (1.9, 0.9, 0.25), 40, (0.82, 0.90, 1.0), 1.0, 0.85)
+            _point("DeskLampDay", (4.42, 3.10, 1.06), 18, (1.0, 0.80, 0.55), 0.10)
+            _point("MonitorGlowDay", (4.46, 2.44, 1.02), 7, (0.66, 0.84, 1.0), 0.12)
+            _point("NightstandCyanDay", (2.11, 3.82, 0.80), 3, (0.55, 0.85, 1.0), 0.08)
+        return
     if night:
         bg.inputs[0].default_value = (0.34, 0.42, 0.68, 1.0)
         bg.inputs[1].default_value = 0.29
@@ -2358,6 +3040,48 @@ def compute_layout(room_id: str) -> dict:
                      "hinge_floor_m": [1.485, 3.985]},
             "window": {"wall": "left", "opening_x_m": [3.05, 4.00], "sill_m": 1.25, "top_m": 2.02},
         }
+    elif room_id == "bedroom_3":
+        exit_dest_id = "landing"
+        exit_dest_label = "the upper landing"
+        search_logical = {}
+        extra_doors = []
+        exit_floor = (4.70, 1.00)
+        search_floor = {
+            "sam_nightstand": (1.96, 3.62),
+            "bedroom_3_desk": (4.32, 2.05),
+        }
+        spawn_floor = (2.55, 0.95)
+        door_wall = "right"
+        door_open = [0.55, 1.50]
+        colliders = [
+            {"name": "Bed", "polygon": _rect_pts(0.46, 1.81, 1.58, 4.00)},
+            {"name": "Nightstand", "polygon": _rect_pts(1.70, 3.44, 2.22, 3.98)},
+            {"name": "Bookshelf", "polygon": _rect_pts(3.10, 3.60, 4.24, 4.00)},
+            {"name": "MiniFridge", "polygon": _rect_pts(4.21, 3.30, 4.80, 3.90)},
+            {"name": "Desk", "polygon": _rect_pts(4.02, 1.68, 4.80, 3.24)},
+            {"name": "Chair", "polygon": _rect_pts(3.32, 2.58, 3.92, 3.18)},
+            {"name": "Plant", "polygon": _rect_pts(0.08, 3.46, 0.46, 3.86)},
+            {"name": "Backpack", "polygon": _rot_rect_pts(1.80, 1.44, 0.34, 0.24, 0.25)},
+            {"name": "DoorLeaf", "polygon": [
+                fl(*_leaf_point(0.04, -0.03)), fl(*_leaf_point(0.92, -0.03)),
+                fl(*_leaf_point(0.92, 0.03)), fl(*_leaf_point(0.04, 0.03)),
+            ]},
+        ]
+        objects = {
+            "bed": {"center_floor_m": [1.02, 2.89], "size_m": [1.06, 2.12]},
+            "nightstand": {"center_floor_m": [1.96, 3.70], "size_m": [0.52, 0.50]},
+            "bookshelf": {"center_floor_m": [3.66, 3.80], "size_m": [1.06, 0.36]},
+            "mini_fridge": {"center_floor_m": [4.53, 3.60], "size_m": [0.50, 0.48]},
+            "rug": {"center_floor_m": [2.43, 0.94], "size_m": [2.34, 1.36]},
+            "desk": {"center_floor_m": [4.42, 2.45], "size_m": [0.76, 1.50]},
+            "chair": {"center_floor_m": [3.62, 2.88]},
+            "plant": {"center_floor_m": [0.27, 3.66]},
+            "backpack": {"center_floor_m": [1.80, 1.44]},
+            "door": {"wall": "right", "opening_y_m": [0.55, 1.50], "height_m": 2.02,
+                     "hinge_floor_m": [ROOM_W - 0.015, 1.50]},
+            "window": {"wall": "left", "opening_x_m": [1.68, 2.74], "sill_m": 1.10, "top_m": 2.00},
+            "posters": {"wall": "right", "center_y_m": [2.14, 2.82], "z_range_m": [1.43, 1.99]},
+        }
     elif room_id == "lobby":
         exit_dest_id = "campus"
         exit_dest_label = "the campus"
@@ -2485,6 +3209,7 @@ def compute_layout(room_id: str) -> dict:
     out = {
         "room_id": room_id,
         "display_name": {"bedroom_1": "Alex's Room", "bedroom_2": "Jordan's Room",
+                         "bedroom_3": "Sam's Room",
                          "lobby": "Crestwood Hall Lobby", "hallway": "Hallway"}.get(room_id, room_id),
         "camera": {"az_deg": 45.0, "el_deg": round(EL_DEG, 4), "ortho_width_m": round(ORTHO_W_M, 4)},
         "plate": {
@@ -2529,8 +3254,8 @@ def write_layout(room_id: str) -> None:
 
 
 # --------------------------------------------------------------------------- main
-BUILDERS = {"bedroom_1": build_bedroom_1, "bedroom_2": build_bedroom_2, "lobby": build_lobby,
-            "hallway": build_hallway, "landing": build_landing}
+BUILDERS = {"bedroom_1": build_bedroom_1, "bedroom_2": build_bedroom_2, "bedroom_3": build_bedroom_3,
+            "lobby": build_lobby, "hallway": build_hallway, "landing": build_landing}
 
 
 def build_scene(room_id: str, night: bool):

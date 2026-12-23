@@ -1,0 +1,442 @@
+{
+ "room_id": "bedroom_3",
+ "display_name": "Sam's Room",
+ "camera": {
+  "az_deg": 45.0,
+  "el_deg": 35.2644,
+  "ortho_width_m": 6.8927
+ },
+ "plate": {
+  "width": 720,
+  "height": 600,
+  "logical_w": 192.0,
+  "logical_h": 160.0,
+  "px_per_m": 104.459,
+  "cx": 330.4545,
+  "cy": 582.0,
+  "unit": 3.75,
+  "floor_corners_logical": [
+   [
+    88.12,
+    155.2
+   ],
+   [
+    182.67,
+    100.61
+   ],
+   [
+    103.88,
+    55.13
+   ],
+   [
+    9.33,
+    109.71
+   ]
+  ],
+  "room_center_logical": [
+   96.0,
+   105.16
+  ]
+ },
+ "metres": {
+  "w": 4.8,
+  "d": 4.0,
+  "wall_height": 2.12
+ },
+ "exit": {
+  "node": "ExitDoor",
+  "dest_id": "landing",
+  "dest_label": "the upper landing",
+  "pos_floor_m": [
+   4.7,
+   1.0
+  ],
+  "pos_logical": [
+   161.0,
+   90.38
+  ],
+  "door_wall": "right",
+  "wall_opening_m": [
+   0.55,
+   1.5
+  ]
+ },
+ "extra_doors": [],
+ "search_points": {
+  "sam_nightstand": {
+   "pos_floor_m": [
+    1.96,
+    3.62
+   ],
+   "pos_logical": [
+    55.42,
+    91.74
+   ]
+  },
+  "bedroom_3_desk": {
+   "pos_floor_m": [
+    4.32,
+    2.05
+   ],
+   "pos_logical": [
+    132.83,
+    82.76
+   ]
+  }
+ },
+ "spawn": {
+  "pos_floor_m": [
+   2.55,
+   0.95
+  ],
+  "pos_logical": [
+   119.64,
+   115.4
+  ]
+ },
+ "objects": {
+  "bed": {
+   "center_floor_m": [
+    1.02,
+    2.89
+   ],
+   "size_m": [
+    1.06,
+    2.12
+   ]
+  },
+  "nightstand": {
+   "center_floor_m": [
+    1.96,
+    3.7
+   ],
+   "size_m": [
+    0.52,
+    0.5
+   ]
+  },
+  "bookshelf": {
+   "center_floor_m": [
+    3.66,
+    3.8
+   ],
+   "size_m": [
+    1.06,
+    0.36
+   ]
+  },
+  "mini_fridge": {
+   "center_floor_m": [
+    4.53,
+    3.6
+   ],
+   "size_m": [
+    0.5,
+    0.48
+   ]
+  },
+  "rug": {
+   "center_floor_m": [
+    2.43,
+    0.94
+   ],
+   "size_m": [
+    2.34,
+    1.36
+   ]
+  },
+  "desk": {
+   "center_floor_m": [
+    4.42,
+    2.45
+   ],
+   "size_m": [
+    0.76,
+    1.5
+   ]
+  },
+  "chair": {
+   "center_floor_m": [
+    3.62,
+    2.88
+   ]
+  },
+  "plant": {
+   "center_floor_m": [
+    0.27,
+    3.66
+   ]
+  },
+  "backpack": {
+   "center_floor_m": [
+    1.8,
+    1.44
+   ]
+  },
+  "door": {
+   "wall": "right",
+   "opening_y_m": [
+    0.55,
+    1.5
+   ],
+   "height_m": 2.02,
+   "hinge_floor_m": [
+    4.785,
+    1.5
+   ]
+  },
+  "window": {
+   "wall": "left",
+   "opening_x_m": [
+    1.68,
+    2.74
+   ],
+   "sill_m": 1.1,
+   "top_m": 2.0
+  },
+  "posters": {
+   "wall": "right",
+   "center_y_m": [
+    2.14,
+    2.82
+   ],
+   "z_range_m": [
+    1.43,
+    1.99
+   ]
+  }
+ },
+ "colliders": [
+  {
+   "name": "Bed",
+   "polygon": [
+    [
+     61.53,
+     129.39
+    ],
+    [
+     83.59,
+     116.65
+    ],
+    [
+     40.45,
+     91.74
+    ],
+    [
+     18.39,
+     104.48
+    ]
+   ]
+  },
+  {
+   "name": "Nightstand",
+   "polygon": [
+    [
+     53.85,
+     96.75
+    ],
+    [
+     64.09,
+     90.83
+    ],
+    [
+     53.45,
+     84.69
+    ],
+    [
+     43.21,
+     90.61
+    ]
+   ]
+  },
+  {
+   "name": "Bookshelf",
+   "polygon": [
+    [
+     78.27,
+     79.01
+    ],
+    [
+     100.73,
+     66.04
+    ],
+    [
+     92.85,
+     61.49
+    ],
+    [
+     70.39,
+     74.46
+    ]
+   ]
+  },
+  {
+   "name": "MiniFridge",
+   "polygon": [
+    [
+     106.05,
+     69.8
+    ],
+    [
+     117.67,
+     63.09
+    ],
+    [
+     105.85,
+     56.26
+    ],
+    [
+     94.23,
+     62.97
+    ]
+   ]
+  },
+  {
+   "name": "Desk",
+   "polygon": [
+    [
+     134.21,
+     90.38
+    ],
+    [
+     149.58,
+     81.51
+    ],
+    [
+     118.85,
+     63.77
+    ],
+    [
+     103.48,
+     72.64
+    ]
+   ]
+  },
+  {
+   "name": "Chair",
+   "polygon": [
+    [
+     102.7,
+     88.1
+    ],
+    [
+     114.52,
+     81.28
+    ],
+    [
+     102.7,
+     74.46
+    ],
+    [
+     90.88,
+     81.28
+    ]
+   ]
+  },
+  {
+   "name": "Plant",
+   "polygon": [
+    [
+     21.55,
+     114.94
+    ],
+    [
+     29.03,
+     110.62
+    ],
+    [
+     21.15,
+     106.07
+    ],
+    [
+     13.67,
+     110.39
+    ]
+   ]
+  },
+  {
+   "name": "Backpack",
+   "polygon": [
+    [
+     95.67,
+     121.69
+    ],
+    [
+     100.5,
+     116.99
+    ],
+    [
+     94.75,
+     115.02
+    ],
+    [
+     89.92,
+     119.72
+    ]
+   ]
+  },
+  {
+   "name": "DoorLeaf",
+   "polygon": [
+    [
+     151.6,
+     84.11
+    ],
+    [
+     141.24,
+     96.93
+    ],
+    [
+     142.75,
+     97.34
+    ],
+    [
+     153.11,
+     84.51
+    ]
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "name": "WallFrontRight",
+   "center": [
+    139.9,
+    135.7
+   ],
+   "angle_deg": -30.0007,
+   "length": 109.18,
+   "thickness": 18.0
+  },
+  {
+   "name": "WallBackRight",
+   "center": [
+    147.77,
+    70.08
+   ],
+   "angle_deg": -150.0051,
+   "length": 90.97,
+   "thickness": 18.0
+  },
+  {
+   "name": "WallBackLeft",
+   "center": [
+    52.11,
+    74.63
+   ],
+   "angle_deg": 150.0038,
+   "length": 109.17,
+   "thickness": 18.0
+  },
+  {
+   "name": "WallFrontLeft",
+   "center": [
+    44.22,
+    140.25
+   ],
+   "angle_deg": 30.0003,
+   "length": 90.98,
+   "thickness": 18.0
+  }
+ ]
+}

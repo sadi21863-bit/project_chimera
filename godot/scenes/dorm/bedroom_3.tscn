@@ -1,43 +1,59 @@
-[gd_scene load_steps=17 format=4]
+[gd_scene load_steps=21 format=4]
 
 [ext_resource type="TileSet" path="res://resources/tilesets/floor.tres" id="ext_1"]
+
 [ext_resource type="Script" path="res://scenes/dorm/bedroom.gd" id="ext_2"]
+
 [ext_resource type="Script" path="res://scripts/player/door_trigger.gd" id="ext_3"]
+
 [ext_resource type="Script" path="res://scripts/player/search_point.gd" id="ext_4"]
+
 [ext_resource type="Script" path="res://scripts/ui/archival_backdrop.gd" id="ext_bd"]
 
-[sub_resource type="RectangleShape2D" id="sub_1"]
-size = Vector2(192, 10)
+[sub_resource type="RectangleShape2D" id="layout_wall_0"]
+size = Vector2(109.18, 18)
 
-[sub_resource type="RectangleShape2D" id="sub_2"]
-size = Vector2(192, 10)
+[sub_resource type="RectangleShape2D" id="layout_wall_1"]
+size = Vector2(90.97, 18)
 
-[sub_resource type="RectangleShape2D" id="sub_3"]
-size = Vector2(10, 160)
+[sub_resource type="RectangleShape2D" id="layout_wall_2"]
+size = Vector2(109.17, 18)
 
-[sub_resource type="RectangleShape2D" id="sub_4"]
-size = Vector2(10, 160)
+[sub_resource type="RectangleShape2D" id="layout_wall_3"]
+size = Vector2(90.98, 18)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_bed"]
+points = PackedVector2Array(10.54, 18.825, 32.6, 6.085, -10.54, -18.825, -32.6, -6.085)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_nightstand"]
+points = PackedVector2Array(0.2, 6.03, 10.44, 0.11, -0.2, -6.03, -10.44, -0.11)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_bookshelf"]
+points = PackedVector2Array(-7.29, 8.76, 15.17, -4.21, 7.29, -8.76, -15.17, 4.21)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_minifridge"]
+points = PackedVector2Array(0.1, 6.77, 11.72, 0.06, -0.1, -6.77, -11.72, -0.06)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_desk"]
+points = PackedVector2Array(7.68, 13.305, 23.05, 4.435, -7.68, -13.305, -23.05, -4.435)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_chair"]
+points = PackedVector2Array(0, 6.82, 11.82, 0, 0, -6.82, -11.82, 0)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_plant"]
+points = PackedVector2Array(0.2, 4.435, 7.68, 0.115, -0.2, -4.435, -7.68, -0.115)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_backpack"]
+points = PackedVector2Array(0.46, 3.335, 5.29, -1.365, -0.46, -3.335, -5.29, 1.365)
+
+[sub_resource type="ConvexPolygonShape2D" id="layout_col_doorleaf"]
+points = PackedVector2Array(4.425, -6.612, -5.935, 6.208, -4.425, 6.618, 5.935, -6.212)
 
 [sub_resource type="CircleShape2D" id="sub_5"]
 radius = 20.0
 
 [sub_resource type="CircleShape2D" id="sub_6"]
 radius = 16.0
-
-[sub_resource type="RectangleShape2D" id="sub_7"]
-size = Vector2(48, 32)
-
-[sub_resource type="RectangleShape2D" id="sub_8"]
-size = Vector2(40, 24)
-
-[sub_resource type="RectangleShape2D" id="sub_9"]
-size = Vector2(16, 16)
-
-[sub_resource type="RectangleShape2D" id="sub_10"]
-size = Vector2(32, 48)
-
-[sub_resource type="RectangleShape2D" id="sub_11"]
-size = Vector2(40, 32)
 
 [node name="Sam" type="Node2D"]
 script = ExtResource("ext_2")
@@ -64,56 +80,60 @@ text = "Sam's Room"
 [node name="Walls" type="StaticBody2D" parent="."]
 collision_mask = 0
 
-[node name="North" type="CollisionShape2D" parent="Walls"]
-position = Vector2(96, 5)
-shape = SubResource("sub_1")
+[node name="WallFrontRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(139.9, 135.7)
+rotation = -0.524
+shape = SubResource("layout_wall_0")
+
+[node name="WallBackRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(147.77, 70.08)
+rotation = -2.618
+shape = SubResource("layout_wall_1")
+
+[node name="WallBackLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(52.11, 74.63)
+rotation = 2.618
+shape = SubResource("layout_wall_2")
+
+[node name="WallFrontLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(44.22, 140.25)
+rotation = 0.524
+shape = SubResource("layout_wall_3")
 
 [node name="NorthVisual" type="ColorRect" parent="Walls"]
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 192.0
-offset_bottom = 10.0
+offset_left = 0
+offset_top = 0
+offset_right = 192
+offset_bottom = 10
 mouse_filter = 2
 color = Color(0.1, 0.09, 0.08, 1)
-
-[node name="South" type="CollisionShape2D" parent="Walls"]
-position = Vector2(96, 155)
-shape = SubResource("sub_2")
 
 [node name="SouthVisual" type="ColorRect" parent="Walls"]
-offset_left = 0.0
-offset_top = 150.0
-offset_right = 192.0
-offset_bottom = 160.0
+offset_left = 0
+offset_top = 150
+offset_right = 192
+offset_bottom = 160
 mouse_filter = 2
 color = Color(0.1, 0.09, 0.08, 1)
-
-[node name="West" type="CollisionShape2D" parent="Walls"]
-position = Vector2(5, 80)
-shape = SubResource("sub_3")
 
 [node name="WestVisual" type="ColorRect" parent="Walls"]
-offset_left = 0.0
-offset_top = 10.0
-offset_right = 10.0
-offset_bottom = 150.0
+offset_left = 0
+offset_top = 10
+offset_right = 10
+offset_bottom = 150
 mouse_filter = 2
 color = Color(0.1, 0.09, 0.08, 1)
 
-[node name="East" type="CollisionShape2D" parent="Walls"]
-position = Vector2(187, 80)
-shape = SubResource("sub_4")
-
 [node name="EastVisual" type="ColorRect" parent="Walls"]
-offset_left = 182.0
-offset_top = 10.0
-offset_right = 192.0
-offset_bottom = 150.0
+offset_left = 182
+offset_top = 10
+offset_right = 192
+offset_bottom = 150
 mouse_filter = 2
 color = Color(0.1, 0.09, 0.08, 1)
 
 [node name="ExitDoor" type="Area2D" parent="."]
-position = Vector2(96, 152)
+position = Vector2(161, 90.38)
 script = ExtResource("ext_3")
 dest_id = "landing"
 dest_label = "the upper landing"
@@ -124,79 +144,63 @@ shape = SubResource("sub_5")
 [node name="Furniture" type="Node2D" parent="."]
 
 [node name="Bed" type="StaticBody2D" parent="Furniture"]
-position = Vector2(24, 24)
-
-[node name="Visual" type="ColorRect" parent="Furniture/Bed"]
-offset_left = -24.0
-offset_top = -16.0
-offset_right = 24.0
-offset_bottom = 16.0
-mouse_filter = 2
-color = Color(0.6, 0.4, 0.3, 1)
+position = Vector2(50.99, 110.565)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Bed"]
-shape = SubResource("sub_7")
+shape = SubResource("layout_col_bed")
+
+[node name="Nightstand" type="StaticBody2D" parent="Furniture"]
+position = Vector2(53.65, 90.72)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Nightstand"]
+shape = SubResource("layout_col_nightstand")
+
+[node name="Bookshelf" type="StaticBody2D" parent="Furniture"]
+position = Vector2(85.56, 70.25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Bookshelf"]
+shape = SubResource("layout_col_bookshelf")
+
+[node name="MiniFridge" type="StaticBody2D" parent="Furniture"]
+position = Vector2(105.95, 63.03)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/MiniFridge"]
+shape = SubResource("layout_col_minifridge")
 
 [node name="Desk" type="StaticBody2D" parent="Furniture"]
-position = Vector2(120, 24)
-
-[node name="Visual" type="ColorRect" parent="Furniture/Desk"]
-offset_left = -20.0
-offset_top = -12.0
-offset_right = 20.0
-offset_bottom = 12.0
-mouse_filter = 2
-color = Color(0.5, 0.4, 0.3, 1)
+position = Vector2(126.53, 77.075)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Desk"]
-shape = SubResource("sub_8")
+shape = SubResource("layout_col_desk")
 
 [node name="Chair" type="StaticBody2D" parent="Furniture"]
-position = Vector2(136, 56)
-
-[node name="Visual" type="ColorRect" parent="Furniture/Chair"]
-offset_left = -8.0
-offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
-mouse_filter = 2
-color = Color(0.4, 0.3, 0.2, 1)
+position = Vector2(102.7, 81.28)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Chair"]
-shape = SubResource("sub_9")
+shape = SubResource("layout_col_chair")
 
-[node name="Bookcase" type="StaticBody2D" parent="Furniture"]
-position = Vector2(24, 80)
+[node name="Plant" type="StaticBody2D" parent="Furniture"]
+position = Vector2(21.35, 110.505)
 
-[node name="Visual" type="ColorRect" parent="Furniture/Bookcase"]
-offset_left = -16.0
-offset_top = -24.0
-offset_right = 16.0
-offset_bottom = 24.0
-mouse_filter = 2
-color = Color(0.45, 0.35, 0.25, 1)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Plant"]
+shape = SubResource("layout_col_plant")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Bookcase"]
-shape = SubResource("sub_10")
+[node name="Backpack" type="StaticBody2D" parent="Furniture"]
+position = Vector2(95.21, 118.355)
 
-[node name="Dresser" type="StaticBody2D" parent="Furniture"]
-position = Vector2(120, 100)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Backpack"]
+shape = SubResource("layout_col_backpack")
 
-[node name="Visual" type="ColorRect" parent="Furniture/Dresser"]
-offset_left = -20.0
-offset_top = -16.0
-offset_right = 20.0
-offset_bottom = 16.0
-mouse_filter = 2
-color = Color(0.5, 0.45, 0.4, 1)
+[node name="DoorLeaf" type="StaticBody2D" parent="Furniture"]
+position = Vector2(147.175, 90.722)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Dresser"]
-shape = SubResource("sub_11")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/DoorLeaf"]
+shape = SubResource("layout_col_doorleaf")
 
 [node name="SearchPoints" type="Node2D" parent="."]
 
 [node name="Nightstand" type="Area2D" parent="SearchPoints"]
-position = Vector2(96, 132)
+position = Vector2(55.42, 91.74)
 script = ExtResource("ext_4")
 point_id = "sam_nightstand"
 label = "Sam's nightstand"
@@ -213,7 +217,7 @@ text = "Sam's nightstand"
 visible = false
 
 [node name="Desk" type="Area2D" parent="SearchPoints"]
-position = Vector2(142, 98)
+position = Vector2(132.83, 82.76)
 script = ExtResource("ext_4")
 point_id = "bedroom_3_desk"
 label = "Sam's desk"
@@ -230,4 +234,4 @@ text = "Sam's desk"
 visible = false
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]
-position = Vector2(96, 80)
+position = Vector2(119.64, 115.4)
