@@ -24,6 +24,11 @@ exteriors, 3 district grounds, the Crestwood Hall ground-floor cutaway interior,
 | `docs/world-lowpoly/contact_sheet.png` | 2200 px-wide charcoal survey sheet (Pillow, reads manifest + previews) |
 | `tools/world_lowpoly_contact.py` | Pure Python/PIL contact-sheet generator |
 | `godot/tests/test_world_lowpoly.gd` | Headless SceneTree contract test over plan + manifest + files + previews |
+| `tools/blender/outdoor_diorama.py` | Top-down orthographic plate renderer for the in-game outdoor world (2x → 1x LANCZOS + grade, halo) |
+| `godot/assets/2d/outdoor/campus_ground.png` + `courtyard_ground.png` | Shipped in-game 3D diorama plates: 1400×900 (world 0..1400 × 0..900) and 1200×900 (world 1400..2600 × 0..900), 1 world px = 1 plate px |
+| `godot/assets/2d/outdoor/glint_halo.png` | 128×128 soft amber halo behind outdoor SearchGlint sparkles |
+| `docs/world-lowpoly/previews/ingame_{campus,courtyard}_2x.png` | Raw 2x plate renders (2800×1800 / 2400×1800) |
+| `docs/world-lowpoly/shots/campus_*.png` + `courtyard_*.png` | Windowed in-game screenshots (campus spawn/doors/fountain, courtyard) |
 
 ## Commands (from the repo root, PowerShell)
 
@@ -145,6 +150,47 @@ Counts are measured from mesh loop triangles at generation time (authoritative l
 6. Run the Godot test (`test_world_lowpoly.gd`) before handing off. Nothing here is committed; the
    repo is left clean of build outputs outside `godot/assets/3d/lowpoly_world/` and
    `docs/world-lowpoly/`.
+
+## In-game outdoor diorama (Godot 2D world)
+
+The in-game outdoor world (2600×900 world px: Campus 0..1400, Courtyard 1400..2600) now
+presents the same low-poly world as **top-down orthographic Blender renders**, not 2D painted
+plates or tiles:
+
+* `tools/blender/outdoor_diorama.py` builds the 3D world master subset (3 grounds + 8 buildings
+  + `SeamGates`) at exact plan metres, adds plate-only dressing in a `PlateDressing` collection
+  (seam-rim lawn/path fill at X=140 m so the campus/courtyard seam has no gap, subtle mown lawn
+  bands, extra autumn trees, flower drifts, shrubs, rose beds in verified free lawn — never saved
+  into the low-poly master/places), and renders with Workbench (`paint.sl` rotated -25°,
+  `MATERIAL`, shadows + cavity, `light_direction=(0.55,0.42,0.72)`) from straight above:
+  * campus camera: world centre `(70, 45)` m, `ortho_scale 140 m`, **2800×1800** → LANCZOS
+    downsample + gentle grade → `godot/assets/2d/outdoor/campus_ground.png` **1400×900**
+    (`world px = plate px`: `X_m = px/10`, `Y_m = (900 - py)/10`).
+  * courtyard camera: world centre `(200, 45)` m, `ortho_scale 120 m`, **2400×1800** →
+    `courtyard_ground.png` **1200×900** (local 0..1200 × 0..900).
+  * raw 2x renders are kept in `docs/world-lowpoly/previews/ingame_*_2x.png`; the same post step
+    writes `glint_halo.png`.
+* Re-render plates: `& $blender -b --factory-startup --python tools/blender/outdoor_diorama.py *> "$env:TEMP\wlf_diorama.log"` (append `-- campus` or `-- courtyard` to render one plate; ~65 s total).
+* Godot wiring: `godot/scenes/locations/campus.tscn|gd` (`Campus/Backdrop` = campus plate at
+  (700,450), z -10; `Props/Prop_Fountain` (700,430) + `Props/Prop_Bench` (342,320) as bare
+  anchors; runtime `SearchPoint_campus_fountain`/`SearchPoint_campus_bench` with `SearchGlint` +
+  `GlintHalo`; `BuildingPortal`s `DoorToUniversity` (437,200), `DoorToPoliceStation` (437,590),
+  `DoorToDorm` (962,590) — no portals on reserved Library/Annex plots; in-world plaque labels
+  for all 5 plots below the top HUD band; building/fountain/bench `Solids`), and
+  `courtyard.tscn|gd` (`Courtyard/Ground` = courtyard plate at local (600,450); `Props/Prop_Bench`
+  + `SearchPoint_courtyard_bench` + glint at local (346,288) = world (1746,288); in-world
+  `NameLabel` plaque; parterre + bench `Solids`). `outdoor_world.tscn` keeps `NavigationBridge`
+  but drops the old flat `BridgeVisual`; `outdoor_world.gd` unchanged (opens `Campus/Walls/East`
+  + `Courtyard/Walls/West`, leaves `Courtyard/Walls/East` closed, camera 0..2600 × 0..900).
+* Contract test: `godot --headless --path godot --script res://tests/test_outdoor_polish.gd`
+  (`PASS: test_outdoor_polish (392 checks)`) locks plate paths/sizes/coverage, seam pixel
+  continuity (no void line), no legacy TileMapLayer/GrassLayer/ColorRect/BridgeVisual/prop
+  sprites, portal + prop + SearchPoint + SearchGlint anchors, label/HUD-safe plaque rects,
+  spawns, camera limits and standalone scenes. Committed `test_world_map_plan.gd` (505 checks)
+  cross-checks the same plan anchors.
+* Windowed screenshots (1280×720, HUD visible) live in `docs/world-lowpoly/shots/`:
+  `campus_spawn`, `campus_university`, `campus_dorm`, `campus_library_bench`, `campus_fountain`,
+  `campus_annex`, `courtyard_spawn`, `courtyard_bench`, `courtyard_south`.
 
 ## Budgets & automation
 

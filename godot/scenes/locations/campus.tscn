@@ -1,162 +1,248 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scenes/locations/campus.gd" id="1_j27ie"]
-[ext_resource type="Texture2D" path="res://assets/buildings/campus_backdrop.png" id="2_o70an"]
-[ext_resource type="Script" path="res://scripts/player/building_portal.gd" id="3_l4wsc"]
-[ext_resource type="TileSet" path="res://resources/tilesets/pipoya_outdoor.tres" id="4_pipoya"]
+[ext_resource type="Script" path="res://scenes/locations/campus.gd" id="1_campus"]
+[ext_resource type="Texture2D" path="res://assets/2d/outdoor/campus_ground.png" id="2_ground"]
+[ext_resource type="Script" path="res://scripts/player/building_portal.gd" id="3_portal"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_obtox"]
+[sub_resource type="CircleShape2D" id="Circle_portal"]
 radius = 30.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_t48xs"]
-radius = 30.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_j5kth"]
-radius = 30.0
-
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_6n4tv"]
+[sub_resource type="NavigationPolygon" id="Nav_campus"]
 vertices = PackedVector2Array(40, 40, 1360, 40, 1360, 860, 40, 860)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(40, 40, 1360, 40, 1360, 860, 40, 860)])
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_n4i7e"]
-size = Vector2(1400, 40)
+[sub_resource type="RectangleShape2D" id="Wall_h"]
+size = Vector2(1400, 24)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bow7d"]
-size = Vector2(1400, 40)
+[sub_resource type="RectangleShape2D" id="Wall_v"]
+size = Vector2(24, 900)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qk2ei"]
-size = Vector2(40, 820)
+[sub_resource type="RectangleShape2D" id="Solid_university"]
+size = Vector2(314, 110)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_de4vg"]
-size = Vector2(40, 820)
+[sub_resource type="RectangleShape2D" id="Solid_library"]
+size = Vector2(236, 122)
 
-[node name="Campus" type="Node2D" unique_id=1296891332]
-script = ExtResource("1_j27ie")
+[sub_resource type="RectangleShape2D" id="Solid_server_room"]
+size = Vector2(130, 102)
 
-[node name="Backdrop" type="Sprite2D" parent="." unique_id=1207158212]
+[sub_resource type="RectangleShape2D" id="Solid_police_station"]
+size = Vector2(282, 108)
+
+[sub_resource type="RectangleShape2D" id="Solid_lobby"]
+size = Vector2(304, 114)
+
+[sub_resource type="CircleShape2D" id="Solid_fountain"]
+radius = 42.0
+
+[sub_resource type="RectangleShape2D" id="Solid_bench"]
+size = Vector2(24, 12)
+
+[sub_resource type="StyleBoxFlat" id="Plaque_live"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+bg_color = Color(0.086, 0.078, 0.066, 0.86)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.769, 0.643, 0.376, 0.92)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="Plaque_muted"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+bg_color = Color(0.075, 0.07, 0.06, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.47, 0.42, 0.32, 0.82)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Campus" type="Node2D"]
+script = ExtResource("1_campus")
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 2
 position = Vector2(700, 450)
-scale = Vector2(0.875, 0.875)
-texture = ExtResource("2_o70an")
+texture = ExtResource("2_ground")
 
+[node name="Props" type="Node2D" parent="."]
 
-[node name="GrassLayer" type="TileMapLayer" parent="."]
-tile_set = ExtResource("4_pipoya")
-[node name="Label_university" type="Label" parent="." unique_id=738627913]
-offset_left = 377.0
-offset_top = 90.0
-offset_right = 377.0
-offset_bottom = 90.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
+[node name="Prop_Fountain" type="Node2D" parent="Props"]
+position = Vector2(700, 430)
+
+[node name="Prop_Bench" type="Node2D" parent="Props"]
+position = Vector2(342, 320)
+
+[node name="Label_university" type="Label" parent="."]
+z_index = 2
+offset_left = 458.0
+offset_top = 267.0
+offset_right = 562.0
+offset_bottom = 293.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.957, 0.918, 0.839, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Plaque_live")
 text = "University"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="DoorToUniversity" type="Area2D" parent="." unique_id=1631638857]
+[node name="Label_library" type="Label" parent="."]
+z_index = 2
+offset_left = 90.0
+offset_top = 393.0
+offset_right = 240.0
+offset_bottom = 419.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.78, 0.745, 0.675, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("Plaque_muted")
+text = "University Library"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_server_room" type="Label" parent="."]
+z_index = 2
+offset_left = 576.0
+offset_top = 276.0
+offset_right = 712.0
+offset_bottom = 302.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.78, 0.745, 0.675, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("Plaque_muted")
+text = "Computing Annex"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_police_station" type="Label" parent="."]
+z_index = 2
+offset_left = 374.0
+offset_top = 617.0
+offset_right = 502.0
+offset_bottom = 643.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.957, 0.918, 0.839, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Plaque_live")
+text = "Police Station"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_dorm" type="Label" parent="."]
+z_index = 2
+offset_left = 846.0
+offset_top = 644.0
+offset_right = 978.0
+offset_bottom = 670.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.957, 0.918, 0.839, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Plaque_live")
+text = "Crestwood Hall"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DoorToUniversity" type="Area2D" parent="."]
 position = Vector2(437, 200)
-script = ExtResource("3_l4wsc")
+script = ExtResource("3_portal")
 dest_id = "university"
 dest_label = "University"
 building_id = "university"
 interior_entry_id = "main"
 return_area_id = "campus"
 
-[node name="@CollisionShape2D@2" type="CollisionShape2D" parent="DoorToUniversity" unique_id=68847149]
-shape = SubResource("CircleShape2D_obtox")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToUniversity"]
+shape = SubResource("Circle_portal")
 
-[node name="Label_police_station" type="Label" parent="." unique_id=386637443]
-offset_left = 377.0
-offset_top = 480.0
-offset_right = 377.0
-offset_bottom = 480.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-text = "Police Station"
-
-[node name="DoorToPoliceStation" type="Area2D" parent="." unique_id=1780630443]
+[node name="DoorToPoliceStation" type="Area2D" parent="."]
 position = Vector2(437, 590)
-script = ExtResource("3_l4wsc")
+script = ExtResource("3_portal")
 dest_id = "police_station"
 dest_label = "Police Station"
 building_id = "police_station"
 interior_entry_id = "main"
 return_area_id = "campus"
 
-[node name="@CollisionShape2D@3" type="CollisionShape2D" parent="DoorToPoliceStation" unique_id=1856844444]
-shape = SubResource("CircleShape2D_t48xs")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToPoliceStation"]
+shape = SubResource("Circle_portal")
 
-[node name="Label_dorm" type="Label" parent="." unique_id=783322736]
-offset_left = 902.0
-offset_top = 480.0
-offset_right = 902.0
-offset_bottom = 480.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-text = "Crestwood Hall"
-
-[node name="DoorToDorm" type="Area2D" parent="." unique_id=1603088122]
+[node name="DoorToDorm" type="Area2D" parent="."]
 position = Vector2(962, 590)
-script = ExtResource("3_l4wsc")
+script = ExtResource("3_portal")
 dest_id = "lobby"
 dest_label = "Crestwood Hall"
 building_id = "lobby"
 interior_entry_id = "main"
 return_area_id = "campus"
 
-[node name="@CollisionShape2D@4" type="CollisionShape2D" parent="DoorToDorm" unique_id=1533560835]
-shape = SubResource("CircleShape2D_j5kth")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToDorm"]
+shape = SubResource("Circle_portal")
 
-[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1411080252]
-navigation_polygon = SubResource("NavigationPolygon_6n4tv")
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("Nav_campus")
 
-[node name="Walls" type="StaticBody2D" parent="." unique_id=652366621]
+[node name="Walls" type="StaticBody2D" parent="."]
 collision_mask = 0
 
-[node name="North" type="CollisionShape2D" parent="Walls" unique_id=1723695687]
-position = Vector2(700, 20)
-shape = SubResource("RectangleShape2D_n4i7e")
+[node name="North" type="CollisionShape2D" parent="Walls"]
+position = Vector2(700, 12)
+shape = SubResource("Wall_h")
 
-[node name="NorthVisual" type="ColorRect" parent="Walls" unique_id=2067295637]
-offset_right = 1400.0
-offset_bottom = 40.0
-mouse_filter = 2
-color = Color(0.1, 0.09, 0.08, 1)
+[node name="South" type="CollisionShape2D" parent="Walls"]
+position = Vector2(700, 888)
+shape = SubResource("Wall_h")
 
-[node name="South" type="CollisionShape2D" parent="Walls" unique_id=4532842]
-position = Vector2(700, 880)
-shape = SubResource("RectangleShape2D_bow7d")
+[node name="West" type="CollisionShape2D" parent="Walls"]
+position = Vector2(12, 450)
+shape = SubResource("Wall_v")
 
-[node name="SouthVisual" type="ColorRect" parent="Walls" unique_id=1630360328]
-offset_top = 860.0
-offset_right = 1400.0
-offset_bottom = 900.0
-mouse_filter = 2
-color = Color(0.1, 0.09, 0.08, 1)
+[node name="East" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1388, 450)
+shape = SubResource("Wall_v")
 
-[node name="West" type="CollisionShape2D" parent="Walls" unique_id=90825171]
-position = Vector2(20, 450)
-shape = SubResource("RectangleShape2D_qk2ei")
+[node name="Solids" type="StaticBody2D" parent="."]
+collision_mask = 0
 
-[node name="WestVisual" type="ColorRect" parent="Walls" unique_id=61599198]
-offset_top = 40.0
-offset_right = 40.0
-offset_bottom = 860.0
-mouse_filter = 2
-color = Color(0.1, 0.09, 0.08, 1)
+[node name="University" type="CollisionShape2D" parent="Solids"]
+position = Vector2(437, 131)
+shape = SubResource("Solid_university")
 
-[node name="East" type="CollisionShape2D" parent="Walls" unique_id=1665293486]
-position = Vector2(1380, 450)
-shape = SubResource("RectangleShape2D_de4vg")
+[node name="Library" type="CollisionShape2D" parent="Solids"]
+position = Vector2(168, 295)
+shape = SubResource("Solid_library")
 
-[node name="EastVisual" type="ColorRect" parent="Walls" unique_id=1932038794]
-offset_left = 1360.0
-offset_top = 40.0
-offset_right = 1400.0
-offset_bottom = 860.0
-mouse_filter = 2
-color = Color(0.1, 0.09, 0.08, 1)
+[node name="ServerRoom" type="CollisionShape2D" parent="Solids"]
+position = Vector2(701, 179)
+shape = SubResource("Solid_server_room")
+
+[node name="PoliceStation" type="CollisionShape2D" parent="Solids"]
+position = Vector2(437, 514)
+shape = SubResource("Solid_police_station")
+
+[node name="CrestwoodHall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(962, 511)
+shape = SubResource("Solid_lobby")
+
+[node name="Fountain" type="CollisionShape2D" parent="Solids"]
+position = Vector2(700, 430)
+shape = SubResource("Solid_fountain")
+
+[node name="Bench" type="CollisionShape2D" parent="Solids"]
+position = Vector2(342, 320)
+shape = SubResource("Solid_bench")

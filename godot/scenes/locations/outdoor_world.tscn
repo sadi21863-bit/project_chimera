@@ -19,8 +19,3 @@ position = Vector2(1400, 0)
 
 [node name="NavigationBridge" type="NavigationRegion2D" parent="."]
 navigation_polygon = SubResource("bridge_nav")
-
-[node name="BridgeVisual" type="Polygon2D" parent="."]
-z_index = -5
-polygon = PackedVector2Array(1280, 260, 1520, 260, 1520, 640, 1280, 640)
-color = Color(0.32, 0.42, 0.25, 1)
